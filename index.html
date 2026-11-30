@@ -3294,7 +3294,23 @@
 
         <!-- Los artículos más nuevos se agregan PRIMERO (arriba) para que aparezcan en la página 1 -->
 
-        <article class="blog-card reveal" style="transition-delay:0.05s" data-article="software" tabindex="0" role="button" aria-label="Leer artículo: Cuándo conviene un software a medida para tu pyme">
+        <article class="blog-card reveal" style="transition-delay:0.05s" data-article="audiovisual" tabindex="0" role="button" aria-label="Leer artículo: Cómo crear contenido audiovisual propio para tu negocio">
+          <div class="blog-thumb blog-thumb-2">
+            <img src="img/blog-audiovisual.svg" alt="" loading="lazy" />
+            <span class="blog-cat">Producción Audiovisual</span>
+          </div>
+          <div class="blog-body">
+            <p class="blog-date">30 de Noviembre, 2026 · 6 min de lectura</p>
+            <h3>¿Tus redes no venden con fotos de banco y videos reciclados? Cómo crear contenido audiovisual propio para tu negocio</h3>
+            <p>Instagram ya no recomienda a cuentas que publican sobre todo contenido ajeno. Así pasas a fotos y videos propios que muestran tu negocio real y generan confianza.</p>
+            <a href="blog/contenido-audiovisual-propio-pymes-instagram-reels.html" class="blog-link" data-article="audiovisual" aria-hidden="true" tabindex="-1">
+              Leer artículo
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5l7 7-7 7"/><path d="M5 12h14"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="blog-card reveal" style="transition-delay:0.1s" data-article="software" tabindex="0" role="button" aria-label="Leer artículo: Cuándo conviene un software a medida para tu pyme">
           <div class="blog-thumb blog-thumb-1">
             <img src="img/blog-software.svg" alt="" loading="lazy" />
             <span class="blog-cat">Software a Medida</span>
@@ -3310,7 +3326,7 @@
           </div>
         </article>
 
-        <article class="blog-card reveal" style="transition-delay:0.1s" data-article="agentes-ia" tabindex="0" role="button" aria-label="Leer artículo: Agentes de IA, el nuevo empleado digital de emprendimientos y empresas">
+        <article class="blog-card reveal" style="transition-delay:0.15s" data-article="agentes-ia" tabindex="0" role="button" aria-label="Leer artículo: Agentes de IA, el nuevo empleado digital de emprendimientos y empresas">
           <div class="blog-thumb blog-thumb-4">
             <img src="img/blog-agentes-ia.svg" alt="" loading="lazy" />
             <span class="blog-cat">Inteligencia Artificial</span>
@@ -3326,7 +3342,7 @@
           </div>
         </article>
 
-        <article class="blog-card reveal" style="transition-delay:0.15s" data-article="marketing" tabindex="0" role="button" aria-label="Leer artículo: Marketing digital en 2026">
+        <article class="blog-card reveal" style="transition-delay:0.2s" data-article="marketing" tabindex="0" role="button" aria-label="Leer artículo: Marketing digital en 2026">
           <div class="blog-thumb blog-thumb-3">
             <img src="img/blog-marketing.jpg" alt="" loading="lazy" />
             <span class="blog-cat">Marketing Digital</span>
@@ -3342,7 +3358,7 @@
           </div>
         </article>
 
-        <article class="blog-card reveal" style="transition-delay:0.2s" data-article="fondos" tabindex="0" role="button" aria-label="Leer artículo: Guía definitiva para postular a CORFO y FOSIS en 2026">
+        <article class="blog-card reveal" style="transition-delay:0.25s" data-article="fondos" tabindex="0" role="button" aria-label="Leer artículo: Guía definitiva para postular a CORFO y FOSIS en 2026">
           <div class="blog-thumb blog-thumb-2">
             <img src="img/blog-fondos.jpg" alt="" loading="lazy" />
             <span class="blog-cat">Fondos &amp; Financiamiento</span>
@@ -3358,7 +3374,7 @@
           </div>
         </article>
 
-        <article class="blog-card reveal" style="transition-delay:0.25s" data-article="digitalizacion" tabindex="0" role="button" aria-label="Leer artículo: Cómo digitalizar tu negocio en Chile sin morir en el intento">
+        <article class="blog-card reveal" style="transition-delay:0.3s" data-article="digitalizacion" tabindex="0" role="button" aria-label="Leer artículo: Cómo digitalizar tu negocio en Chile sin morir en el intento">
           <div class="blog-thumb blog-thumb-1">
             <img src="img/blog-digitalizacion.jpg" alt="" loading="lazy" />
             <span class="blog-cat">Transformación Digital</span>
@@ -4651,6 +4667,74 @@
       // (minutos), resumen, cover, cat, date, title y html. La tarjeta del blog enlaza a esa
       // página y el clic se intercepta para abrir este modal.
       const ARTICLES = {
+        audiovisual: {
+          slug: 'contenido-audiovisual-propio-pymes-instagram-reels',
+          fecha: '2026-11-30',
+          lectura: 6,
+          resumen: 'Instagram ya no recomienda a cuentas que publican sobre todo contenido ajeno. Así pasas a fotos y videos propios que muestran tu negocio real y generan confianza.',
+          cover: 'img/blog-audiovisual.svg',
+          cat: 'Producción Audiovisual',
+          date: '30 de Noviembre, 2026 · 6 min de lectura',
+          title: '¿Tus redes no venden con fotos de banco y videos reciclados? Cómo crear contenido audiovisual propio para tu negocio',
+          html: `
+            <p>Abre el Instagram de tu negocio y revisa las últimas doce publicaciones. ¿Cuántas muestran de verdad tu local, tu equipo o tus productos? Si la mayoría son fotos de banco de imágenes, videos descargados de otras cuentas, frases motivacionales o reels de TikTok con la marca de agua de la otra aplicación, tienes un problema que va más allá de lo estético.</p>
+            <p>Muchos emprendedores y pymes en Chile llenan sus redes así porque no tienen tiempo ni equipo para producir. Lo entiendo: estás atendiendo, comprando, cobrando y despachando. Pero hoy ese atajo te está saliendo caro. En este artículo te cuento por qué, y cómo pasar a contenido audiovisual propio sin que se transforme en un segundo trabajo.</p>
+
+            <h4>El problema: redes llenas, pero que no venden</h4>
+            <p>Piensa en estos casos, que se repiten todo el tiempo:</p>
+            <ul>
+              <li><strong>La pastelería con fotos de internet:</strong> publica tortas espectaculares que no hizo ella. El cliente encarga "esa", recibe otra distinta y la confianza se rompe.</li>
+              <li><strong>La consulta o el estudio con imágenes genéricas:</strong> gente sonriendo en una oficina que podría estar en cualquier país. Nadie sabe cómo es el lugar ni quién lo va a atender.</li>
+              <li><strong>La tienda que recicla videos ajenos:</strong> sube tendencias descargadas de otras cuentas, con suerte con un crédito en el texto. Tiene movimiento, pero ningún video muestra lo que vende.</li>
+              <li><strong>El taller que graba "cuando puede":</strong> videos horizontales, oscuros, con ruido de fondo y sin un mensaje claro, que se cortan antes de explicar algo útil.</li>
+            </ul>
+            <p>En todos, el negocio publica, pero el contenido no responde la pregunta que se hace cualquier cliente antes de comprar: <strong>¿esto es real y me conviene a mí?</strong></p>
+
+            <h4>Por qué ahora el contenido reciclado te juega en contra</h4>
+            <p>Además de no generar confianza, el contenido que no es tuyo hoy tiene un costo concreto en alcance. Instagram tiene pautas de contenido original que se aplicaban a los reels desde 2024, y el 30 de abril de 2026 anunció en su blog para creadores que esas mismas protecciones pasan a aplicarse también a las fotos y los carruseles.</p>
+            <p>Según esas pautas, si tu cuenta publica principalmente reels, fotos o carruseles que no creaste ni editaste de manera significativa, <strong>puede dejar de aparecer en las recomendaciones a públicos nuevos</strong>. Es decir, tus seguidores te seguirán viendo, pero te vuelves invisible justo para la gente que todavía no te conoce, que es la que necesitas para crecer.</p>
+            <p>Ojo con los "parches": Instagram aclara que agregar un borde, una marca de agua, subtítulos o solo dar el crédito en la descripción no basta para que un contenido ajeno cuente como original. Según las mismas pautas, la cuenta vuelve a ser elegible cuando la mayoría de lo que publicó en un periodo de 30 días es original.</p>
+            <p>La conclusión es simple: el camino que antes parecía cómodo ahora es el que más te limita. Y el que parecía difícil, mostrar tu negocio con material propio, es el que las plataformas premian.</p>
+
+            <h4>Qué gana tu negocio con fotos y videos propios</h4>
+            <ul>
+              <li><strong>Confianza:</strong> el cliente ve tu local, tus manos trabajando, tu producto real. Lo que recibe se parece a lo que vio.</li>
+              <li><strong>Diferenciación:</strong> una foto de banco la puede usar tu competencia mañana. Tu proceso, tu equipo y tu historia no.</li>
+              <li><strong>Material que se reutiliza:</strong> una buena sesión alimenta tus redes, tu sitio web, tu catálogo, tus anuncios pagados y hasta tu postulación a un fondo público, donde mostrar el negocio con claridad ayuda.</li>
+              <li><strong>Mejores anuncios:</strong> si inviertes en publicidad en Meta o Google, el material propio te permite probar distintas versiones de un mismo mensaje en vez de depender de una sola imagen genérica.</li>
+            </ul>
+
+            <h4>Cómo pasar a contenido propio, paso a paso</h4>
+            <p>No necesitas grabar todos los días ni comprar equipos caros. Lo que necesitas es un sistema. Así lo trabajo con mis clientes:</p>
+            <ul>
+              <li><strong>1. Define qué quieres que pase:</strong> ¿más reservas, más pedidos por WhatsApp, más visitas al local? Cada pieza debe empujar una acción concreta, no solo "estar presente".</li>
+              <li><strong>2. Arma una lista de temas que solo tú puedes mostrar:</strong> cómo se hace tu producto, las preguntas que más te hacen, el antes y después de un trabajo, un día normal en el local, quién está detrás del negocio.</li>
+              <li><strong>3. Agrupa la producción en una sola jornada:</strong> en vez de grabar a la rápida cada semana, planifica una sesión con guion simple y sal con material para varias semanas: fotos de producto, retratos del equipo, reels cortos y tomas de apoyo.</li>
+              <li><strong>4. Graba pensando en el celular de tu cliente:</strong> formato vertical para reels e historias, buena luz, audio limpio y el mensaje principal en los primeros segundos, porque nadie espera a que "se ponga bueno".</li>
+              <li><strong>5. Edita con intención:</strong> subtítulos para quien ve sin sonido, cortes dinámicos, tu identidad visual y un cierre que diga qué hacer: escribir, reservar o visitar tu sitio.</li>
+              <li><strong>6. Publica, mide y repite lo que funciona:</strong> revisa qué piezas generan mensajes o visitas, no solo "me gusta", y planifica la siguiente sesión a partir de eso.</li>
+            </ul>
+
+            <h4>Criterios para no equivocarte</h4>
+            <p>Si vas a encargar producción audiovisual, conmigo o con quien sea, fíjate en esto:</p>
+            <ul>
+              <li><strong>Que te pregunten por tu objetivo antes que por las cámaras.</strong> Un video bonito que no lleva a ninguna acción es un gasto, no una inversión.</li>
+              <li><strong>Que te entreguen formatos para cada canal:</strong> vertical para reels e historias, otras proporciones para el sitio web y los anuncios.</li>
+              <li><strong>Que el material sea tuyo:</strong> que recibas los archivos finales y puedas usarlos donde quieras.</li>
+              <li><strong>Que la música y los recursos estén en regla:</strong> usar una canción o un clip sin derechos puede hacer que te silencien o bajen el video.</li>
+              <li><strong>Que se vea como tu negocio, no como un comercial genérico:</strong> el valor está en mostrar lo real, bien contado.</li>
+            </ul>
+
+            <h4>Por qué hacerlo conmigo en GestixPro</h4>
+            <p>En GestixPro trabajo contigo directamente: la misma persona que entiende tu negocio es la que planifica, produce y te entrega el material. Y como también desarrollo sitios web, campañas de publicidad digital y agentes de IA, pienso cada foto y cada video para que funcione en todos tus canales, no solo en un post suelto.</p>
+            <p>Un ejemplo de por qué importa la imagen propia: en el sitio de <a href="https://kenpocornejo.cl" target="_blank" rel="noopener">Cornejo Kenpo Studio</a>, lo primero que ves es una foto real de sus instructores entrenando en su propio espacio, no una imagen genérica de artes marciales. Y <a href="https://bocasugart.cl" target="_blank" rel="noopener">Bocasugart</a> incluye en su sitio una sección de galería. Cuando el contenido es propio, el cliente sabe exactamente qué va a encontrar.</p>
+
+            <h4>Da el primer paso</h4>
+            <p>No necesitas tener un guion ni saber qué quieres grabar. Cuéntame qué vendes y qué te gustaría que la gente supiera de tu negocio, y te propongo por dónde partir, sin compromiso.</p>
+            <p><a href="https://wa.me/56975233425?text=Hola%20Leonardo%2C%20le%C3%AD%20tu%20blog%20en%20gestixpro.cl%20y%20quiero%20cotizar" target="_blank" rel="noopener"><strong>Escríbeme por WhatsApp y conversemos de tu contenido →</strong></a></p>
+            <p><em>¿Conoces un negocio que necesite mostrarse mejor en redes? Con el <a href="https://gestixpro.cl/#referidos">programa de referidos de GestixPro</a> recibes una comisión por cada cliente que me recomiendes y contrate.</em></p>
+          `
+        },
         software: {
           slug: 'software-a-medida-pymes-chile-planillas-excel',
           fecha: '2026-11-23',
