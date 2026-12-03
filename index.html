@@ -2209,309 +2209,103 @@
     }
 
     /* ============================================================
-      HERO OPCIÓN 2 – DASHBOARD MÉTRICAS
+      HERO – VITRINA DE PROYECTOS REALES
     ============================================================ */
-
     .hero-content { max-width: 100%; }
 
-    .hero-dashboard {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: auto auto;
-      gap: 10px;
+    .hero-showcase {
+      position: relative; z-index: 2;
       animation: fadeSlideUp 0.8s 0.5s ease both;
     }
-
-    .hd-metrics    { grid-column: 1 / -1; }
-    .hd-chart-panel { grid-column: 1 / -1; }
-    .hd-bottom     { grid-column: 1 / -1; }
-
-    /* Métricas superiores */
-    .hd-metrics {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
-    }
-    .hd-metric {
-      padding: 12px 12px;
-      border-radius: 12px;
-      background: rgba(13,31,60,0.75);
-      border: 1px solid rgba(255,255,255,0.07);
-      backdrop-filter: blur(16px);
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.3s ease, border-color 0.3s ease;
-    }
-    .hd-metric:hover {
-      transform: translateY(-4px);
-      border-color: rgba(30,111,255,0.3);
-    }
-    .hd-metric::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 2px;
-      border-radius: 2px;
-    }
-    .hd-metric.m-blue::before  { background: linear-gradient(90deg, #0a4bda, #1e6fff); }
-    .hd-metric.m-cyan::before  { background: linear-gradient(90deg, #00c2e0, #0a4bda); }
-    .hd-metric.m-green::before { background: linear-gradient(90deg, #22c55e, #00c2e0); }
-
-    .hd-metric-icon {
-      width: 24px; height: 24px;
-      border-radius: 7px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.78rem;
-      margin-bottom: 6px;
-    }
-    .hd-metric.m-blue  .hd-metric-icon { background: rgba(10,75,218,0.2); }
-    .hd-metric.m-cyan  .hd-metric-icon { background: rgba(0,194,224,0.15); }
-    .hd-metric.m-green .hd-metric-icon { background: rgba(34,197,94,0.15); }
-
-    .hd-metric-val {
-      font-family: var(--font-h);
-      font-size: 1.2rem;
-      font-weight: 800;
-      line-height: 1;
-      margin-bottom: 2px;
-    }
-    .hd-metric.m-blue  .hd-metric-val { color: var(--ice); }
-    .hd-metric.m-cyan  .hd-metric-val { color: var(--cyan); }
-    .hd-metric.m-green .hd-metric-val { color: #86efac; }
-
-    .hd-metric-label { font-size: 0.6rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
-    .hd-metric-trend {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      margin-top: 4px;
-      font-size: 0.6rem;
-      font-weight: 600;
-      color: #86efac;
-      background: rgba(34,197,94,0.1);
-      border-radius: 50px;
-      padding: 1px 6px;
-    }
-
-    /* Panel chart */
-    .hd-chart-panel {
-      background: rgba(13,31,60,0.7);
-      backdrop-filter: blur(20px);
-      border: 1px solid rgba(255,255,255,0.07);
-      border-radius: 16px;
-      padding: 14px 16px;
-    }
-    .hd-chart-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-    .hd-chart-title {
-      font-family: var(--font-h);
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-    .hd-chart-sub { font-size: 0.65rem; color: var(--muted); margin-top: 2px; }
-    .hd-live-badge {
-      padding: 3px 9px;
-      border-radius: 50px;
-      background: rgba(0,194,224,0.1);
-      border: 1px solid rgba(0,194,224,0.2);
-      font-size: 0.6rem;
-      font-weight: 700;
-      color: var(--cyan);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .hd-live-dot {
-      width: 5px; height: 5px;
-      border-radius: 50%;
-      background: var(--cyan);
-      animation: pulse 2s ease-in-out infinite;
-    }
-
-    .hd-bars {
-      display: flex;
-      align-items: flex-end;
-      gap: 6px;
-      height: 56px;
-      padding-bottom: 14px;
-    }
-    .hd-bar-group {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      height: 100%;
-    }
-    .hd-bar {
-      width: 100%;
-      border-radius: 5px 5px 0 0;
-      transform-origin: bottom;
-      animation: hdGrowBar 0.8s ease both;
-    }
-    .hd-bar.a  { height: 55%; background: linear-gradient(180deg,#1e6fff,#0a4bda66); animation-delay:0.1s; }
-    .hd-bar.b  { height: 78%; background: linear-gradient(180deg,#1e6fff,#0a4bda66); animation-delay:0.15s; }
-    .hd-bar.c  { height: 45%; background: linear-gradient(180deg,#1e6fff,#0a4bda66); animation-delay:0.2s; }
-    .hd-bar.d  { height: 88%; background: linear-gradient(180deg,#00c2e0,#0a4bda66); animation-delay:0.25s; }
-    .hd-bar.e  { height: 68%; background: linear-gradient(180deg,#1e6fff,#0a4bda66); animation-delay:0.3s; }
-    .hd-bar.f  { height: 58%; background: linear-gradient(180deg,#1e6fff,#0a4bda66); animation-delay:0.35s; }
-    .hd-bar.g  { height: 82%; background: linear-gradient(180deg,#00c2e0,#0a4bda66); animation-delay:0.4s; }
-    .hd-bar.h  { height: 50%; background: linear-gradient(180deg,#1e6fff,#0a4bda66); animation-delay:0.45s; }
-    .hd-bar.i  { height: 92%; background: linear-gradient(180deg,#00c2e0,#0a4bda44); animation-delay:0.5s; }
-    .hd-bar.j  { height: 70%; background: linear-gradient(180deg,#1e6fff,#0a4bda66); animation-delay:0.55s; }
-    .hd-bar.k  { height: 86%; background: linear-gradient(180deg,#00c2e0,#0a4bda44); animation-delay:0.6s; }
-    .hd-bar.l  { height: 100%; background: linear-gradient(180deg,#00c2e0,#1e6fff);   animation-delay:0.65s; position:relative; }
-
-    @keyframes hdGrowBar {
-      from { transform: scaleY(0); opacity: 0; }
-      to   { transform: scaleY(1); opacity: 1; }
-    }
-
-    .hd-bar-label { font-size: 0.55rem; color: var(--muted); margin-top: 4px; }
-
-    .hd-bar-tooltip {
-      position: absolute;
-      top: -30px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--cyan);
-      color: #050d1f;
-      font-family: var(--font-h);
-      font-weight: 800;
-      font-size: 0.64rem;
-      padding: 3px 7px;
-      border-radius: 5px;
-      white-space: nowrap;
-    }
-    .hd-bar-tooltip::after {
-      content: '';
-      position: absolute;
-      bottom: -4px;
-      left: 50%;
-      transform: translateX(-50%);
-      border: 4px solid transparent;
-      border-top-color: var(--cyan);
-      border-bottom: none;
-    }
-
-    /* Bottom row */
-    .hd-bottom {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 8px;
-    }
-
-    .hd-glass {
-      background: rgba(13,31,60,0.7);
-      backdrop-filter: blur(20px);
-      border: 1px solid rgba(255,255,255,0.07);
+    .hs-browser {
+      background: var(--surface);
+      border: 1px solid rgba(168,216,255,0.14);
       border-radius: 14px;
-      padding: 12px 14px;
+      overflow: hidden;
+      box-shadow: 0 30px 70px rgba(0,0,0,0.45), 0 0 0 1px rgba(30,111,255,0.08);
+    }
+    .hs-bar {
+      display: flex; align-items: center; gap: 6px;
+      padding: 10px 14px;
+      background: rgba(255,255,255,0.04);
+      border-bottom: 1px solid rgba(168,216,255,0.08);
+    }
+    .hs-dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(168,216,255,0.22); }
+    .hs-url {
+      margin-left: 10px; flex: 1;
+      font-size: 0.7rem; color: var(--muted);
+      background: rgba(5,13,31,0.6);
+      border-radius: 20px; padding: 4px 12px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .hs-screen { position: relative; aspect-ratio: 16 / 10; background: var(--deep); }
+    .hs-screen img, .hs-phone-screen img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: top;
+      opacity: 0; transition: opacity 0.7s ease;
+    }
+    .hs-screen img.active, .hs-phone-screen img.active { opacity: 1; }
+
+    .hs-phone {
+      position: absolute; right: -14px; bottom: 74px;
+      width: 24%; min-width: 92px;
+      aspect-ratio: 9 / 19;
+      background: var(--navy);
+      border: 3px solid #16294d;
+      border-radius: 20px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+      overflow: hidden;
+    }
+    .hs-phone-screen { position: absolute; inset: 0; }
+    .hs-phone-screen img { object-position: top left; }
+
+    .hs-caption {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      margin-top: 14px; padding: 0 4px;
+    }
+    .hs-cap-title { font-family: var(--font-h); font-weight: 700; font-size: 0.95rem; color: var(--white); }
+    .hs-cap-text { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .hs-cap-link { font-size: 0.74rem; font-weight: 600; color: var(--cyan); text-decoration: none; white-space: nowrap; }
+    .hs-cap-link:hover { text-decoration: underline; }
+    .hs-dots { display: flex; gap: 6px; margin-top: 10px; padding: 0 4px; }
+    .hs-pip {
+      width: 22px; height: 4px; border-radius: 4px; border: 0; padding: 0; cursor: pointer;
+      background: rgba(168,216,255,0.2); transition: background 0.3s, width 0.3s;
+    }
+    .hs-pip.active { background: var(--cyan); width: 34px; }
+
+    .hs-steps {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+      margin-top: 16px;
+    }
+    .hs-step {
+      background: rgba(13,31,60,0.7);
+      border: 1px solid rgba(168,216,255,0.1);
+      border-radius: 12px; padding: 12px 14px;
+      font-size: 0.74rem; color: var(--muted); line-height: 1.4;
+    }
+    .hs-step b { display: block; color: var(--white); font-size: 0.8rem; margin-bottom: 2px; }
+    .hs-step em {
+      font-style: normal; font-family: var(--font-h); font-weight: 800;
+      color: var(--cyan); margin-right: 6px;
     }
 
-    .hd-panel-title {
-      font-family: var(--font-h);
-      font-size: 0.72rem;
-      font-weight: 700;
-      margin-bottom: 7px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    .hero-promise {
+      grid-column: 1 / -1;
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 32px;
+      margin-top: 6px; padding-top: 22px;
+      border-top: 1px solid rgba(168,216,255,0.1);
+      animation: fadeSlideUp 0.8s 0.6s ease both;
     }
-    .hd-count-badge {
-      font-size: 0.58rem;
-      color: var(--cyan);
-      background: rgba(0,194,224,0.1);
-      border: 1px solid rgba(0,194,224,0.2);
-      border-radius: 50px;
-      padding: 2px 7px;
+    .hero-promise span {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.82rem; font-weight: 500; color: var(--ice);
     }
+    .hero-promise svg { color: var(--cyan); flex: none; }
 
-    .hd-proj-item {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      padding: 4px 0;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
-    }
-    .hd-proj-item:last-child { border-bottom: none; }
-    .hd-proj-dot {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-    .hd-proj-dot.live   { background:#22c55e; box-shadow:0 0 6px #22c55e88; }
-    .hd-proj-dot.build  { background:#f59e0b; box-shadow:0 0 6px #f59e0b88; }
-    .hd-proj-dot.review { background:#1e6fff; box-shadow:0 0 6px #1e6fff88; }
-    .hd-proj-name { font-size: 0.66rem; font-weight: 500; flex: 1; }
-    .hd-proj-bar-wrap { width: 44px; height: 3px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden; }
-    .hd-proj-bar-fill { height: 100%; border-radius: 2px; }
-    .hd-proj-bar-fill.p1 { width:100%; background:linear-gradient(90deg,#22c55e,#00c2e0); }
-    .hd-proj-bar-fill.p2 { width:65%;  background:linear-gradient(90deg,#f59e0b,#1e6fff); }
-    .hd-proj-bar-fill.p3 { width:80%;  background:linear-gradient(90deg,#1e6fff,#00c2e0); }
-    .hd-proj-status { font-size: 0.56rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
-
-    /* Donut */
-    .hd-donut-panel { display:flex; flex-direction:column; }
-    .hd-donut-wrap { position:relative; width:56px; height:56px; margin: 2px auto 6px; }
-    .hd-donut-wrap svg { width:100%; height:100%; transform: rotate(-90deg); }
-    .hd-donut-bg   { fill:none; stroke:rgba(255,255,255,0.06); stroke-width:9; }
-    .hd-donut-fill {
-      fill:none; stroke:url(#hdGrad); stroke-width:9; stroke-linecap:round;
-      stroke-dasharray:201; stroke-dashoffset:201;
-      animation: hdFillDonut 1.5s ease 0.6s forwards;
-    }
-    @keyframes hdFillDonut { to { stroke-dashoffset: 22; } }
-    .hd-donut-center {
-      position:absolute; inset:0;
-      display:flex; flex-direction:column;
-      align-items:center; justify-content:center;
-    }
-    .hd-donut-pct { font-family:var(--font-h); font-size:0.9rem; font-weight:800; color:var(--cyan); }
-    .hd-donut-sub { font-size:0.44rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; }
-    .hd-legend { display:flex; flex-direction:column; gap:4px; }
-    .hd-legend-item { display:flex; align-items:center; gap:6px; font-size:0.6rem; color:var(--muted); }
-    .hd-legend-dot { width:6px; height:6px; border-radius:50%; flex-shrink:0; }
-
-    /* Floating badges sobre el dashboard */
-    .hd-float {
-      position: absolute;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      padding: 7px 11px;
-      border-radius: 10px;
-      background: rgba(9,24,54,0.92);
-      border: 1px solid rgba(255,255,255,0.1);
-      backdrop-filter: blur(16px);
-      font-size: 0.64rem;
-      font-weight: 600;
-      white-space: nowrap;
-      box-shadow: 0 16px 40px rgba(0,0,0,0.35);
-      z-index: 10;
-    }
-    .hd-float-dot { width:7px; height:7px; border-radius:50%; flex-shrink:0; }
-    .hd-float-1 {
-      top: 10px; right: -20px;
-      animation: hdFloat1 4s ease-in-out infinite alternate;
-    }
-    .hd-float-2 {
-      bottom: 24px; left: -24px;
-      animation: hdFloat2 5s ease-in-out infinite alternate;
-    }
-    @keyframes hdFloat1 { from{transform:translateY(0)} to{transform:translateY(-10px)} }
-    @keyframes hdFloat2 { from{transform:translateY(0)} to{transform:translateY(8px)} }
-
-    /* Responsive: ocultar dashboard en móvil */
     @media (max-width: 960px) {
       #hero { grid-template-columns: 1fr !important; }
-      .hero-dashboard { display: none; }
+      .hero-showcase { display: none; }
     }
 
   </style>
@@ -2578,150 +2372,33 @@
         
       </div><!-- FIN hero-content -->
 
-      <!-- Dashboard Métricas Hero -->
-      <div class="hero-dashboard" style="position:relative; z-index:2;">
-
-        <!-- Floating badges -->
-        <div class="hd-float hd-float-1">
-          <span class="hd-float-dot" style="background:#22c55e;box-shadow:0 0 6px #22c55e88"></span>
-          43 fondos adjudicados
+      <!-- Vitrina de proyectos reales -->
+      <div class="hero-showcase" id="hero-showcase" data-projects='[{"u":"kenpochile.cl","n":"KenpoChile","d":"Sitio de federación con escuelas, blog y contacto directo."},{"u":"arprevencion.cl","n":"AR Prevención","d":"Web profesional con servicios, normativa y formulario de contacto."},{"u":"bocasugart.cl","n":"Bocasugart","d":"Pastelería artesanal con catálogo y pedidos por WhatsApp."},{"u":"contabilidadesmel.com","n":"Contabilidades Mel","d":"Estudio contable con servicios, equipo y contacto con la contadora."},{"u":"katyalmadeluz.cl","n":"Katy Alma de Luz","d":"Terapias de Reiki con planes de sesiones y reserva por WhatsApp."}]'>
+        <div class="hs-browser">
+          <div class="hs-bar"><span class="hs-dot"></span><span class="hs-dot"></span><span class="hs-dot"></span><span class="hs-url" id="hs-url">kenpochile.cl</span></div>
+          <div class="hs-screen" id="hs-screen"><img src="img/pf-kenpochile.jpg" alt="Sitio web de KenpoChile" class="active" /><img src="img/pf-arprevencion.jpg" alt="Sitio web de AR Prevención" /><img src="img/pf-bocasugart.jpg" alt="Sitio web de Bocasugart" /><img src="img/pf-contabilidadesmel.jpg" alt="Sitio web de Contabilidades Mel" /><img src="img/pf-katyalmadeluz.jpg" alt="Sitio web de Katy Alma de Luz" /></div>
         </div>
-        <div class="hd-float hd-float-2">
-          <span class="hd-float-dot" style="background:#f59e0b;box-shadow:0 0 6px #f59e0b88"></span>
-          Soporte 7 días / semana
+        <div class="hs-phone" aria-hidden="true"><div class="hs-phone-screen" id="hs-phone"><img src="img/pf-kenpochile.jpg" alt="Versión móvil del sitio de KenpoChile" class="active" /><img src="img/pf-arprevencion.jpg" alt="Versión móvil del sitio de AR Prevención" /><img src="img/pf-bocasugart.jpg" alt="Versión móvil del sitio de Bocasugart" /><img src="img/pf-contabilidadesmel.jpg" alt="Versión móvil del sitio de Contabilidades Mel" /><img src="img/pf-katyalmadeluz.jpg" alt="Versión móvil del sitio de Katy Alma de Luz" /></div></div>
+        <div class="hs-caption">
+          <div>
+            <div class="hs-cap-title" id="hs-name">KenpoChile</div>
+            <div class="hs-cap-text" id="hs-desc">Sitio de federación con escuelas, blog y contacto directo.</div>
+          </div>
+          <a class="hs-cap-link" id="hs-link" href="https://kenpochile.cl/" target="_blank" rel="noopener noreferrer">Visitar web →</a>
         </div>
-
-        <!-- Métricas -->
-        <div class="hd-metrics">
-          <div class="hd-metric m-blue">
-            <div class="hd-metric-icon">🌐</div>
-            <div class="hd-metric-val"><span class="hd-count" data-target="47">0</span></div>
-            <div class="hd-metric-label">Webs activas</div>
-            <div class="hd-metric-trend">↑ +12 este mes</div>
-          </div>
-          <div class="hd-metric m-cyan">
-            <div class="hd-metric-icon">📈</div>
-            <div class="hd-metric-val"><span class="hd-count" data-target="320">0</span>%</div>
-            <div class="hd-metric-label">Crecimiento tráfico</div>
-            <div class="hd-metric-trend">↑ vs año anterior</div>
-          </div>
-          <div class="hd-metric m-green">
-            <div class="hd-metric-icon">💰</div>
-            <div class="hd-metric-val">$<span class="hd-count" data-target="43">0</span>M</div>
-            <div class="hd-metric-label">Fondos gestionados</div>
-            <div class="hd-metric-trend">↑ CORFO / FOSIS</div>
-          </div>
+        <div class="hs-dots" id="hs-dots"><button class="hs-pip active" aria-label="Ver proyecto 1"></button><button class="hs-pip" aria-label="Ver proyecto 2"></button><button class="hs-pip" aria-label="Ver proyecto 3"></button><button class="hs-pip" aria-label="Ver proyecto 4"></button><button class="hs-pip" aria-label="Ver proyecto 5"></button></div>
+        <div class="hs-steps">
+          <div class="hs-step"><b><em>1</em>Me cuentas</b>tu negocio y lo que necesitas.</div>
+          <div class="hs-step"><b><em>2</em>Te muestro</b>el diseño antes de publicar.</div>
+          <div class="hs-step"><b><em>3</em>Publicamos</b>landing en 7 a 14 días hábiles.</div>
         </div>
+      </div><!-- FIN hero-showcase -->
 
-        <!-- Gráfico de barras -->
-        <div class="hd-chart-panel">
-          <div class="hd-chart-header">
-            <div>
-              <div class="hd-chart-title">Crecimiento de clientes</div>
-              <div class="hd-chart-sub">Proyectos nuevos por mes — 2025</div>
-            </div>
-            <span class="hd-live-badge">
-              <span class="hd-live-dot"></span>En vivo
-            </span>
-          </div>
-          <div class="hd-bars">
-            <div class="hd-bar-group"><div class="hd-bar a"></div><div class="hd-bar-label">Ene</div></div>
-            <div class="hd-bar-group"><div class="hd-bar b"></div><div class="hd-bar-label">Feb</div></div>
-            <div class="hd-bar-group"><div class="hd-bar c"></div><div class="hd-bar-label">Mar</div></div>
-            <div class="hd-bar-group"><div class="hd-bar d"></div><div class="hd-bar-label">Abr</div></div>
-            <div class="hd-bar-group"><div class="hd-bar e"></div><div class="hd-bar-label">May</div></div>
-            <div class="hd-bar-group"><div class="hd-bar f"></div><div class="hd-bar-label">Jun</div></div>
-            <div class="hd-bar-group"><div class="hd-bar g"></div><div class="hd-bar-label">Jul</div></div>
-            <div class="hd-bar-group"><div class="hd-bar h"></div><div class="hd-bar-label">Ago</div></div>
-            <div class="hd-bar-group"><div class="hd-bar i"></div><div class="hd-bar-label">Sep</div></div>
-            <div class="hd-bar-group"><div class="hd-bar j"></div><div class="hd-bar-label">Oct</div></div>
-            <div class="hd-bar-group"><div class="hd-bar k"></div><div class="hd-bar-label">Nov</div></div>
-            <div class="hd-bar-group">
-              <div class="hd-bar l">
-                <div class="hd-bar-tooltip">+28%</div>
-              </div>
-              <div class="hd-bar-label">Dic</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Fila inferior -->
-        <div class="hd-bottom">
-
-          <!-- Proyectos activos -->
-          <div class="hd-glass">
-            <div class="hd-panel-title">
-              Proyectos activos
-              <span class="hd-count-badge">3 en curso</span>
-            </div>
-            <div class="hd-proj-item">
-              <span class="hd-proj-dot live"></span>
-              <span class="hd-proj-name">E-commerce Valdenegro</span>
-              <div class="hd-proj-bar-wrap"><div class="hd-proj-bar-fill p1"></div></div>
-              <span class="hd-proj-status">Live</span>
-            </div>
-            <div class="hd-proj-item">
-              <span class="hd-proj-dot build"></span>
-              <span class="hd-proj-name">App CORFO Asesoría</span>
-              <div class="hd-proj-bar-wrap"><div class="hd-proj-bar-fill p2"></div></div>
-              <span class="hd-proj-status">Build</span>
-            </div>
-            <div class="hd-proj-item">
-              <span class="hd-proj-dot review"></span>
-              <span class="hd-proj-name">Marketing ARP</span>
-              <div class="hd-proj-bar-wrap"><div class="hd-proj-bar-fill p3"></div></div>
-              <span class="hd-proj-status">Review</span>
-            </div>
-          </div>
-
-          <!-- Donut satisfacción -->
-          <div class="hd-glass hd-donut-panel">
-            <div class="hd-panel-title">Satisfacción clientes</div>
-            <div class="hd-donut-wrap">
-              <svg width="80" height="80" viewBox="0 0 80 80">
-                <defs>
-                  <linearGradient id="hdGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#0a4bda"/>
-                    <stop offset="100%" stop-color="#00c2e0"/>
-                  </linearGradient>
-                </defs>
-                <circle class="hd-donut-bg" cx="40" cy="40" r="32"/>
-                <circle class="hd-donut-fill" cx="40" cy="40" r="32"/>
-              </svg>
-              <div class="hd-donut-center">
-                <div class="hd-donut-pct">98%</div>
-                <div class="hd-donut-sub">Score</div>
-              </div>
-            </div>
-            <div class="hd-legend">
-              <div class="hd-legend-item">
-                <span class="hd-legend-dot" style="background:linear-gradient(135deg,#0a4bda,#00c2e0)"></span>
-                Satisfechos: 98%
-              </div>
-              <div class="hd-legend-item">
-                <span class="hd-legend-dot" style="background:rgba(255,255,255,0.1)"></span>
-                Neutros: 2%
-              </div>
-            </div>
-          </div>
-
-        </div><!-- FIN hd-bottom -->
-      </div><!-- FIN hero-dashboard -->
-
-      <div class="hero-stats" style="grid-column: 1 / -1; justify-content: center; margin-top: 0;">
-        <div>
-          <div class="hero-stat-num">+120<span>%</span></div>
-          <div class="hero-stat-label">Más visibilidad online</div>
-        </div>
-        <div>
-          <div class="hero-stat-num">+200<span>+</span></div>
-          <div class="hero-stat-label">Proyectos realizados</div>
-        </div>
-        <div>
-          <div class="hero-stat-num">98<span>%</span></div>
-          <div class="hero-stat-label">Clientes satisfechos</div>
-        </div>
-      </div><!-- FIN hero-stats -->
+      <div class="hero-promise">
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Atención directa conmigo por WhatsApp</span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Landing lista en 7 a 14 días hábiles</span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Primera asesoría sin costo</span>
+      </div><!-- FIN hero-promise -->
 
     </div><!-- FIN container -->
   </section>
@@ -4092,21 +3769,35 @@
 
     document.getElementById('footer-year').textContent = new Date().getFullYear();
 
-    // ─── HERO DASHBOARD COUNT-UP ──────────────────────────────
-    function hdAnimateCount(el) {
-      const target = parseInt(el.dataset.target);
-      const duration = 1800;
-      const step = target / (duration / 16);
-      let current = 0;
-      const timer = setInterval(() => {
-        current += step;
-        if (current >= target) { current = target; clearInterval(timer); }
-        el.textContent = Math.floor(current);
-      }, 16);
-    }
-    setTimeout(() => {
-      document.querySelectorAll('.hd-count').forEach(hdAnimateCount);
-    }, 400);
+    // ─── HERO VITRINA (rotación de proyectos) ─────────────────
+    (function () {
+      const box = document.getElementById('hero-showcase');
+      if (!box) return;
+      const data = JSON.parse(box.dataset.projects);
+      const big = box.querySelectorAll('#hs-screen img');
+      const small = box.querySelectorAll('#hs-phone img');
+      const pips = box.querySelectorAll('.hs-pip');
+      let i = 0, timer = null;
+      function show(n) {
+        i = (n + data.length) % data.length;
+        big.forEach((im, k) => im.classList.toggle('active', k === i));
+        small.forEach((im, k) => im.classList.toggle('active', k === i));
+        pips.forEach((p, k) => p.classList.toggle('active', k === i));
+        document.getElementById('hs-url').textContent = data[i].u;
+        document.getElementById('hs-name').textContent = data[i].n;
+        document.getElementById('hs-desc').textContent = data[i].d;
+        document.getElementById('hs-link').href = 'https://' + data[i].u + '/';
+      }
+      function start() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        stop(); timer = setInterval(() => show(i + 1), 4500);
+      }
+      function stop() { if (timer) clearInterval(timer); timer = null; }
+      pips.forEach((p, k) => p.addEventListener('click', () => { show(k); start(); }));
+      box.addEventListener('mouseenter', stop);
+      box.addEventListener('mouseleave', start);
+      start();
+    })();
 
     // ─── NAVBAR ───────────────────────────────────────────
     const navbar    = document.getElementById('navbar');
