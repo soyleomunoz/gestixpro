@@ -2217,6 +2217,7 @@
       position: relative; z-index: 2;
       animation: fadeSlideUp 0.8s 0.5s ease both;
     }
+    .hs-browser, .hs-phone { cursor: pointer; }
     .hs-browser {
       background: var(--surface);
       border: 1px solid rgba(168,216,255,0.14);
@@ -2373,12 +2374,12 @@
       </div><!-- FIN hero-content -->
 
       <!-- Vitrina de proyectos reales -->
-      <div class="hero-showcase" id="hero-showcase" data-projects='[{"u":"kenpochile.cl","n":"KenpoChile","d":"Sitio de federación con escuelas, blog y contacto directo."},{"u":"arprevencion.cl","n":"AR Prevención","d":"Web profesional con servicios, normativa y formulario de contacto."},{"u":"bocasugart.cl","n":"Bocasugart","d":"Pastelería artesanal con catálogo y pedidos por WhatsApp."},{"u":"contabilidadesmel.com","n":"Contabilidades Mel","d":"Estudio contable con servicios, equipo y contacto con la contadora."},{"u":"katyalmadeluz.cl","n":"Katy Alma de Luz","d":"Terapias de Reiki con planes de sesiones y reserva por WhatsApp."}]'>
+      <div class="hero-showcase" id="hero-showcase" data-projects='[{"u":"kenpochile.cl","n":"KenpoChile","d":"Sitio de federación con escuelas, blog y contacto directo."},{"u":"bocasugart.cl","n":"Bocasugart","d":"Pastelería artesanal con catálogo y pedidos por WhatsApp."},{"u":"contabilidadesmel.com","n":"Contabilidades Mel","d":"Estudio contable con servicios, equipo y contacto con la contadora."},{"u":"katyalmadeluz.cl","n":"Katy Alma de Luz","d":"Terapias de Reiki con planes de sesiones y reserva por WhatsApp."}]'>
         <div class="hs-browser">
           <div class="hs-bar"><span class="hs-dot"></span><span class="hs-dot"></span><span class="hs-dot"></span><span class="hs-url" id="hs-url">kenpochile.cl</span></div>
-          <div class="hs-screen" id="hs-screen"><img src="img/pf-kenpochile.jpg" alt="Sitio web de KenpoChile" class="active" /><img src="img/pf-arprevencion.jpg" alt="Sitio web de AR Prevención" /><img src="img/pf-bocasugart.jpg" alt="Sitio web de Bocasugart" /><img src="img/pf-contabilidadesmel.jpg" alt="Sitio web de Contabilidades Mel" /><img src="img/pf-katyalmadeluz.jpg" alt="Sitio web de Katy Alma de Luz" /></div>
+          <div class="hs-screen" id="hs-screen"><img src="img/pf-kenpochile.jpg" alt="Sitio web de KenpoChile" class="active" /><img src="img/pf-bocasugart.jpg" alt="Sitio web de Bocasugart" /><img src="img/pf-contabilidadesmel.jpg" alt="Sitio web de Contabilidades Mel" /><img src="img/pf-katyalmadeluz.jpg" alt="Sitio web de Katy Alma de Luz" /></div>
         </div>
-        <div class="hs-phone" aria-hidden="true"><div class="hs-phone-screen" id="hs-phone"><img src="img/pf-kenpochile.jpg" alt="Versión móvil del sitio de KenpoChile" class="active" /><img src="img/pf-arprevencion.jpg" alt="Versión móvil del sitio de AR Prevención" /><img src="img/pf-bocasugart.jpg" alt="Versión móvil del sitio de Bocasugart" /><img src="img/pf-contabilidadesmel.jpg" alt="Versión móvil del sitio de Contabilidades Mel" /><img src="img/pf-katyalmadeluz.jpg" alt="Versión móvil del sitio de Katy Alma de Luz" /></div></div>
+        <div class="hs-phone" aria-hidden="true"><div class="hs-phone-screen" id="hs-phone"><img src="img/pf-kenpochile.jpg" alt="Versión móvil del sitio de KenpoChile" class="active" /><img src="img/pf-bocasugart.jpg" alt="Versión móvil del sitio de Bocasugart" /><img src="img/pf-contabilidadesmel.jpg" alt="Versión móvil del sitio de Contabilidades Mel" /><img src="img/pf-katyalmadeluz.jpg" alt="Versión móvil del sitio de Katy Alma de Luz" /></div></div>
         <div class="hs-caption">
           <div>
             <div class="hs-cap-title" id="hs-name">KenpoChile</div>
@@ -2386,7 +2387,7 @@
           </div>
           <a class="hs-cap-link" id="hs-link" href="https://kenpochile.cl/" target="_blank" rel="noopener noreferrer">Visitar web →</a>
         </div>
-        <div class="hs-dots" id="hs-dots"><button class="hs-pip active" aria-label="Ver proyecto 1"></button><button class="hs-pip" aria-label="Ver proyecto 2"></button><button class="hs-pip" aria-label="Ver proyecto 3"></button><button class="hs-pip" aria-label="Ver proyecto 4"></button><button class="hs-pip" aria-label="Ver proyecto 5"></button></div>
+        <div class="hs-dots" id="hs-dots"><button class="hs-pip active" aria-label="Ver proyecto 1"></button><button class="hs-pip" aria-label="Ver proyecto 2"></button><button class="hs-pip" aria-label="Ver proyecto 3"></button><button class="hs-pip" aria-label="Ver proyecto 4"></button></div>
         <div class="hs-steps">
           <div class="hs-step"><b><em>1</em>Me cuentas</b>tu negocio y lo que necesitas.</div>
           <div class="hs-step"><b><em>2</em>Te muestro</b>el diseño antes de publicar.</div>
@@ -3794,6 +3795,7 @@
       }
       function stop() { if (timer) clearInterval(timer); timer = null; }
       pips.forEach((p, k) => p.addEventListener('click', () => { show(k); start(); }));
+      box.querySelectorAll('.hs-browser, .hs-phone').forEach(el => el.addEventListener('click', () => { show(i + 1); start(); }));
       box.addEventListener('mouseenter', stop);
       box.addEventListener('mouseleave', start);
       start();
