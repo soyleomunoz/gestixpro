@@ -2262,12 +2262,12 @@
     .hs-phone-screen video { object-position: top; }
 
     .hs-caption {
-      display: flex; flex-direction: column; align-items: flex-start; gap: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
       margin-top: 46px; padding: 0 4px;
     }
     .hs-cap-title { font-family: var(--font-h); font-weight: 700; font-size: 0.95rem; color: var(--white); }
     .hs-cap-text { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
-    .hs-cap-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hs-cap-actions { display: flex; flex: none; gap: 8px; }
     .hs-cap-btn {
       display: inline-flex; align-items: center; gap: 6px;
       font: inherit; font-size: 0.74rem; font-weight: 600; line-height: 1;
@@ -2283,7 +2283,7 @@
       0%, 100% { box-shadow: 0 0 0 0 rgba(0,194,224,0); }
       25%, 60% { box-shadow: 0 0 0 3px rgba(0,194,224,0.85), 0 0 40px rgba(0,194,224,0.35); }
     }
-    .hs-dots { display: flex; gap: 6px; margin-top: 10px; padding: 0 4px; }
+    .hs-dots { position: absolute; left: 4px; bottom: -22px; display: flex; gap: 6px; }
     .hs-pip {
       width: 22px; height: 4px; border-radius: 4px; border: 0; padding: 0; cursor: pointer;
       background: rgba(168,216,255,0.2); transition: background 0.3s, width 0.3s;
@@ -2395,6 +2395,8 @@
           <div class="hs-screen" id="hs-screen"><video class="hs-vid active" muted playsinline preload="none" poster="img/vitrina/kenpochile-desk.jpg" data-k="kenpochile" aria-label="Vista animada del sitio KenpoChile"></video><video class="hs-vid" muted playsinline preload="none" poster="img/vitrina/makeupcolorive-desk.jpg" data-k="makeupcolorive" aria-label="Vista animada del sitio Makeup Colorive"></video><video class="hs-vid" muted playsinline preload="none" poster="img/vitrina/rubensantos-desk.jpg" data-k="rubensantos" aria-label="Vista animada del sitio Rubén Santos"></video><video class="hs-vid" muted playsinline preload="none" poster="img/vitrina/arprevencion-desk.jpg" data-k="arprevencion" aria-label="Vista animada del sitio AR Prevención"></video><video class="hs-vid" muted playsinline preload="none" poster="img/vitrina/bocasugart-desk.jpg" data-k="bocasugart" aria-label="Vista animada del sitio Bocasugart"></video><video class="hs-vid" muted playsinline preload="none" poster="img/vitrina/contabilidadesmel-desk.jpg" data-k="contabilidadesmel" aria-label="Vista animada del sitio Contabilidades Mel"></video><video class="hs-vid" muted playsinline preload="none" poster="img/vitrina/katyalmadeluz-desk.jpg" data-k="katyalmadeluz" aria-label="Vista animada del sitio Katy Alma de Luz"></video></div>
         </div>
         <div class="hs-phone" aria-hidden="true"><div class="hs-phone-screen" id="hs-phone"><video class="hs-vid active" muted playsinline preload="none" loop poster="img/vitrina/kenpochile-mob.jpg" data-k="kenpochile" aria-label="Vista animada del sitio KenpoChile"></video><video class="hs-vid" muted playsinline preload="none" loop poster="img/vitrina/makeupcolorive-mob.jpg" data-k="makeupcolorive" aria-label="Vista animada del sitio Makeup Colorive"></video><video class="hs-vid" muted playsinline preload="none" loop poster="img/vitrina/rubensantos-mob.jpg" data-k="rubensantos" aria-label="Vista animada del sitio Rubén Santos"></video><video class="hs-vid" muted playsinline preload="none" loop poster="img/vitrina/arprevencion-mob.jpg" data-k="arprevencion" aria-label="Vista animada del sitio AR Prevención"></video><video class="hs-vid" muted playsinline preload="none" loop poster="img/vitrina/bocasugart-mob.jpg" data-k="bocasugart" aria-label="Vista animada del sitio Bocasugart"></video><video class="hs-vid" muted playsinline preload="none" loop poster="img/vitrina/contabilidadesmel-mob.jpg" data-k="contabilidadesmel" aria-label="Vista animada del sitio Contabilidades Mel"></video><video class="hs-vid" muted playsinline preload="none" loop poster="img/vitrina/katyalmadeluz-mob.jpg" data-k="katyalmadeluz" aria-label="Vista animada del sitio Katy Alma de Luz"></video></div></div>
+
+        <div class="hs-dots" id="hs-dots"><button class="hs-pip active" aria-label="Ver proyecto 1"></button><button class="hs-pip" aria-label="Ver proyecto 2"></button><button class="hs-pip" aria-label="Ver proyecto 3"></button><button class="hs-pip" aria-label="Ver proyecto 4"></button><button class="hs-pip" aria-label="Ver proyecto 5"></button><button class="hs-pip" aria-label="Ver proyecto 6"></button><button class="hs-pip" aria-label="Ver proyecto 7"></button></div>
         </div><!-- FIN hs-stage -->
         <div class="hs-caption">
           <div>
@@ -2403,7 +2405,6 @@
           </div>
           <div class="hs-cap-actions"><button type="button" class="hs-cap-btn" id="hs-port">Ver en portafolio ↓</button><a class="hs-cap-btn" id="hs-link" href="https://kenpochile.cl/" target="_blank" rel="noopener noreferrer">Visitar web ↗</a></div>
         </div>
-        <div class="hs-dots" id="hs-dots"><button class="hs-pip active" aria-label="Ver proyecto 1"></button><button class="hs-pip" aria-label="Ver proyecto 2"></button><button class="hs-pip" aria-label="Ver proyecto 3"></button><button class="hs-pip" aria-label="Ver proyecto 4"></button><button class="hs-pip" aria-label="Ver proyecto 5"></button><button class="hs-pip" aria-label="Ver proyecto 6"></button><button class="hs-pip" aria-label="Ver proyecto 7"></button></div>
         <div class="hs-steps">
           <div class="hs-step"><b><em>1</em>Me cuentas</b>tu negocio y lo que necesitas.</div>
           <div class="hs-step"><b><em>2</em>Te muestro</b>el diseño antes de publicar.</div>
