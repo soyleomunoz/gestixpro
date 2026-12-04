@@ -2392,14 +2392,14 @@
       </div><!-- FIN hero-content -->
 
       <!-- Vitrina de proyectos reales -->
-      <div class="hero-showcase" id="hero-showcase" data-projects='[{"u":"kenpochile.cl","n":"KenpoChile","d":"Sitio de federación con escuelas, blog y contacto directo."},{"u":"makeupcolorive.cl","n":"Makeup Colorive","d":"Landing de maquilladora profesional con servicios y reserva por WhatsApp."},{"u":"rubensantos.cl","l":"https://soyleomunoz.github.io/rubensantosclass/","n":"Rubén Santos","d":"Clases de salsa y bachata con reserva directa por WhatsApp."},{"u":"arprevencion.cl","n":"AR Prevención","d":"Web profesional con servicios, normativa y formulario de contacto."},{"u":"bocasugart.cl","n":"Bocasugart","d":"Pastelería artesanal con catálogo y pedidos por WhatsApp."},{"u":"contabilidadesmel.cl","n":"Contabilidades Mel","d":"Estudio contable con servicios, equipo y contacto con la contadora."},{"u":"katyalmadeluz.cl","n":"Katy Alma de Luz","d":"Terapias de Reiki con planes de sesiones y reserva por WhatsApp."}]'>
+      <div class="hero-showcase" id="hero-showcase">
         <div class="hs-stage"><div class="hs-browser">
           <div class="hs-bar"><span class="hs-dot"></span><span class="hs-dot"></span><span class="hs-dot"></span><span class="hs-url" id="hs-url">kenpochile.cl</span></div>
-          <div class="hs-screen" id="hs-screen"><video class="hs-vid active" muted playsinline preload="none" poster="img/vitrina/kenpochile-desk.jpg" data-k="kenpochile" aria-label="Vista animada del sitio KenpoChile"></video><video class="hs-vid" muted playsinline preload="none" poster="img/vitrina/makeupcolorive-desk.jpg" data-k="makeupcolorive" aria-label="Vista animada del sitio Makeup Colorive"></video><video class="hs-vid" muted playsinline preload="none" poster="img/vitrina/rubensantos-desk.jpg" data-k="rubensantos" aria-label="Vista animada del sitio Rubén Santos"></video><video class="hs-vid" muted playsinline preload="none" poster="img/vitrina/arprevencion-desk.jpg" data-k="arprevencion" aria-label="Vista animada del sitio AR Prevención"></video><video class="hs-vid" muted playsinline preload="none" poster="img/vitrina/bocasugart-desk.jpg" data-k="bocasugart" aria-label="Vista animada del sitio Bocasugart"></video><video class="hs-vid" muted playsinline preload="none" poster="img/vitrina/contabilidadesmel-desk.jpg" data-k="contabilidadesmel" aria-label="Vista animada del sitio Contabilidades Mel"></video><video class="hs-vid" muted playsinline preload="none" poster="img/vitrina/katyalmadeluz-desk.jpg" data-k="katyalmadeluz" aria-label="Vista animada del sitio Katy Alma de Luz"></video></div>
+          <div class="hs-screen" id="hs-screen"></div>
         </div>
-        <div class="hs-phone" aria-hidden="true"><div class="hs-phone-screen" id="hs-phone"><video class="hs-vid active" muted playsinline preload="none" loop poster="img/vitrina/kenpochile-mob.jpg" data-k="kenpochile" aria-label="Vista animada del sitio KenpoChile"></video><video class="hs-vid" muted playsinline preload="none" loop poster="img/vitrina/makeupcolorive-mob.jpg" data-k="makeupcolorive" aria-label="Vista animada del sitio Makeup Colorive"></video><video class="hs-vid" muted playsinline preload="none" loop poster="img/vitrina/rubensantos-mob.jpg" data-k="rubensantos" aria-label="Vista animada del sitio Rubén Santos"></video><video class="hs-vid" muted playsinline preload="none" loop poster="img/vitrina/arprevencion-mob.jpg" data-k="arprevencion" aria-label="Vista animada del sitio AR Prevención"></video><video class="hs-vid" muted playsinline preload="none" loop poster="img/vitrina/bocasugart-mob.jpg" data-k="bocasugart" aria-label="Vista animada del sitio Bocasugart"></video><video class="hs-vid" muted playsinline preload="none" loop poster="img/vitrina/contabilidadesmel-mob.jpg" data-k="contabilidadesmel" aria-label="Vista animada del sitio Contabilidades Mel"></video><video class="hs-vid" muted playsinline preload="none" loop poster="img/vitrina/katyalmadeluz-mob.jpg" data-k="katyalmadeluz" aria-label="Vista animada del sitio Katy Alma de Luz"></video></div></div>
+        <div class="hs-phone" aria-hidden="true"><div class="hs-phone-screen" id="hs-phone"></div></div>
 
-        <div class="hs-dots" id="hs-dots"><button class="hs-pip active" aria-label="Ver proyecto 1"></button><button class="hs-pip" aria-label="Ver proyecto 2"></button><button class="hs-pip" aria-label="Ver proyecto 3"></button><button class="hs-pip" aria-label="Ver proyecto 4"></button><button class="hs-pip" aria-label="Ver proyecto 5"></button><button class="hs-pip" aria-label="Ver proyecto 6"></button><button class="hs-pip" aria-label="Ver proyecto 7"></button></div>
+        <div class="hs-dots" id="hs-dots"></div>
         </div><!-- FIN hs-stage -->
         <div class="hs-caption">
           <div>
@@ -3813,19 +3813,51 @@
 
     document.getElementById('footer-year').textContent = new Date().getFullYear();
 
+    // ─── LISTA DE LA VITRINA ──────────────────────────────────
+    // Más reciente PRIMERO. La vitrina muestra solo los primeros VITRINA_MAX (los últimos trabajados).
+    // Al añadir un proyecto al portafolio: grabar sus videos (tools/grabar_vitrina.js) y agregarlo AL INICIO.
+    // k = nombre de los archivos en img/vitrina/ · u = dominio que se muestra · l = enlace real (opcional, si aún no hay dominio)
+    const VITRINA_MAX = 6;
+    const VITRINA_PROYECTOS = [
+      { k: 'rubensantos',   u: 'rubensantos.cl',   l: 'https://soyleomunoz.github.io/rubensantosclass/', n: 'Rubén Santos',       d: 'Clases de salsa y bachata con reserva directa por WhatsApp.' },
+      { k: 'kenpochile',    u: 'kenpochile.cl',    n: 'KenpoChile',        d: 'Sitio de federación con escuelas, blog y contacto directo.' },
+      { k: 'katyalmadeluz', u: 'katyalmadeluz.cl', n: 'Katy Alma de Luz',  d: 'Terapias de Reiki con planes de sesiones y reserva por WhatsApp.' },
+      { k: 'makeupcolorive',u: 'makeupcolorive.cl',n: 'Makeup Colorive',   d: 'Landing de maquilladora profesional con servicios y reserva por WhatsApp.' },
+      { k: 'bocasugart',    u: 'bocasugart.cl',    n: 'Bocasugart',        d: 'Pastelería artesanal con catálogo y pedidos por WhatsApp.' },
+      { k: 'arprevencion',  u: 'arprevencion.cl',  n: 'AR Prevención',     d: 'Web profesional con servicios, normativa y formulario de contacto.' },
+      { k: 'contabilidadesmel', u: 'contabilidadesmel.cl', n: 'Contabilidades Mel', d: 'Estudio contable con servicios, equipo y contacto con la contadora.' }
+    ];
+
     // ─── HERO VITRINA (videos de proyectos reales) ────────────
     (function () {
       const box = document.getElementById('hero-showcase');
       if (!box) return;
+      // Solo los últimos VITRINA_MAX proyectos; se arman los videos y puntos desde la lista
+      const dataAll = VITRINA_PROYECTOS.slice(0, VITRINA_MAX);
+      const scr = document.getElementById('hs-screen');
+      const phn = document.getElementById('hs-phone');
+      const dotsBox = document.getElementById('hs-dots');
+      const mk = (p, kind) => {
+        const v = document.createElement('video');
+        v.className = 'hs-vid'; v.muted = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+        v.preload = 'none'; v.dataset.k = p.k; v.poster = 'img/vitrina/' + p.k + '-' + kind + '.jpg';
+        v.setAttribute('aria-label', 'Vista animada del sitio ' + p.n);
+        if (kind === 'mob') v.loop = true;
+        return v;
+      };
+      dataAll.forEach(p => {
+        scr.appendChild(mk(p, 'desk')); phn.appendChild(mk(p, 'mob'));
+        const b = document.createElement('button');
+        b.className = 'hs-pip'; b.setAttribute('aria-label', 'Ver proyecto ' + p.n); dotsBox.appendChild(b);
+      });
+      const bigAll = scr.querySelectorAll('video');
+      const smallAll = phn.querySelectorAll('video');
       // Orden aleatorio en cada visita (Fisher-Yates), igual para datos y videos
-      const perm = JSON.parse(box.dataset.projects).map((_, k) => k);
+      const perm = dataAll.map((_, k) => k);
       for (let k = perm.length - 1; k > 0; k--) {
         const j = Math.floor(Math.random() * (k + 1));
         [perm[k], perm[j]] = [perm[j], perm[k]];
       }
-      const dataAll = JSON.parse(box.dataset.projects);
-      const bigAll = box.querySelectorAll('#hs-screen video');
-      const smallAll = box.querySelectorAll('#hs-phone video');
       const data = perm.map(k => dataAll[k]);
       const big = perm.map(k => bigAll[k]);
       const small = perm.map(k => smallAll[k]);

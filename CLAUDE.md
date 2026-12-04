@@ -1,0 +1,33 @@
+# GestixPro – landing (index.html)
+
+Sitio de una sola página (HTML/CSS/JS puro, sin frameworks), publicado en GitHub Pages (gestixpro.cl).
+Responder y comentar en español. Cambios puntuales, con la ubicación exacta, sin reescribir archivos completos.
+
+## Regla fija: portafolio ↔ vitrina del hero
+
+Cada vez que se **añada un proyecto al portafolio** (`#portfolio-grid`), también se añade a la **vitrina del hero**
+con sus videos. La vitrina muestra **siempre los últimos 6 proyectos trabajados** (`VITRINA_MAX = 6`).
+
+Pasos al añadir un proyecto nuevo:
+
+1. Portafolio: crear la card en `#portfolio-grid` (copiar una existente), con su captura `img/pf-<slug>.jpg`
+   (1280×800, inicio de la página) y, si hace falta, su filtro y subetiqueta (`PF_SUBTAG_LABELS`).
+2. Videos de la vitrina: `node tools/grabar_vitrina.js <slug> <carpeta-del-repo-de-la-web> img/vitrina [texto-entrada]`
+   (levanta la web en local y graba escritorio + móvil cuadro a cuadro; deja `img/vitrina/<slug>-{desk,mob}.{mp4,jpg}`).
+   Si la web tiene pantalla de entrada (ej. "Entrar en silencio"), pasar ese texto como 4.º argumento.
+   Requiere Node + `playwright` (Chromium), `ffmpeg` y `python3`. El repo de la web se clona en local (solo lectura basta).
+3. Lista: agregar el proyecto **al inicio** de `VITRINA_PROYECTOS` en `index.html` (más reciente primero).
+   Los primeros 6 son los que se muestran; el más antiguo queda fuera automáticamente (no borrar sus archivos de video).
+   Campos: `k` (slug de archivos), `u` (dominio que se muestra), `n` (nombre; debe coincidir con el `<h3>` de la card del portafolio),
+   `d` (descripción corta), `l` (enlace real, solo si el dominio aún no está comprado: p. ej. la URL de GitHub Pages).
+4. Verificar: la vitrina rota en orden aleatorio, el botón "Ver en portafolio" aplica el filtro y deja la card primera.
+
+## Dominios pendientes
+
+- Rubén Santos: se muestra `rubensantos.cl` pero los enlaces apuntan a `https://soyleomunoz.github.io/rubensantosclass/`
+  (vitrina: campo `l`; portafolio: card "Rubén Santos"). Cambiar a `https://rubensantos.cl/` cuando Leonardo compre el dominio.
+
+## Notas
+
+- Los videos de la vitrina pesan ~150–500 KB cada uno (960 px escritorio / 270 px móvil); la vitrina se oculta bajo 960 px de ancho.
+- Las webs de FWP (SOYFWP y Sin Excusa Clau) ya no están en el portafolio.
