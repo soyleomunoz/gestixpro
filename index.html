@@ -3879,9 +3879,11 @@
         }
         if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
-      // Clic en la mitad izquierda = anterior; mitad derecha = siguiente
+      // Marco grande: mitad izquierda = anterior, mitad derecha = siguiente.
+      // Mini celular (queda a la derecha): siempre avanza.
       box.querySelectorAll('.hs-browser, .hs-phone').forEach(el => {
-        const left = e => e.clientX < el.getBoundingClientRect().left + el.offsetWidth / 2;
+        const forward = el.classList.contains('hs-phone');
+        const left = e => !forward && e.clientX < el.getBoundingClientRect().left + el.offsetWidth / 2;
         el.addEventListener('click', e => show(left(e) ? i - 1 : i + 1));
         el.addEventListener('mousemove', e => { el.style.cursor = left(e) ? 'w-resize' : 'e-resize'; });
       });
