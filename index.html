@@ -2262,22 +2262,22 @@
     .hs-phone-screen video { object-position: top; }
 
     .hs-caption {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 12px;
       margin-top: 46px; padding: 0 4px;
     }
     .hs-cap-title { font-family: var(--font-h); font-weight: 700; font-size: 0.95rem; color: var(--white); }
     .hs-cap-text { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
-    .hs-cap-link { font-size: 0.74rem; font-weight: 600; color: var(--cyan); text-decoration: none; white-space: nowrap; }
-    .hs-cap-link:hover { text-decoration: underline; }
-    .hs-cap-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+    .hs-cap-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .hs-cap-btn {
-      font: inherit; font-size: 0.74rem; font-weight: 700; cursor: pointer;
-      color: var(--white); background: var(--blue);
-      border: 0; border-radius: 20px; padding: 8px 14px; white-space: nowrap;
-      box-shadow: 0 6px 18px rgba(10,75,218,0.35);
-      transition: transform 0.2s, background 0.2s;
+      display: inline-flex; align-items: center; gap: 6px;
+      font: inherit; font-size: 0.74rem; font-weight: 600; line-height: 1;
+      color: var(--ice); background: transparent; text-decoration: none;
+      border: 1px solid rgba(168,216,255,0.28); border-radius: 999px;
+      padding: 8px 14px; cursor: pointer; white-space: nowrap;
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
     }
-    .hs-cap-btn:hover { background: var(--bright); transform: translateY(-1px); }
+    .hs-cap-btn:hover { color: var(--cyan); border-color: var(--cyan); background: rgba(0,194,224,0.06); }
+    .hs-cap-btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
     .pf-card.pf-pulse { animation: pfPulse 2s ease 1; }
     @keyframes pfPulse {
       0%, 100% { box-shadow: 0 0 0 0 rgba(0,194,224,0); }
@@ -2401,7 +2401,7 @@
             <div class="hs-cap-title" id="hs-name">KenpoChile</div>
             <div class="hs-cap-text" id="hs-desc">Sitio de federación con escuelas, blog y contacto directo.</div>
           </div>
-          <div class="hs-cap-actions"><button type="button" class="hs-cap-btn" id="hs-port">Ver en portafolio ↓</button><a class="hs-cap-link" id="hs-link" href="https://kenpochile.cl/" target="_blank" rel="noopener noreferrer">Visitar web →</a></div>
+          <div class="hs-cap-actions"><button type="button" class="hs-cap-btn" id="hs-port">Ver en portafolio ↓</button><a class="hs-cap-btn" id="hs-link" href="https://kenpochile.cl/" target="_blank" rel="noopener noreferrer">Visitar web ↗</a></div>
         </div>
         <div class="hs-dots" id="hs-dots"><button class="hs-pip active" aria-label="Ver proyecto 1"></button><button class="hs-pip" aria-label="Ver proyecto 2"></button><button class="hs-pip" aria-label="Ver proyecto 3"></button><button class="hs-pip" aria-label="Ver proyecto 4"></button><button class="hs-pip" aria-label="Ver proyecto 5"></button><button class="hs-pip" aria-label="Ver proyecto 6"></button><button class="hs-pip" aria-label="Ver proyecto 7"></button></div>
         <div class="hs-steps">
@@ -3856,17 +3856,18 @@
       });
       pips.forEach((p, k) => p.addEventListener('click', () => show(k)));
 
-      // Botón: baja al portafolio con el proyecto actual como primera card
+      // Botón: baja al portafolio con el filtro del proyecto y su card primera
       const norm = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\s]/g, '');
       document.getElementById('hs-port').addEventListener('click', () => {
         const target = [...document.querySelectorAll('#portfolio-grid .pf-card')]
           .find(c => norm(c.querySelector('h3').textContent) === norm(data[i].n));
         const section = document.getElementById('portafolio');
         if (target && typeof renderPortfolio === 'function') {
-          document.querySelectorAll('.pf-filter').forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
-          pfCurrentFilter = 'all';
+          const cat = target.dataset.category.split(' ')[0];
+          document.querySelectorAll('.pf-filter').forEach(b => b.classList.toggle('active', b.dataset.filter === cat));
+          pfCurrentFilter = cat;
           pfCurrentPage = 0;
-          renderSubfilters('all');
+          renderSubfilters(cat);
           restorePortfolioOrder();
           const grid = document.getElementById('portfolio-grid');
           grid.insertBefore(target, grid.firstChild);
