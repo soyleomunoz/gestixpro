@@ -3837,7 +3837,12 @@
         v.addEventListener('error', () => { if (k === i && !paused) setTimeout(() => show(i + 1), 3000); });
       });
       pips.forEach((p, k) => p.addEventListener('click', () => show(k)));
-      box.querySelectorAll('.hs-browser, .hs-phone').forEach(el => el.addEventListener('click', () => show(i + 1)));
+      // Clic en la mitad izquierda = anterior; mitad derecha = siguiente
+      box.querySelectorAll('.hs-browser, .hs-phone').forEach(el => {
+        const left = e => e.clientX < el.getBoundingClientRect().left + el.offsetWidth / 2;
+        el.addEventListener('click', e => show(left(e) ? i - 1 : i + 1));
+        el.addEventListener('mousemove', e => { el.style.cursor = left(e) ? 'w-resize' : 'e-resize'; });
+      });
       box.addEventListener('mouseenter', () => { paused = true; big[i].pause(); small[i].pause(); clearTimeout(fallback); });
       box.addEventListener('mouseleave', () => { paused = false; if (reduced) return; big[i].play().catch(() => {}); small[i].play().catch(() => {}); fallback = setTimeout(() => show(i + 1), 14000); });
 
