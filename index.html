@@ -3813,7 +3813,7 @@
       let i = 0, paused = false, fallback = null;
 
       function load(v, kind) {
-        if (!v.getAttribute('src')) v.src = 'img/vitrina/' + v.dataset.k + '-' + kind + '.mp4';
+        if (!v.getAttribute('src')) { v.preload = 'auto'; v.src = 'img/vitrina/' + v.dataset.k + '-' + kind + '.mp4'; }
       }
       function play(v) { v.currentTime = 0; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
       function show(n, autoplay = true) {
@@ -3828,6 +3828,8 @@
         document.getElementById('hs-link').href = data[i].l || ('https://' + data[i].u + '/');
         if (reduced || !autoplay) return;
         load(big[i], 'desk'); load(small[i], 'mob');
+        const nx = (i + 1) % data.length; // precarga el siguiente para que entre sin espera
+        load(big[nx], 'desk'); load(small[nx], 'mob');
         if (!paused) { play(big[i]); play(small[i]); }
         // Si el video no avanza (error o carga lenta), pasa al siguiente igualmente
         fallback = setTimeout(() => { if (!paused) show(i + 1); }, 14000);
@@ -3848,10 +3850,10 @@
 
       show(0, false); // muestra de inmediato la portada del primer proyecto aleatorio
 
-      // Empieza cuando la página ya cargó, para no competir con el resto del hero
+      // Empieza apenas el HTML está listo (los videos pesan poco y el siguiente se precarga)
       function begin() { if (window.innerWidth > 960) show(0); }
-      if (document.readyState === 'complete') setTimeout(begin, 300);
-      else window.addEventListener('load', () => setTimeout(begin, 300));
+      if (document.readyState !== 'loading') begin();
+      else document.addEventListener('DOMContentLoaded', begin);
     })();
 
     // ─── NAVBAR ───────────────────────────────────────────
