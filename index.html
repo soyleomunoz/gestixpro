@@ -763,23 +763,23 @@
       display: block;
     }
     .hero-sub {
-      margin-top: 14px;
-      font-size: 0.92rem;
+      margin-top: 26px;
+      font-size: 1.06rem;
       color: rgba(245,249,255,0.65);
-      max-width: 520px;
-      line-height: 1.6;
+      max-width: 540px;
+      line-height: 1.65;
       animation: fadeSlideUp 0.8s 0.3s ease both;
     }
     .hero-actions {
-      margin-top: 20px;
+      margin-top: 38px;
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
       animation: fadeSlideUp 0.8s 0.45s ease both;
     }
     .hero-actions .btn {
-      padding: 12px 24px;
-      font-size: 0.82rem;
+      padding: 15px 30px;
+      font-size: 0.9rem;
     }
     @keyframes fadeSlideUp {
       from { opacity:0; transform:translateY(24px); }
@@ -2294,6 +2294,9 @@
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
       margin-top: 16px;
     }
+    .hero-steps { grid-column: 1 / -1; gap: 14px; margin-top: 8px; position: relative; z-index: 2; }
+    .hero-steps .hs-step { padding: 16px 18px; font-size: 0.82rem; }
+    .hero-steps .hs-step b { font-size: 0.92rem; margin-bottom: 4px; }
     .hs-step {
       background: rgba(13,31,60,0.7);
       border: 1px solid rgba(168,216,255,0.1);
@@ -2405,12 +2408,13 @@
           </div>
           <div class="hs-cap-actions"><button type="button" class="hs-cap-btn" id="hs-port">Ver en portafolio ↓</button><a class="hs-cap-btn" id="hs-link" href="https://kenpochile.cl/" target="_blank" rel="noopener noreferrer">Visitar web ↗</a></div>
         </div>
-        <div class="hs-steps">
+      </div><!-- FIN hero-showcase -->
+
+      <div class="hs-steps hero-steps">
           <div class="hs-step"><b><em>1</em>Me cuentas</b>tu negocio y lo que necesitas.</div>
           <div class="hs-step"><b><em>2</em>Te muestro</b>el diseño antes de publicar.</div>
           <div class="hs-step"><b><em>3</em>Publicamos</b>landing en 7 a 14 días hábiles.</div>
         </div>
-      </div><!-- FIN hero-showcase -->
 
       <div class="hero-promise">
         <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Atención directa conmigo por WhatsApp</span>
