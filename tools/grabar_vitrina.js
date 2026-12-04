@@ -10,7 +10,7 @@
  *   node tools/grabar_vitrina.js rubensantos ../rubensantosclass img/vitrina "entrar en silencio"
  *   node tools/grabar_vitrina.js kenpochile ../kenpochile img/vitrina "" 1600   (ancho mayor si algo queda cortado a los lados)
  *
- * Variables opcionales: SOLO=desk|mob (regrabar solo una versión) · WARM=ms (esperar antes de grabar, ej. WARM=14000 en KenpoChile para que las burbujas ya estén a la vista).
+ * Variables opcionales: EXTRA_CSS='...' (CSS extra solo para grabar) · SLOW=0.7 (animaciones de la web más lentas) · CRF=22 (más calidad, para detalles finos como partículas) · SOLO=desk|mob (regrabar solo una versión) · WARM=ms (esperar antes de grabar, ej. WARM=14000 en KenpoChile para que las burbujas ya estén a la vista).
  *
  * Requisitos: Node, `playwright` (con Chromium), `ffmpeg` y `python3`.
  * Levanta el sitio en local (sin red externa), captura el scroll CUADRO A CUADRO
@@ -29,6 +29,8 @@ if (!slug || !siteDir) { console.error('Uso: node tools/grabar_vitrina.js <slug>
 const OUT = path.resolve(outArg || 'img/vitrina');
 fs.mkdirSync(OUT, { recursive: true });
 const PORT = 8900 + Math.floor(Math.random() * 90);
+const SLOW = parseFloat(process.env.SLOW) || 1; // <1 = animaciones de la web más lentas (0.7 = 70 % de la velocidad real)
+const CRFD = parseInt(process.env.CRF, 10) || 0;
 const REST = 24, MOVE = 110, HOLD = 12, FPS = 20;
 const ease = t => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 
@@ -46,6 +48,7 @@ const ease = t => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
     await p.route(/^https?:\/\/(?!localhost)/, r => r.abort()); // sin red externa
     await p.goto(`http://localhost:${PORT}/`, { waitUntil: 'load', timeout: 30000 }).catch(e => console.log(e.message));
     await p.addStyleTag({ content: 'html,body{scroll-behavior:auto !important}' });
+    if (process.env.EXTRA_CSS) await p.addStyleTag({ content: process.env.EXTRA_CSS }); // ej. realzar detalles finos
     await p.waitForTimeout(2200);
     if (gateText) { // pantallas de entrada tipo "Entrar en silencio"
       const g = p.getByText(new RegExp(gateText, 'i')).first();
@@ -66,14 +69,14 @@ const ease = t => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
       const t = Math.min(1, Math.max(0, (k - REST) / MOVE));
       // el evaluate se queda esperando con el tiempo pausado: se lanza y se avanza el reloj a la vez
       const sc = p.evaluate(y => scrollTo(0, y), max * ease(t));
-      await avanzar(1000 / FPS);
+      await avanzar(1000 / FPS * SLOW);
       await sc;
       await p.screenshot({ path: path.join(tmp, `f${String(k).padStart(4, '0')}.jpg`), type: 'jpeg', quality: 85 });
     }
     await ctx.close();
     const mp4 = path.join(OUT, `${slug}-${m}.mp4`);
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(tmp, 'f%04d.jpg'), '-an',
-      '-vf', `scale=${c.scale}:-2`, '-c:v', 'libx264', '-preset', 'slow', '-crf', String(c.crf), '-pix_fmt', 'yuv420p', '-movflags', '+faststart', mp4]);
+      '-vf', `scale=${c.scale}:-2`, '-c:v', 'libx264', '-preset', 'slow', '-crf', String(CRFD || c.crf), '-pix_fmt', 'yuv420p', '-movflags', '+faststart', mp4]);
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', mp4, '-vf', `select=eq(n\\,30),scale=${c.scale}:-2`, '-frames:v', '1', '-q:v', '7', path.join(OUT, `${slug}-${m}.jpg`)]);
     fs.rmSync(tmp, { recursive: true, force: true });
     console.log(`ok ${slug}-${m}: ${(fs.statSync(mp4).size / 1024).toFixed(0)} KB`);
