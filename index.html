@@ -2240,12 +2240,12 @@
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .hs-screen { position: relative; aspect-ratio: 16 / 10; background: var(--deep); }
-    .hs-screen img, .hs-phone-screen img {
+    .hs-screen video, .hs-phone-screen video {
       position: absolute; inset: 0; width: 100%; height: 100%;
       object-fit: cover; object-position: top;
       opacity: 0; transition: opacity 0.7s ease;
     }
-    .hs-screen img.active, .hs-phone-screen img.active { opacity: 1; }
+    .hs-screen video.active, .hs-phone-screen video.active { opacity: 1; }
 
     .hs-phone {
       position: absolute; right: -14px; bottom: 74px;
@@ -2258,7 +2258,7 @@
       overflow: hidden;
     }
     .hs-phone-screen { position: absolute; inset: 0; }
-    .hs-phone-screen img { object-position: top left; }
+    .hs-phone-screen video { object-position: top; }
 
     .hs-caption {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -2374,12 +2374,12 @@
       </div><!-- FIN hero-content -->
 
       <!-- Vitrina de proyectos reales -->
-      <div class="hero-showcase" id="hero-showcase" data-projects='[{"u":"kenpochile.cl","n":"KenpoChile","d":"Sitio de federación con escuelas, blog y contacto directo."},{"u":"bocasugart.cl","n":"Bocasugart","d":"Pastelería artesanal con catálogo y pedidos por WhatsApp."},{"u":"contabilidadesmel.com","n":"Contabilidades Mel","d":"Estudio contable con servicios, equipo y contacto con la contadora."},{"u":"katyalmadeluz.cl","n":"Katy Alma de Luz","d":"Terapias de Reiki con planes de sesiones y reserva por WhatsApp."}]'>
+      <div class="hero-showcase" id="hero-showcase" data-projects='[{"u":"kenpochile.cl","n":"KenpoChile","d":"Sitio de federación con escuelas, blog y contacto directo."},{"u":"arprevencion.cl","n":"AR Prevención","d":"Web profesional con servicios, normativa y formulario de contacto."},{"u":"bocasugart.cl","n":"Bocasugart","d":"Pastelería artesanal con catálogo y pedidos por WhatsApp."},{"u":"contabilidadesmel.com","n":"Contabilidades Mel","d":"Estudio contable con servicios, equipo y contacto con la contadora."},{"u":"katyalmadeluz.cl","n":"Katy Alma de Luz","d":"Terapias de Reiki con planes de sesiones y reserva por WhatsApp."}]'>
         <div class="hs-browser">
           <div class="hs-bar"><span class="hs-dot"></span><span class="hs-dot"></span><span class="hs-dot"></span><span class="hs-url" id="hs-url">kenpochile.cl</span></div>
-          <div class="hs-screen" id="hs-screen"><img src="img/pf-kenpochile.jpg" alt="Sitio web de KenpoChile" class="active" /><img src="img/pf-bocasugart.jpg" alt="Sitio web de Bocasugart" /><img src="img/pf-contabilidadesmel.jpg" alt="Sitio web de Contabilidades Mel" /><img src="img/pf-katyalmadeluz.jpg" alt="Sitio web de Katy Alma de Luz" /></div>
+          <div class="hs-screen" id="hs-screen"><video class="hs-vid active" muted playsinline preload="none" poster="img/vitrina/kenpochile-desk.jpg" data-k="kenpochile" aria-label="Vista animada del sitio KenpoChile"></video><video class="hs-vid" muted playsinline preload="none" poster="img/vitrina/arprevencion-desk.jpg" data-k="arprevencion" aria-label="Vista animada del sitio AR Prevención"></video><video class="hs-vid" muted playsinline preload="none" poster="img/vitrina/bocasugart-desk.jpg" data-k="bocasugart" aria-label="Vista animada del sitio Bocasugart"></video><video class="hs-vid" muted playsinline preload="none" poster="img/vitrina/contabilidadesmel-desk.jpg" data-k="contabilidadesmel" aria-label="Vista animada del sitio Contabilidades Mel"></video><video class="hs-vid" muted playsinline preload="none" poster="img/vitrina/katyalmadeluz-desk.jpg" data-k="katyalmadeluz" aria-label="Vista animada del sitio Katy Alma de Luz"></video></div>
         </div>
-        <div class="hs-phone" aria-hidden="true"><div class="hs-phone-screen" id="hs-phone"><img src="img/pf-kenpochile.jpg" alt="Versión móvil del sitio de KenpoChile" class="active" /><img src="img/pf-bocasugart.jpg" alt="Versión móvil del sitio de Bocasugart" /><img src="img/pf-contabilidadesmel.jpg" alt="Versión móvil del sitio de Contabilidades Mel" /><img src="img/pf-katyalmadeluz.jpg" alt="Versión móvil del sitio de Katy Alma de Luz" /></div></div>
+        <div class="hs-phone" aria-hidden="true"><div class="hs-phone-screen" id="hs-phone"><video class="hs-vid active" muted playsinline preload="none" loop poster="img/vitrina/kenpochile-mob.jpg" data-k="kenpochile" aria-label="Vista animada del sitio KenpoChile"></video><video class="hs-vid" muted playsinline preload="none" loop poster="img/vitrina/arprevencion-mob.jpg" data-k="arprevencion" aria-label="Vista animada del sitio AR Prevención"></video><video class="hs-vid" muted playsinline preload="none" loop poster="img/vitrina/bocasugart-mob.jpg" data-k="bocasugart" aria-label="Vista animada del sitio Bocasugart"></video><video class="hs-vid" muted playsinline preload="none" loop poster="img/vitrina/contabilidadesmel-mob.jpg" data-k="contabilidadesmel" aria-label="Vista animada del sitio Contabilidades Mel"></video><video class="hs-vid" muted playsinline preload="none" loop poster="img/vitrina/katyalmadeluz-mob.jpg" data-k="katyalmadeluz" aria-label="Vista animada del sitio Katy Alma de Luz"></video></div></div>
         <div class="hs-caption">
           <div>
             <div class="hs-cap-title" id="hs-name">KenpoChile</div>
@@ -2387,7 +2387,7 @@
           </div>
           <a class="hs-cap-link" id="hs-link" href="https://kenpochile.cl/" target="_blank" rel="noopener noreferrer">Visitar web →</a>
         </div>
-        <div class="hs-dots" id="hs-dots"><button class="hs-pip active" aria-label="Ver proyecto 1"></button><button class="hs-pip" aria-label="Ver proyecto 2"></button><button class="hs-pip" aria-label="Ver proyecto 3"></button><button class="hs-pip" aria-label="Ver proyecto 4"></button></div>
+        <div class="hs-dots" id="hs-dots"><button class="hs-pip active" aria-label="Ver proyecto 1"></button><button class="hs-pip" aria-label="Ver proyecto 2"></button><button class="hs-pip" aria-label="Ver proyecto 3"></button><button class="hs-pip" aria-label="Ver proyecto 4"></button><button class="hs-pip" aria-label="Ver proyecto 5"></button></div>
         <div class="hs-steps">
           <div class="hs-step"><b><em>1</em>Me cuentas</b>tu negocio y lo que necesitas.</div>
           <div class="hs-step"><b><em>2</em>Te muestro</b>el diseño antes de publicar.</div>
@@ -3770,35 +3770,50 @@
 
     document.getElementById('footer-year').textContent = new Date().getFullYear();
 
-    // ─── HERO VITRINA (rotación de proyectos) ─────────────────
+    // ─── HERO VITRINA (videos de proyectos reales) ────────────
     (function () {
       const box = document.getElementById('hero-showcase');
       if (!box) return;
       const data = JSON.parse(box.dataset.projects);
-      const big = box.querySelectorAll('#hs-screen img');
-      const small = box.querySelectorAll('#hs-phone img');
+      const big = box.querySelectorAll('#hs-screen video');
+      const small = box.querySelectorAll('#hs-phone video');
       const pips = box.querySelectorAll('.hs-pip');
-      let i = 0, timer = null;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let i = 0, paused = false, fallback = null;
+
+      function load(v, kind) {
+        if (!v.getAttribute('src')) v.src = 'img/vitrina/' + v.dataset.k + '-' + kind + '.mp4';
+      }
+      function play(v) { v.currentTime = 0; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
       function show(n) {
         i = (n + data.length) % data.length;
-        big.forEach((im, k) => im.classList.toggle('active', k === i));
-        small.forEach((im, k) => im.classList.toggle('active', k === i));
+        clearTimeout(fallback);
+        big.forEach((v, k) => { v.classList.toggle('active', k === i); if (k !== i) v.pause(); });
+        small.forEach((v, k) => { v.classList.toggle('active', k === i); if (k !== i) v.pause(); });
         pips.forEach((p, k) => p.classList.toggle('active', k === i));
         document.getElementById('hs-url').textContent = data[i].u;
         document.getElementById('hs-name').textContent = data[i].n;
         document.getElementById('hs-desc').textContent = data[i].d;
         document.getElementById('hs-link').href = 'https://' + data[i].u + '/';
+        if (reduced) return;
+        load(big[i], 'desk'); load(small[i], 'mob');
+        if (!paused) { play(big[i]); play(small[i]); }
+        // Si el video no avanza (error o carga lenta), pasa al siguiente igualmente
+        fallback = setTimeout(() => { if (!paused) show(i + 1); }, 14000);
       }
-      function start() {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        stop(); timer = setInterval(() => show(i + 1), 4500);
-      }
-      function stop() { if (timer) clearInterval(timer); timer = null; }
-      pips.forEach((p, k) => p.addEventListener('click', () => { show(k); start(); }));
-      box.querySelectorAll('.hs-browser, .hs-phone').forEach(el => el.addEventListener('click', () => { show(i + 1); start(); }));
-      box.addEventListener('mouseenter', stop);
-      box.addEventListener('mouseleave', start);
-      start();
+      big.forEach((v, k) => {
+        v.addEventListener('ended', () => { if (k === i && !paused) show(i + 1); });
+        v.addEventListener('error', () => { if (k === i && !paused) setTimeout(() => show(i + 1), 3000); });
+      });
+      pips.forEach((p, k) => p.addEventListener('click', () => show(k)));
+      box.querySelectorAll('.hs-browser, .hs-phone').forEach(el => el.addEventListener('click', () => show(i + 1)));
+      box.addEventListener('mouseenter', () => { paused = true; big[i].pause(); small[i].pause(); clearTimeout(fallback); });
+      box.addEventListener('mouseleave', () => { paused = false; if (reduced) return; big[i].play().catch(() => {}); small[i].play().catch(() => {}); fallback = setTimeout(() => show(i + 1), 14000); });
+
+      // Empieza cuando la página ya cargó, para no competir con el resto del hero
+      function begin() { if (window.innerWidth > 960) show(0); }
+      if (document.readyState === 'complete') setTimeout(begin, 300);
+      else window.addEventListener('load', () => setTimeout(begin, 300));
     })();
 
     // ─── NAVBAR ───────────────────────────────────────────
