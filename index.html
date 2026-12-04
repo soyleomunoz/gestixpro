@@ -2247,8 +2247,9 @@
     }
     .hs-screen video.active, .hs-phone-screen video.active { opacity: 1; }
 
+    .hs-stage { position: relative; }
     .hs-phone {
-      position: absolute; right: -14px; bottom: 74px;
+      position: absolute; right: -14px; bottom: -34px;
       width: 24%; min-width: 92px;
       aspect-ratio: 9 / 19;
       background: var(--navy);
@@ -2262,12 +2263,26 @@
 
     .hs-caption {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      margin-top: 14px; padding: 0 4px;
+      margin-top: 46px; padding: 0 4px;
     }
     .hs-cap-title { font-family: var(--font-h); font-weight: 700; font-size: 0.95rem; color: var(--white); }
     .hs-cap-text { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
     .hs-cap-link { font-size: 0.74rem; font-weight: 600; color: var(--cyan); text-decoration: none; white-space: nowrap; }
     .hs-cap-link:hover { text-decoration: underline; }
+    .hs-cap-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+    .hs-cap-btn {
+      font: inherit; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+      color: var(--white); background: var(--blue);
+      border: 0; border-radius: 20px; padding: 8px 14px; white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(10,75,218,0.35);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .hs-cap-btn:hover { background: var(--bright); transform: translateY(-1px); }
+    .pf-card.pf-pulse { animation: pfPulse 2s ease 1; }
+    @keyframes pfPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(0,194,224,0); }
+      25%, 60% { box-shadow: 0 0 0 3px rgba(0,194,224,0.85), 0 0 40px rgba(0,194,224,0.35); }
+    }
     .hs-dots { display: flex; gap: 6px; margin-top: 10px; padding: 0 4px; }
     .hs-pip {
       width: 22px; height: 4px; border-radius: 4px; border: 0; padding: 0; cursor: pointer;
@@ -2375,17 +2390,18 @@
 
       <!-- Vitrina de proyectos reales -->
       <div class="hero-showcase" id="hero-showcase" data-projects='[{"u":"kenpochile.cl","n":"KenpoChile","d":"Sitio de federación con escuelas, blog y contacto directo."},{"u":"makeupcolorive.cl","n":"Makeup Colorive","d":"Landing de maquilladora profesional con servicios y reserva por WhatsApp."},{"u":"rubensantos.cl","l":"https://soyleomunoz.github.io/rubensantosclass/","n":"Rubén Santos","d":"Clases de salsa y bachata con reserva directa por WhatsApp."},{"u":"arprevencion.cl","n":"AR Prevención","d":"Web profesional con servicios, normativa y formulario de contacto."},{"u":"bocasugart.cl","n":"Bocasugart","d":"Pastelería artesanal con catálogo y pedidos por WhatsApp."},{"u":"contabilidadesmel.cl","n":"Contabilidades Mel","d":"Estudio contable con servicios, equipo y contacto con la contadora."},{"u":"katyalmadeluz.cl","n":"Katy Alma de Luz","d":"Terapias de Reiki con planes de sesiones y reserva por WhatsApp."}]'>
-        <div class="hs-browser">
+        <div class="hs-stage"><div class="hs-browser">
           <div class="hs-bar"><span class="hs-dot"></span><span class="hs-dot"></span><span class="hs-dot"></span><span class="hs-url" id="hs-url">kenpochile.cl</span></div>
           <div class="hs-screen" id="hs-screen"><video class="hs-vid active" muted playsinline preload="none" poster="img/vitrina/kenpochile-desk.jpg" data-k="kenpochile" aria-label="Vista animada del sitio KenpoChile"></video><video class="hs-vid" muted playsinline preload="none" poster="img/vitrina/makeupcolorive-desk.jpg" data-k="makeupcolorive" aria-label="Vista animada del sitio Makeup Colorive"></video><video class="hs-vid" muted playsinline preload="none" poster="img/vitrina/rubensantos-desk.jpg" data-k="rubensantos" aria-label="Vista animada del sitio Rubén Santos"></video><video class="hs-vid" muted playsinline preload="none" poster="img/vitrina/arprevencion-desk.jpg" data-k="arprevencion" aria-label="Vista animada del sitio AR Prevención"></video><video class="hs-vid" muted playsinline preload="none" poster="img/vitrina/bocasugart-desk.jpg" data-k="bocasugart" aria-label="Vista animada del sitio Bocasugart"></video><video class="hs-vid" muted playsinline preload="none" poster="img/vitrina/contabilidadesmel-desk.jpg" data-k="contabilidadesmel" aria-label="Vista animada del sitio Contabilidades Mel"></video><video class="hs-vid" muted playsinline preload="none" poster="img/vitrina/katyalmadeluz-desk.jpg" data-k="katyalmadeluz" aria-label="Vista animada del sitio Katy Alma de Luz"></video></div>
         </div>
         <div class="hs-phone" aria-hidden="true"><div class="hs-phone-screen" id="hs-phone"><video class="hs-vid active" muted playsinline preload="none" loop poster="img/vitrina/kenpochile-mob.jpg" data-k="kenpochile" aria-label="Vista animada del sitio KenpoChile"></video><video class="hs-vid" muted playsinline preload="none" loop poster="img/vitrina/makeupcolorive-mob.jpg" data-k="makeupcolorive" aria-label="Vista animada del sitio Makeup Colorive"></video><video class="hs-vid" muted playsinline preload="none" loop poster="img/vitrina/rubensantos-mob.jpg" data-k="rubensantos" aria-label="Vista animada del sitio Rubén Santos"></video><video class="hs-vid" muted playsinline preload="none" loop poster="img/vitrina/arprevencion-mob.jpg" data-k="arprevencion" aria-label="Vista animada del sitio AR Prevención"></video><video class="hs-vid" muted playsinline preload="none" loop poster="img/vitrina/bocasugart-mob.jpg" data-k="bocasugart" aria-label="Vista animada del sitio Bocasugart"></video><video class="hs-vid" muted playsinline preload="none" loop poster="img/vitrina/contabilidadesmel-mob.jpg" data-k="contabilidadesmel" aria-label="Vista animada del sitio Contabilidades Mel"></video><video class="hs-vid" muted playsinline preload="none" loop poster="img/vitrina/katyalmadeluz-mob.jpg" data-k="katyalmadeluz" aria-label="Vista animada del sitio Katy Alma de Luz"></video></div></div>
+        </div><!-- FIN hs-stage -->
         <div class="hs-caption">
           <div>
             <div class="hs-cap-title" id="hs-name">KenpoChile</div>
             <div class="hs-cap-text" id="hs-desc">Sitio de federación con escuelas, blog y contacto directo.</div>
           </div>
-          <a class="hs-cap-link" id="hs-link" href="https://kenpochile.cl/" target="_blank" rel="noopener noreferrer">Visitar web →</a>
+          <div class="hs-cap-actions"><button type="button" class="hs-cap-btn" id="hs-port">Ver en portafolio ↓</button><a class="hs-cap-link" id="hs-link" href="https://kenpochile.cl/" target="_blank" rel="noopener noreferrer">Visitar web →</a></div>
         </div>
         <div class="hs-dots" id="hs-dots"><button class="hs-pip active" aria-label="Ver proyecto 1"></button><button class="hs-pip" aria-label="Ver proyecto 2"></button><button class="hs-pip" aria-label="Ver proyecto 3"></button><button class="hs-pip" aria-label="Ver proyecto 4"></button><button class="hs-pip" aria-label="Ver proyecto 5"></button><button class="hs-pip" aria-label="Ver proyecto 6"></button><button class="hs-pip" aria-label="Ver proyecto 7"></button></div>
         <div class="hs-steps">
@@ -3839,6 +3855,28 @@
         v.addEventListener('error', () => { if (k === i && !paused) setTimeout(() => show(i + 1), 3000); });
       });
       pips.forEach((p, k) => p.addEventListener('click', () => show(k)));
+
+      // Botón: baja al portafolio con el proyecto actual como primera card
+      const norm = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\s]/g, '');
+      document.getElementById('hs-port').addEventListener('click', () => {
+        const target = [...document.querySelectorAll('#portfolio-grid .pf-card')]
+          .find(c => norm(c.querySelector('h3').textContent) === norm(data[i].n));
+        const section = document.getElementById('portafolio');
+        if (target && typeof renderPortfolio === 'function') {
+          document.querySelectorAll('.pf-filter').forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+          pfCurrentFilter = 'all';
+          pfCurrentPage = 0;
+          renderSubfilters('all');
+          restorePortfolioOrder();
+          const grid = document.getElementById('portfolio-grid');
+          grid.insertBefore(target, grid.firstChild);
+          renderPortfolio();
+          target.classList.remove('pf-pulse');
+          setTimeout(() => { void target.offsetWidth; target.classList.add('pf-pulse'); }, 700);
+          setTimeout(() => target.classList.remove('pf-pulse'), 3200);
+        }
+        if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
       // Clic en la mitad izquierda = anterior; mitad derecha = siguiente
       box.querySelectorAll('.hs-browser, .hs-phone').forEach(el => {
         const left = e => e.clientX < el.getBoundingClientRect().left + el.offsetWidth / 2;
