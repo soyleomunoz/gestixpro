@@ -3845,8 +3845,6 @@
         el.addEventListener('click', e => show(left(e) ? i - 1 : i + 1));
         el.addEventListener('mousemove', e => { el.style.cursor = left(e) ? 'w-resize' : 'e-resize'; });
       });
-      box.addEventListener('mouseenter', () => { paused = true; big[i].pause(); small[i].pause(); clearTimeout(fallback); });
-      box.addEventListener('mouseleave', () => { paused = false; if (reduced) return; big[i].play().catch(() => {}); small[i].play().catch(() => {}); fallback = setTimeout(() => show(i + 1), 14000); });
 
       show(0, false); // muestra de inmediato la portada del primer proyecto aleatorio
 
