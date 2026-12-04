@@ -3774,9 +3774,18 @@
     (function () {
       const box = document.getElementById('hero-showcase');
       if (!box) return;
-      const data = JSON.parse(box.dataset.projects);
-      const big = box.querySelectorAll('#hs-screen video');
-      const small = box.querySelectorAll('#hs-phone video');
+      // Orden aleatorio en cada visita (Fisher-Yates), igual para datos y videos
+      const perm = JSON.parse(box.dataset.projects).map((_, k) => k);
+      for (let k = perm.length - 1; k > 0; k--) {
+        const j = Math.floor(Math.random() * (k + 1));
+        [perm[k], perm[j]] = [perm[j], perm[k]];
+      }
+      const dataAll = JSON.parse(box.dataset.projects);
+      const bigAll = box.querySelectorAll('#hs-screen video');
+      const smallAll = box.querySelectorAll('#hs-phone video');
+      const data = perm.map(k => dataAll[k]);
+      const big = perm.map(k => bigAll[k]);
+      const small = perm.map(k => smallAll[k]);
       const pips = box.querySelectorAll('.hs-pip');
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       let i = 0, paused = false, fallback = null;
@@ -3785,7 +3794,7 @@
         if (!v.getAttribute('src')) v.src = 'img/vitrina/' + v.dataset.k + '-' + kind + '.mp4';
       }
       function play(v) { v.currentTime = 0; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
-      function show(n) {
+      function show(n, autoplay = true) {
         i = (n + data.length) % data.length;
         clearTimeout(fallback);
         big.forEach((v, k) => { v.classList.toggle('active', k === i); if (k !== i) v.pause(); });
@@ -3795,7 +3804,7 @@
         document.getElementById('hs-name').textContent = data[i].n;
         document.getElementById('hs-desc').textContent = data[i].d;
         document.getElementById('hs-link').href = 'https://' + data[i].u + '/';
-        if (reduced) return;
+        if (reduced || !autoplay) return;
         load(big[i], 'desk'); load(small[i], 'mob');
         if (!paused) { play(big[i]); play(small[i]); }
         // Si el video no avanza (error o carga lenta), pasa al siguiente igualmente
@@ -3809,6 +3818,8 @@
       box.querySelectorAll('.hs-browser, .hs-phone').forEach(el => el.addEventListener('click', () => show(i + 1)));
       box.addEventListener('mouseenter', () => { paused = true; big[i].pause(); small[i].pause(); clearTimeout(fallback); });
       box.addEventListener('mouseleave', () => { paused = false; if (reduced) return; big[i].play().catch(() => {}); small[i].play().catch(() => {}); fallback = setTimeout(() => show(i + 1), 14000); });
+
+      show(0, false); // muestra de inmediato la portada del primer proyecto aleatorio
 
       // Empieza cuando la página ya cargó, para no competir con el resto del hero
       function begin() { if (window.innerWidth > 960) show(0); }
