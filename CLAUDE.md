@@ -30,5 +30,6 @@ Pasos al añadir un proyecto nuevo:
 
 ## Notas
 
+- Al regrabar videos, subir `VITRINA_V` en index.html (evita caché). El grabador usa tiempo virtual: las animaciones de la web van a velocidad real.
 - Los videos de la vitrina pesan ~150–500 KB cada uno (960 px escritorio / 270 px móvil); la vitrina se oculta bajo 960 px de ancho.
 - Las webs de FWP (SOYFWP y Sin Excusa Clau) ya no están en el portafolio.

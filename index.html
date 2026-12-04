@@ -3818,6 +3818,7 @@
     // Al añadir un proyecto al portafolio: grabar sus videos (tools/grabar_vitrina.js) y agregarlo AL INICIO.
     // k = nombre de los archivos en img/vitrina/ · u = dominio que se muestra · l = enlace real (opcional, si aún no hay dominio)
     const VITRINA_MAX = 6;
+    const VITRINA_V = '20261204'; // subir al regrabar videos (evita caché del navegador)
     const VITRINA_PROYECTOS = [
       { k: 'rubensantos',   u: 'rubensantos.cl',   l: 'https://soyleomunoz.github.io/rubensantosclass/', n: 'Rubén Santos',       d: 'Clases de salsa y bachata con reserva directa por WhatsApp.' },
       { k: 'kenpochile',    u: 'kenpochile.cl',    n: 'KenpoChile',        d: 'Sitio de federación con escuelas, blog y contacto directo.' },
@@ -3840,7 +3841,7 @@
       const mk = (p, kind) => {
         const v = document.createElement('video');
         v.className = 'hs-vid'; v.muted = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-        v.preload = 'none'; v.dataset.k = p.k; v.poster = 'img/vitrina/' + p.k + '-' + kind + '.jpg';
+        v.preload = 'none'; v.dataset.k = p.k; v.poster = 'img/vitrina/' + p.k + '-' + kind + '.jpg?v=' + VITRINA_V;
         v.setAttribute('aria-label', 'Vista animada del sitio ' + p.n);
         if (kind === 'mob') v.loop = true;
         return v;
@@ -3866,7 +3867,7 @@
       let i = 0, paused = false, fallback = null;
 
       function load(v, kind) {
-        if (!v.getAttribute('src')) { v.preload = 'auto'; v.src = 'img/vitrina/' + v.dataset.k + '-' + kind + '.mp4'; }
+        if (!v.getAttribute('src')) { v.preload = 'auto'; v.src = 'img/vitrina/' + v.dataset.k + '-' + kind + '.mp4?v=' + VITRINA_V; }
       }
       function play(v) { v.currentTime = 0; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
       function show(n, autoplay = true) {

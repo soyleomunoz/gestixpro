@@ -52,12 +52,21 @@ const ease = t => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
       if (await g.count()) { await g.click({ timeout: 3000 }).catch(() => {}); await p.waitForTimeout(1200); }
     }
     const max = await p.evaluate(() => Math.min(document.documentElement.scrollHeight - innerHeight, innerHeight * 2.2));
+    // Tiempo virtual: cada cuadro avanza EXACTAMENTE 1/FPS s de la página (animaciones a velocidad real,
+    // aunque la web sea pesada o el equipo lento). Sin esto, las animaciones salen aceleradas.
+    const cdp = await ctx.newCDPSession(p);
+    await cdp.send('Emulation.setVirtualTimePolicy', { policy: 'pause' });
+    const avanzar = ms => new Promise(async res => {
+      cdp.once('Emulation.virtualTimeBudgetExpired', res);
+      await cdp.send('Emulation.setVirtualTimePolicy', { policy: 'pauseIfNetworkFetchesPending', budget: ms });
+    });
     for (let k = 0; k < REST + MOVE + HOLD; k++) {
       const t = Math.min(1, Math.max(0, (k - REST) / MOVE));
-      await p.evaluate(y => scrollTo(0, y), max * ease(t));
-      await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+      // el evaluate se queda esperando con el tiempo pausado: se lanza y se avanza el reloj a la vez
+      const sc = p.evaluate(y => scrollTo(0, y), max * ease(t));
+      await avanzar(1000 / FPS);
+      await sc;
       await p.screenshot({ path: path.join(tmp, `f${String(k).padStart(4, '0')}.jpg`), type: 'jpeg', quality: 85 });
-      if (k < REST) await p.waitForTimeout(50);
     }
     await ctx.close();
     const mp4 = path.join(OUT, `${slug}-${m}.mp4`);
