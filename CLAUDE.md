@@ -15,6 +15,7 @@ Pasos al añadir un proyecto nuevo:
 2. Videos de la vitrina: `node tools/grabar_vitrina.js <slug> <carpeta-del-repo-de-la-web> img/vitrina [texto-entrada]`
    (levanta la web en local y graba escritorio + móvil cuadro a cuadro; deja `img/vitrina/<slug>-{desk,mob}.{mp4,jpg}`).
    Si la web tiene pantalla de entrada (ej. "Entrar en silencio"), pasar ese texto como 4.º argumento.
+   Si algo queda cortado a los lados en escritorio (ej. KenpoChile), grabar con un ancho mayor como 5.º argumento (`"" 1600`).
    Requiere Node + `playwright` (Chromium), `ffmpeg` y `python3`. El repo de la web se clona en local (solo lectura basta).
 3. Lista: agregar el proyecto **al inicio** de `VITRINA_PROYECTOS` en `index.html` (más reciente primero).
    Los primeros 6 son los que se muestran; el más antiguo queda fuera automáticamente (no borrar sus archivos de video).

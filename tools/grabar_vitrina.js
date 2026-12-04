@@ -3,16 +3,19 @@
  * Graba los videos de la vitrina del hero (escritorio + móvil) de una web.
  *
  * Uso:
- *   node tools/grabar_vitrina.js <slug> <carpeta-del-sitio> [carpeta-salida] [texto-del-boton-de-entrada]
+ *   node tools/grabar_vitrina.js <slug> <carpeta-del-sitio> [carpeta-salida] [texto-del-boton-de-entrada] [ancho-escritorio]
  *
  * Ejemplos:
  *   node tools/grabar_vitrina.js makeupcolorive ../makeupcolorive
  *   node tools/grabar_vitrina.js rubensantos ../rubensantosclass img/vitrina "entrar en silencio"
+ *   node tools/grabar_vitrina.js kenpochile ../kenpochile img/vitrina "" 1600   (ancho mayor si algo queda cortado a los lados)
+ *
+ * Variable opcional SOLO=desk|mob para regrabar únicamente una versión.
  *
  * Requisitos: Node, `playwright` (con Chromium), `ffmpeg` y `python3`.
  * Levanta el sitio en local (sin red externa), captura el scroll CUADRO A CUADRO
  * (así es siempre fluido, aunque la web sea pesada) y deja en la carpeta de salida:
- *   <slug>-desk.mp4  <slug>-desk.jpg   (escritorio 1280x800 -> 960 px)
+ *   <slug>-desk.mp4  <slug>-desk.jpg   (escritorio 1280x800, o el ancho indicado, -> 960 px)
  *   <slug>-mob.mp4   <slug>-mob.jpg    (móvil 390x844 -> 270 px)
  */
 const { chromium } = require('playwright');
@@ -21,7 +24,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 
-const [slug, siteDir, outArg, gateText] = process.argv.slice(2);
+const [slug, siteDir, outArg, gateText, deskW] = process.argv.slice(2);
 if (!slug || !siteDir) { console.error('Uso: node tools/grabar_vitrina.js <slug> <carpeta-del-sitio> [salida] [texto-entrada]'); process.exit(1); }
 const OUT = path.resolve(outArg || 'img/vitrina');
 fs.mkdirSync(OUT, { recursive: true });
@@ -33,8 +36,10 @@ const ease = t => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
   const srv = spawn('python3', ['-m', 'http.server', String(PORT), '-d', path.resolve(siteDir)], { stdio: 'ignore' });
   await new Promise(r => setTimeout(r, 900));
   const browser = await chromium.launch();
-  const modes = { desk: { w: 1280, h: 800, mobile: false, scale: 960, crf: 32 }, mob: { w: 390, h: 844, mobile: true, scale: 270, crf: 30 } };
+  const DW = parseInt(deskW, 10) || 1280;
+  const modes = { desk: { w: DW, h: Math.round(DW * 0.625), mobile: false, scale: 960, crf: 32 }, mob: { w: 390, h: 844, mobile: true, scale: 270, crf: 30 } };
   for (const [m, c] of Object.entries(modes)) {
+    if (process.env.SOLO && process.env.SOLO !== m) continue;
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'vitrina-'));
     const ctx = await browser.newContext({ viewport: { width: c.w, height: c.h }, isMobile: c.mobile, hasTouch: c.mobile, deviceScaleFactor: 1 });
     const p = await ctx.newPage();
