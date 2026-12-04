@@ -30,6 +30,7 @@ Pasos al añadir un proyecto nuevo:
 
 ## Notas
 
+- KenpoChile: regrabar con `WARM=14000 ... "" 1600` (burbujas ya a la vista al empezar).
 - Al regrabar videos, subir `VITRINA_V` en index.html (evita caché). El grabador usa tiempo virtual: las animaciones de la web van a velocidad real.
 - Los videos de la vitrina pesan ~150–500 KB cada uno (960 px escritorio / 270 px móvil); la vitrina se oculta bajo 960 px de ancho.
 - Las webs de FWP (SOYFWP y Sin Excusa Clau) ya no están en el portafolio.

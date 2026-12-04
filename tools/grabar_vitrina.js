@@ -10,7 +10,7 @@
  *   node tools/grabar_vitrina.js rubensantos ../rubensantosclass img/vitrina "entrar en silencio"
  *   node tools/grabar_vitrina.js kenpochile ../kenpochile img/vitrina "" 1600   (ancho mayor si algo queda cortado a los lados)
  *
- * Variable opcional SOLO=desk|mob para regrabar únicamente una versión.
+ * Variables opcionales: SOLO=desk|mob (regrabar solo una versión) · WARM=ms (esperar antes de grabar, ej. WARM=14000 en KenpoChile para que las burbujas ya estén a la vista).
  *
  * Requisitos: Node, `playwright` (con Chromium), `ffmpeg` y `python3`.
  * Levanta el sitio en local (sin red externa), captura el scroll CUADRO A CUADRO
@@ -60,6 +60,8 @@ const ease = t => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
       cdp.once('Emulation.virtualTimeBudgetExpired', res);
       await cdp.send('Emulation.setVirtualTimePolicy', { policy: 'pauseIfNetworkFetchesPending', budget: ms });
     });
+    // WARM=ms: deja correr la web (en tiempo virtual) antes de grabar, p. ej. para que las burbujas/partículas ya estén a la vista
+    for (let w = 0; w < (parseInt(process.env.WARM, 10) || 0); w += 500) await avanzar(500);
     for (let k = 0; k < REST + MOVE + HOLD; k++) {
       const t = Math.min(1, Math.max(0, (k - REST) / MOVE));
       // el evaluate se queda esperando con el tiempo pausado: se lanza y se avanza el reloj a la vez
