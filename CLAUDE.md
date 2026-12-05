@@ -25,13 +25,13 @@ Pasos al añadir un proyecto nuevo:
 
 ## Dominios pendientes
 
-- Rubén Santos: se muestra `rubensantos.cl` pero los enlaces apuntan a `https://soyleomunoz.github.io/rubensantosclass/`
+- Rubén Santos: escritorio FIJO grabado en tiempo real (`node tools/grabar_vitrina_real.js rubensantos <repo> img/vitrina "entrar en silencio" desk 8`); móvil con scroll: `SOLO=mob node tools/grabar_vitrina.js rubensantos <repo> img/vitrina "entrar en silencio"`.
   (vitrina: campo `l`; portafolio: card "Rubén Santos"). Cambiar a `https://rubensantos.cl/` cuando Leonardo compre el dominio.
 
 ## Notas
 
 - KenpoChile: `EXTRA_CSS='.particle{zoom:2.4;filter:brightness(2) saturate(1.4)}' WARM=14000 CRF=27 node tools/grabar_vitrina.js kenpochile <repo> img/vitrina "" 1600` (burbujas visibles desde el inicio).
-- Rubén Santos: escritorio fijo (sin scroll) y móvil con scroll: `NOSCROLL=desk SLOW=0.45 node tools/grabar_vitrina.js rubensantos <repo> img/vitrina "entrar en silencio"`.
+- Rubén Santos: escritorio FIJO grabado en tiempo real (`node tools/grabar_vitrina_real.js rubensantos <repo> img/vitrina "entrar en silencio" desk 8`); móvil con scroll: `SOLO=mob node tools/grabar_vitrina.js rubensantos <repo> img/vitrina "entrar en silencio"`.
 - Al regrabar videos, subir `VITRINA_V` en index.html (evita caché). El grabador usa tiempo virtual: las animaciones de la web van a velocidad real.
 - Los videos de la vitrina pesan ~150–500 KB cada uno (960 px escritorio / 270 px móvil); la vitrina se oculta bajo 960 px de ancho.
 - Las webs de FWP (SOYFWP y Sin Excusa Clau) ya no están en el portafolio.
