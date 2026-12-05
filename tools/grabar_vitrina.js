@@ -10,7 +10,7 @@
  *   node tools/grabar_vitrina.js rubensantos ../rubensantosclass img/vitrina "entrar en silencio"
  *   node tools/grabar_vitrina.js kenpochile ../kenpochile img/vitrina "" 1600   (ancho mayor si algo queda cortado a los lados)
  *
- * Variables opcionales: EXTRA_CSS='...' (CSS extra solo para grabar) · SLOW=0.7 (animaciones de la web más lentas) · CRF=22 (más calidad, para detalles finos como partículas) · SOLO=desk|mob (regrabar solo una versión) · WARM=ms (esperar antes de grabar, ej. WARM=14000 en KenpoChile para que las burbujas ya estén a la vista).
+ * Variables opcionales: NOSCROLL=desk|mob (video fijo, sin scroll) · EXTRA_CSS='...' (CSS extra solo para grabar) · SLOW=0.7 (animaciones de la web más lentas) · CRF=22 (más calidad, para detalles finos como partículas) · SOLO=desk|mob (regrabar solo una versión) · WARM=ms (esperar antes de grabar, ej. WARM=14000 en KenpoChile para que las burbujas ya estén a la vista).
  *
  * Requisitos: Node, `playwright` (con Chromium), `ffmpeg` y `python3`.
  * Levanta el sitio en local (sin red externa), captura el scroll CUADRO A CUADRO
@@ -30,6 +30,7 @@ const OUT = path.resolve(outArg || 'img/vitrina');
 fs.mkdirSync(OUT, { recursive: true });
 const PORT = 8900 + Math.floor(Math.random() * 90);
 const SLOW = parseFloat(process.env.SLOW) || 1; // <1 = animaciones de la web más lentas (0.7 = 70 % de la velocidad real)
+const NOSCROLL = process.env.NOSCROLL || ''; // desk|mob: ese video queda fijo (sin scroll), solo animaciones de la web
 const CRFD = parseInt(process.env.CRF, 10) || 0;
 const REST = 24, MOVE = 110, HOLD = 12, FPS = 20;
 const ease = t => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
@@ -68,7 +69,7 @@ const ease = t => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
     for (let k = 0; k < REST + MOVE + HOLD; k++) {
       const t = Math.min(1, Math.max(0, (k - REST) / MOVE));
       // el evaluate se queda esperando con el tiempo pausado: se lanza y se avanza el reloj a la vez
-      const sc = p.evaluate(y => scrollTo(0, y), max * ease(t));
+      const sc = p.evaluate(y => scrollTo(0, y), (NOSCROLL === m ? 0 : max) * ease(t));
       await avanzar(1000 / FPS * SLOW);
       await sc;
       await p.screenshot({ path: path.join(tmp, `f${String(k).padStart(4, '0')}.jpg`), type: 'jpeg', quality: 85 });
