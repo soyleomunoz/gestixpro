@@ -38,7 +38,8 @@ const ease = t => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 (async () => {
   const srv = spawn('python3', ['-m', 'http.server', String(PORT), '-d', path.resolve(siteDir)], { stdio: 'ignore' });
   await new Promise(r => setTimeout(r, 900));
-  const browser = await chromium.launch();
+  // sin hilos aparte para animaciones/compositor: así el reloj virtual manda sobre TODAS las animaciones
+  const browser = await chromium.launch({ args: ['--disable-threaded-animation'] });
   const DW = parseInt(deskW, 10) || 1280;
   const modes = { desk: { w: DW, h: Math.round(DW * 0.625), mobile: false, scale: 960, crf: 32 }, mob: { w: 390, h: 844, mobile: true, scale: 270, crf: 30 } };
   for (const [m, c] of Object.entries(modes)) {
