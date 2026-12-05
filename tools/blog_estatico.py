@@ -285,7 +285,7 @@ img{{max-width:100%;height:auto;display:block}}a{{color:var(--ac)}}:focus-visibl
 .skip{{position:absolute;left:-9999px}}.skip:focus{{left:12px;top:8px;background:var(--ac);color:var(--btn-tx);padding:10px 14px;border-radius:10px;z-index:9}}
 header{{position:sticky;top:0;z-index:5;background:var(--hbg);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}}
 .hd{{max-width:1160px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}}
-.logo{{font-family:{t['fuente_titulos']};font-weight:800;font-size:1.35rem;color:var(--htx);text-decoration:none;display:flex;align-items:center}}.logo img{{height:40px;width:auto}}
+.logo{{font-family:{t['fuente_titulos']};font-weight:800;font-size:1.35rem;color:var(--htx);text-decoration:none;display:flex;align-items:center}}.logo img{{height:40px;width:auto}}.logo{{flex-direction:column;align-items:flex-start;line-height:1.05}}.logo small{{margin-top:3px;font-size:.42em;font-weight:600;letter-spacing:.22em;text-transform:uppercase;opacity:.65}}
 .hd nav{{display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-end;align-items:center}}
 .hd nav a{{text-decoration:none;color:var(--htx);font-weight:600;font-size:.9rem;padding:8px 11px;border-radius:999px;white-space:nowrap}}.hd nav a:hover{{background:color-mix(in srgb,var(--htx) 12%,transparent)}}
 .hd nav a.cta{{background:var(--ac);color:var(--btn-tx)}}

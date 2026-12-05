@@ -10,7 +10,7 @@
     "url": "https://gestixpro.cl/"
   },
   "ancla_blog": "#blog",
-  "logo_html": "Gestix<span style=\"color:#00c2e0\">Pro</span>",
+  "logo_html": "Gestix<span style=\"color:#00c2e0\">Pro</span><small>Agencia Digital</small>",
   "nav": [
     [
       "Servicios",
