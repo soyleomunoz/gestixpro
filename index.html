@@ -2122,11 +2122,15 @@
     .pf-card.featured { grid-column: span 2; }
     .pf-card.featured .pf-preview { height: 280px; }
     /* Familia Gestix: las 2 empresas propias van destacadas y siempre primero */
-    .pf-familia-note { margin: 0 auto 28px; max-width: 860px; padding: 22px 26px; border: 1px solid rgba(0,194,224,0.4); border-radius: 18px; background: linear-gradient(135deg, rgba(0,194,224,0.10), rgba(30,111,255,0.06)); text-align: center; }
+    .pf-familia-note { margin: 26px auto 28px; max-width: 860px; padding: 22px 26px; border: 1px solid rgba(0,194,224,0.4); border-radius: 18px; background: linear-gradient(135deg, rgba(0,194,224,0.10), rgba(30,111,255,0.06)); text-align: center; }
     .pf-familia-note[hidden] { display: none; }
     .pf-familia-note strong { display: block; font-family: var(--font-h); font-size: 1.1rem; color: var(--white); margin-bottom: 8px; }
     .pf-familia-note p { margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-    .pf-familia-note b { color: var(--cyan); font-weight: 700; }
+        .pf-familia-note .gx-n { font-family: var(--font-h); font-weight: 800; color: #fff; letter-spacing: -0.01em; }
+    .pf-familia-note .gx-n b { font-weight: 800; }
+    .pf-familia-note .gx-n.pro b { color: #00c2e0; }
+    .pf-familia-note .gx-n.go b { color: #FF6B1A; }
+    .pf-familia-note .gx-n.home b { color: #C9974A; }
     .pf-card.pf-familia { border-color: rgba(0,194,224,0.45); box-shadow: 0 0 0 1px rgba(0,194,224,0.18), 0 18px 48px rgba(0,194,224,0.10); position: relative; }
     .pf-card.pf-familia .pf-preview::after { content: '★ Familia Gestix'; position: absolute; top: 14px; left: 14px; z-index: 3; padding: 6px 12px; border-radius: 999px; background: var(--cyan); color: #04101f; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; box-shadow: 0 6px 18px rgba(0,0,0,0.35); }
     .pf-filter.pf-filter-familia { border-color: rgba(0,194,224,0.55); color: var(--cyan); }
@@ -2817,7 +2821,7 @@
       <div class="portfolio-subfilters" id="portfolio-subfilters" role="group" aria-label="Filtrar por subcategoría"></div>
       <div class="pf-familia-note" id="pf-familia-note" hidden>
         <strong>Tres empresas, una misma familia</strong>
-        <p><b>GestixPro</b> (agencia digital), <b>GestixGo</b> (transporte de pasajeros) y <b>GestixHome</b> (venta de propiedades) son empresas hermanas creadas por Leonardo Muñoz. Cada una atiende un rubro distinto, pero todas comparten la misma forma de trabajar: orden, tecnología y trato directo.</p>
+        <p><span class="gx-n pro">Gestix<b>Pro</b></span> (agencia digital), <span class="gx-n go">Gestix<b>Go</b></span> (transporte de pasajeros) y <span class="gx-n home">Gestix<b>Home</b></span> (venta de propiedades) son empresas hermanas creadas por Leonardo Muñoz. Cada una atiende un rubro distinto, pero todas comparten la misma forma de trabajar: orden, tecnología y trato directo.</p>
       </div>
       <div class="portfolio-grid" id="portfolio-grid">
 
