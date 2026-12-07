@@ -1698,25 +1698,25 @@
     footer {
       background: var(--deep);
       border-top: 1px solid var(--border);
-      padding: 72px 0 32px;
+      padding: 40px 0 18px;
     }
     .footer-top {
       display: grid;
       grid-template-columns: 1.6fr 1fr 1fr 1fr;
-      gap: 48px;
+      gap: 32px;
       padding-bottom: 0;
     }
     .footer-brand p {
       color: var(--muted);
       font-size: 0.88rem;
-      margin-top: 14px;
+      margin-top: 10px;
       max-width: 260px;
       line-height: 1.7;
     }
     .footer-socials {
       display: flex;
       gap: 10px;
-      margin-top: 22px;
+      margin-top: 14px;
     }
     .social-btn {
       width: 38px; height: 38px;
@@ -1737,9 +1737,9 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--ice);
-      margin-bottom: 18px;
+      margin-bottom: 12px;
     }
-    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul { display: flex; flex-direction: column; gap: 6px; }
     .footer-col ul li a {
       font-size: 0.87rem;
       color: var(--muted);
@@ -1750,9 +1750,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 28px;
+      padding-top: 14px;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 8px 14px;
     }
     .footer-bottom p { font-size: 0.82rem; color: var(--muted); }
     .footer-bottom a { color: var(--cyan); }
@@ -1760,11 +1760,11 @@
 
     /* FAMILIA GESTIX · inicio — bloque compartido: mismo código en gestixpro, gestixgo y gestixhome.
        Logos oficiales: si cambia un logo en cualquiera de las 3 webs, actualizar este bloque en las 3. */
-    .gxf{margin-top:40px;padding:24px;border-radius:var(--gxf-radio,20px);border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.025);display:grid;gap:18px}
+    .gxf{margin-top:24px;padding:16px 20px;border-radius:var(--gxf-radio,20px);border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.025);display:grid;gap:12px}
     .gxf-intro{margin:0;font-family:"DM Sans",system-ui,sans-serif;font-size:.92rem;line-height:1.6;color:rgba(231,236,245,.62)}
     .gxf-intro strong{display:block;color:#fff;font-weight:600;font-size:1rem}
-    .gxf-list{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
-    .gxf-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;padding:16px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);text-decoration:none;transition:border-color .25s,transform .25s}
+    .gxf-list{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+    .gxf-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;padding:11px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);text-decoration:none;transition:border-color .25s,transform .25s}
     a.gxf-card:hover{border-color:rgba(255,255,255,.24);transform:translateY(-2px)}
     .gxf-tag{flex:none;font-family:"DM Sans",system-ui,sans-serif;font-size:.74rem;font-weight:500;line-height:1.4;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:rgba(231,236,245,.75);white-space:nowrap}
     .gxf-card.is-here{border-color:var(--gxf-borde);background:var(--gxf-fondo)}
@@ -1782,15 +1782,15 @@
     .gxf-logo.home b{color:#C9974A}
     .gxf-logo.home small{margin-right:-.22em;margin-top:3px;font-size:.42em;font-weight:500;letter-spacing:.22em;color:#A9BDB8}
     @media (min-width:1080px){.gxf-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:480px){.gxf{padding:18px}.gxf-card{padding:14px}.gxf-logo{font-size:1.1rem}}
+@media (max-width:480px){.gxf{padding:14px}.gxf-card{padding:10px 12px}.gxf-logo{font-size:1.1rem}}
         /* FAMILIA GESTIX · fin */
     /* Familia Gestix · colores de este sitio (tarjeta "Estás aquí") */
     .gxf{--gxf-radio:var(--radius);--gxf-borde:rgba(0,194,224,.5);--gxf-fondo:rgba(0,194,224,.07);--gxf-etiqueta:linear-gradient(135deg,var(--blue),var(--bright));--gxf-etiqueta-texto:#fff}
-    .gxf{margin-top:48px}
+    .gxf{margin-top:28px}
     .footer-logo-svg { height: 0.82rem; width: auto; }
 
     @media (max-width: 900px) {
-      .footer-top { grid-template-columns: 1fr 1fr; gap: 36px; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 24px; }
     }
     @media (max-width: 540px) {
       .footer-top { grid-template-columns: 1fr; }
