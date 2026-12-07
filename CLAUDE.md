@@ -5,6 +5,8 @@ Responder y comentar en español. Cambios puntuales, con la ubicación exacta, s
 
 ## Regla fija: portafolio ↔ vitrina del hero
 
+**Orden de la vitrina: fijo, del último proyecto creado al más antiguo** (sin aleatorio; orden = el de `VITRINA_PROYECTOS`, por fecha de creación de cada web: Rubén Santos, Makeup Colorive, Katy Alma de Luz, KenpoChile, AR Prevención, Bocasugart, Contabilidades Mel).
+
 **La vitrina muestra solo webs de CLIENTES.** Las empresas propias (GestixGo, GestixHome; tarjetas "Familia Gestix") van únicamente en el portafolio, nunca en la vitrina.
 
 Cada vez que se **añada un proyecto de un cliente al portafolio** (`#portfolio-grid`), también se añade a la **vitrina del hero**
@@ -23,7 +25,7 @@ Pasos al añadir un proyecto nuevo:
    Los primeros 6 son los que se muestran; el más antiguo queda fuera automáticamente (no borrar sus archivos de video).
    Campos: `k` (slug de archivos), `u` (dominio que se muestra), `n` (nombre; debe coincidir con el `<h3>` de la card del portafolio),
    `d` (descripción corta), `l` (enlace real, solo si el dominio aún no está comprado: p. ej. la URL de GitHub Pages).
-4. Verificar: la vitrina rota en orden aleatorio, el botón "Ver en portafolio" aplica el filtro y deja la card primera.
+4. Verificar: la vitrina rota en orden fijo (el nuevo primero), el botón "Ver en portafolio" aplica el filtro y deja la card primera.
 
 ## Portafolio: Familia Gestix (destacadas)
 

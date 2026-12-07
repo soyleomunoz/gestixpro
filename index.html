@@ -3942,11 +3942,11 @@
     const VITRINA_V = '20261204h'; // subir al regrabar videos (evita caché del navegador)
     const VITRINA_PROYECTOS = [
       { k: 'rubensantos',   u: 'rubensantos.cl',   l: 'https://soyleomunoz.github.io/rubensantosclass/', n: 'Rubén Santos',       d: 'Clases de salsa y bachata con reserva directa por WhatsApp.' },
-      { k: 'kenpochile',    u: 'kenpochile.cl',    n: 'KenpoChile',        d: 'Sitio de federación con escuelas, blog y contacto directo.' },
-      { k: 'katyalmadeluz', u: 'katyalmadeluz.cl', n: 'Katy Alma de Luz',  d: 'Terapias de Reiki con planes de sesiones y reserva por WhatsApp.' },
       { k: 'makeupcolorive',u: 'makeupcolorive.cl',n: 'Makeup Colorive',   d: 'Landing de maquilladora profesional con servicios y reserva por WhatsApp.' },
-      { k: 'bocasugart',    u: 'bocasugart.cl',    n: 'Bocasugart',        d: 'Pastelería artesanal con catálogo y pedidos por WhatsApp.' },
+      { k: 'katyalmadeluz', u: 'katyalmadeluz.cl', n: 'Katy Alma de Luz',  d: 'Terapias de Reiki con planes de sesiones y reserva por WhatsApp.' },
+      { k: 'kenpochile',    u: 'kenpochile.cl',    n: 'KenpoChile',        d: 'Sitio de federación con escuelas, blog y contacto directo.' },
       { k: 'arprevencion',  u: 'arprevencion.cl',  n: 'AR Prevención',     d: 'Web profesional con servicios, normativa y formulario de contacto.' },
+      { k: 'bocasugart',    u: 'bocasugart.cl',    n: 'Bocasugart',        d: 'Pastelería artesanal con catálogo y pedidos por WhatsApp.' },
       { k: 'contabilidadesmel', u: 'contabilidadesmel.cl', n: 'Contabilidades Mel', d: 'Estudio contable con servicios, equipo y contacto con la contadora.' }
     ];
 
@@ -3974,12 +3974,8 @@
       });
       const bigAll = scr.querySelectorAll('video');
       const smallAll = phn.querySelectorAll('video');
-      // Orden aleatorio en cada visita (Fisher-Yates), igual para datos y videos
+      // Orden fijo: el 1.º es el último proyecto creado (el orden de VITRINA_PROYECTOS), y así sucesivamente
       const perm = dataAll.map((_, k) => k);
-      for (let k = perm.length - 1; k > 0; k--) {
-        const j = Math.floor(Math.random() * (k + 1));
-        [perm[k], perm[j]] = [perm[j], perm[k]];
-      }
       const data = perm.map(k => dataAll[k]);
       const big = perm.map(k => bigAll[k]);
       const small = perm.map(k => smallAll[k]);
