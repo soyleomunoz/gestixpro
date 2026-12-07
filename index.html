@@ -1769,6 +1769,11 @@
     .gxf-tag{flex:none;font-family:"DM Sans",system-ui,sans-serif;font-size:.74rem;font-weight:500;line-height:1.4;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:rgba(231,236,245,.75);white-space:nowrap}
     .gxf-card.is-here{border-color:var(--gxf-borde);background:var(--gxf-fondo)}
     .gxf-card.is-here .gxf-tag{background:var(--gxf-etiqueta);color:var(--gxf-etiqueta-texto);border-color:transparent;font-weight:600}
+.gxf-card.is-here{position:relative;overflow:hidden;isolation:isolate;animation:gxf-pulso 3.2s ease-in-out infinite}
+.gxf-card.is-here::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 35%,var(--gxf-brillo) 50%,transparent 65%);background-size:250% 100%;animation:gxf-brillo 5s ease-in-out infinite}
+@keyframes gxf-pulso{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 18px -2px var(--gxf-brillo)}}
+@keyframes gxf-brillo{0%,55%{background-position:120% 0}100%{background-position:-20% 0}}
+@media (prefers-reduced-motion:reduce){.gxf-card.is-here,.gxf-card.is-here::after{animation:none}}
     .gxf-logo{display:inline-flex;flex-direction:column;align-items:flex-end;font-family:"Syne",system-ui,sans-serif;font-weight:800;font-size:1.25rem;line-height:1.05;color:#fff;white-space:nowrap}
     .gxf-logo b{font-weight:800}
     .gxf-logo small{display:block;font-family:"DM Sans",system-ui,sans-serif;text-transform:uppercase}
@@ -1785,7 +1790,7 @@
 @media (max-width:480px){.gxf{padding:14px}.gxf-card{padding:10px 12px}.gxf-logo{font-size:1.1rem}}
         /* FAMILIA GESTIX · fin */
     /* Familia Gestix · colores de este sitio (tarjeta "Estás aquí") */
-    .gxf{--gxf-radio:var(--radius);--gxf-borde:rgba(0,194,224,.5);--gxf-fondo:rgba(0,194,224,.07);--gxf-etiqueta:linear-gradient(135deg,var(--blue),var(--bright));--gxf-etiqueta-texto:#fff}
+    .gxf{--gxf-radio:var(--radius);--gxf-borde:rgba(0,194,224,.5);--gxf-fondo:rgba(0,194,224,.07);--gxf-etiqueta:linear-gradient(135deg,var(--blue),var(--bright));--gxf-etiqueta-texto:#fff;--gxf-brillo:rgba(0,194,224,.22)}
     .gxf{margin-top:28px}
     .footer-logo-svg { height: 0.82rem; width: auto; }
 
