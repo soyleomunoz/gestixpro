@@ -1756,7 +1756,9 @@
     }
     .footer-bottom p { font-size: 0.82rem; color: var(--muted); }
     .footer-bottom a { color: var(--cyan); }
-    .footer-credit { display: flex; align-items: center; gap: 4px; }
+    .footer-credit { margin: 0; }
+    .marca-txt { color: var(--white); }
+    .marca-txt span { color: var(--cyan); }
 
     /* FAMILIA GESTIX · inicio — bloque compartido: mismo código en gestixpro, gestixgo y gestixhome.
        Logos oficiales: si cambia un logo en cualquiera de las 3 webs, actualizar este bloque en las 3. */
@@ -1792,7 +1794,6 @@
     /* Familia Gestix · colores de este sitio (tarjeta "Estás aquí") */
     .gxf{--gxf-radio:var(--radius);--gxf-borde:rgba(0,194,224,.5);--gxf-fondo:rgba(0,194,224,.07);--gxf-etiqueta:linear-gradient(135deg,var(--blue),var(--bright));--gxf-etiqueta-texto:#fff;--gxf-brillo:rgba(0,194,224,.22)}
     .gxf{margin-top:28px}
-    .footer-logo-svg { height: 0.82rem; width: auto; }
 
     @media (max-width: 900px) {
       .footer-top { grid-template-columns: 1fr 1fr; gap: 24px; }
@@ -3570,15 +3571,8 @@
       <!-- FAMILIA GESTIX · fin -->
 
       <div class="footer-bottom">
-        <p class="footer-credit">© <span id="footer-year"></span>
-          <svg class="footer-logo-svg" viewBox="0 0 70 13" role="img" aria-label="GestixPro" xmlns="http://www.w3.org/2000/svg">
-            <text x="0" y="10.5" font-family="var(--font-b), Arial, Helvetica, sans-serif" font-size="14" font-weight="700" letter-spacing="-0.2"><tspan fill="var(--white)">Gestix</tspan><tspan fill="var(--cyan)">Pro</tspan></text>
-          </svg> Todos los derechos reservados. Hecho con ❤️ en Chile.</p>
-        <p class="footer-credit">Diseñado por
-          <svg class="footer-logo-svg" viewBox="0 0 70 13" role="img" aria-label="GestixPro" xmlns="http://www.w3.org/2000/svg">
-            <text x="0" y="10.5" font-family="var(--font-b), Arial, Helvetica, sans-serif" font-size="14" font-weight="700" letter-spacing="-0.2"><tspan fill="var(--white)">Gestix</tspan><tspan fill="var(--cyan)">Pro</tspan></text>
-          </svg>
-        </p>
+        <p class="footer-credit">© <span id="footer-year"></span> <span class="marca-txt">Gestix<span>Pro</span></span>. Todos los derechos reservados. Hecho con ❤️ en Chile.</p>
+        <p class="footer-credit">Diseñado por <span class="marca-txt">Gestix<span>Pro</span></span></p>
       </div>
     </div>
   </footer>
