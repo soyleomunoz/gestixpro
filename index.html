@@ -2121,6 +2121,16 @@
     .pf-card:hover .pf-link { gap: 10px; }
     .pf-card.featured { grid-column: span 2; }
     .pf-card.featured .pf-preview { height: 280px; }
+    /* Familia Gestix: las 2 empresas propias van destacadas y siempre primero */
+    .pf-card.pf-familia { border-color: rgba(0,194,224,0.45); box-shadow: 0 0 0 1px rgba(0,194,224,0.18), 0 18px 48px rgba(0,194,224,0.10); position: relative; }
+    .pf-card.pf-familia .pf-preview::after { content: '★ Familia Gestix'; position: absolute; top: 14px; left: 14px; z-index: 3; padding: 6px 12px; border-radius: 999px; background: var(--cyan); color: #04101f; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; box-shadow: 0 6px 18px rgba(0,0,0,0.35); }
+    .portfolio-grid { grid-auto-flow: dense; }
+    .pf-card.pf-familia .pf-preview { height: 360px; }
+    .pf-card.pf-familia h3 { font-size: 1.35rem; }
+    .portfolio-grid.pf-solo-familia { grid-template-columns: repeat(2, 1fr); }
+    .portfolio-grid.pf-solo-familia .pf-card.featured { grid-column: span 1; }
+    .pf-filter.pf-filter-familia { border-color: rgba(0,194,224,0.55); color: var(--cyan); }
+    .pf-filter.pf-filter-familia.active { color: #04101f; }
     .portfolio-cta {
       text-align: center;
       margin-top: 52px;
@@ -2796,6 +2806,7 @@
       </div>
       <div class="portfolio-filters reveal" style="transition-delay:0.05s" role="group" aria-label="Filtrar proyectos por categoría">
         <button class="pf-filter active" data-filter="all">Todos</button>
+        <button class="pf-filter pf-filter-familia" data-filter="familia">Familia Gestix</button>
         <button class="pf-filter" data-filter="corporativo">Corporativo</button>
         <button class="pf-filter" data-filter="baile">Baile</button>
         <button class="pf-filter" data-filter="belleza">Belleza</button>
@@ -2805,6 +2816,48 @@
       </div>
       <div class="portfolio-subfilters" id="portfolio-subfilters" role="group" aria-label="Filtrar por subcategoría"></div>
       <div class="portfolio-grid" id="portfolio-grid">
+
+        <!-- GestixGo · Familia Gestix -->
+        <article class="pf-card featured pf-familia reveal" data-category="familia" data-subtags="transporte" style="transition-delay:0.05s">
+          <div class="pf-preview">
+            <img class="pf-thumb-img" src="img/pf-gestixgo.jpg" alt="Captura de pantalla del sitio web GestixGo, transporte de pasajeros" loading="lazy" />
+            <div class="pf-overlay" aria-hidden="true">
+              <button class="pf-overlay-btn primary" data-action="preview" data-url="https://soyleomunoz.github.io/gestixgo/" data-title="GestixGo" data-desc="Transporte de pasajeros, turismo y encomiendas desde Santiago, con software de gestión propio.">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Vista previa
+              </button>
+              <a href="https://soyleomunoz.github.io/gestixgo/" target="_blank" rel="noopener noreferrer" class="pf-overlay-btn secondary">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Abrir web
+              </a>
+            </div>
+          </div>
+          <div class="pf-body">
+            <div class="pf-tags"><span class="pf-tag pf-tag-main" data-filter="familia">Familia Gestix</span><span class="pf-tag" data-subfilter="transporte">Transporte</span></div>
+            <h3>GestixGo</h3>
+            <p>Mi empresa de transporte de pasajeros: turismo, traslados, transporte de personal y encomiendas, con viajes especiales dentro y fuera de Chile y un software de gestión propio.</p>
+            <a href="https://soyleomunoz.github.io/gestixgo/" target="_blank" rel="noopener noreferrer" class="pf-link">soyleomunoz.github.io/gestixgo <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5l7 7-7 7"/><path d="M5 12h14"/></svg></a>
+          </div>
+        </article>
+
+        <!-- GestixHome · Familia Gestix -->
+        <article class="pf-card featured pf-familia reveal" data-category="familia" data-subtags="propiedades" style="transition-delay:0.1s">
+          <div class="pf-preview">
+            <img class="pf-thumb-img" src="img/pf-gestixhome.jpg" alt="Captura de pantalla del sitio web GestixHome, venta de propiedades" loading="lazy" />
+            <div class="pf-overlay" aria-hidden="true">
+              <button class="pf-overlay-btn primary" data-action="preview" data-url="https://soyleomunoz.github.io/gestixhome/" data-title="GestixHome" data-desc="Venta de propiedades con recorrido 360°, tour virtual y plano.">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Vista previa
+              </button>
+              <a href="https://soyleomunoz.github.io/gestixhome/" target="_blank" rel="noopener noreferrer" class="pf-overlay-btn secondary">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Abrir web
+              </a>
+            </div>
+          </div>
+          <div class="pf-body">
+            <div class="pf-tags"><span class="pf-tag pf-tag-main" data-filter="familia">Familia Gestix</span><span class="pf-tag" data-subfilter="propiedades">Propiedades</span></div>
+            <h3>GestixHome</h3>
+            <p>Mi marca de venta de propiedades en Santiago y alrededores: cada propiedad se presenta con recorrido 360°, tour virtual y plano antes de visitarla.</p>
+            <a href="https://soyleomunoz.github.io/gestixhome/" target="_blank" rel="noopener noreferrer" class="pf-link">soyleomunoz.github.io/gestixhome <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5l7 7-7 7"/><path d="M5 12h14"/></svg></a>
+          </div>
+        </article>
 
         <!-- Contabilidades Mel -->
         <article class="pf-card reveal" data-category="servicios" data-subtags="contabilidad" style="transition-delay:0.1s">
@@ -4182,22 +4235,23 @@
       camping: 'Camping', naturaleza: 'Naturaleza', postres: 'Postres',
       deportes: 'Deportes', 'artes-marciales': 'Artes Marciales',
       prevencion: 'Prevención', laboral: 'Laboral',
-      reiki: 'Reiki', terapias: 'Terapias', maquillaje: 'Maquillaje', clases: 'Clases'
+      transporte: 'Transporte', propiedades: 'Propiedades', reiki: 'Reiki', terapias: 'Terapias', maquillaje: 'Maquillaje', clases: 'Clases'
     };
 
     function isMobile() { return window.innerWidth <= 640; }
-    function itemsPerPage() { return isMobile() ? ITEMS_MOBILE : ITEMS_DESKTOP; }
+    function itemsPerPage() { return isMobile() ? ITEMS_MOBILE : (pfCurrentFilter === 'all' && !pfCurrentSubfilter ? 7 : ITEMS_DESKTOP); }
 
     const pfOriginalOrder = [...document.querySelectorAll('#portfolio-grid .pf-card')];
 
     function shufflePortfolioGrid() {
       const grid = document.getElementById('portfolio-grid');
-      const cards = [...pfOriginalOrder];
+      const fijas = pfOriginalOrder.filter(c => c.classList.contains('pf-familia'));
+      const cards = pfOriginalOrder.filter(c => !c.classList.contains('pf-familia'));
       for (let i = cards.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [cards[i], cards[j]] = [cards[j], cards[i]];
       }
-      cards.forEach(card => grid.appendChild(card));
+      [...fijas, ...cards].forEach(card => grid.appendChild(card));
     }
 
     function restorePortfolioOrder() {
@@ -4305,6 +4359,7 @@
       const end       = start + perPage;
 
       updateTagHighlights();
+      document.getElementById('portfolio-grid').classList.toggle('pf-solo-familia', pfCurrentFilter === 'familia');
 
       // Ocultar todas las cards
       document.querySelectorAll('.pf-card').forEach(c => c.classList.add('hidden'));

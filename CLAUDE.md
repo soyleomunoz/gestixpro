@@ -23,6 +23,12 @@ Pasos al añadir un proyecto nuevo:
    `d` (descripción corta), `l` (enlace real, solo si el dominio aún no está comprado: p. ej. la URL de GitHub Pages).
 4. Verificar: la vitrina rota en orden aleatorio, el botón "Ver en portafolio" aplica el filtro y deja la card primera.
 
+## Portafolio: Familia Gestix (destacadas)
+
+- GestixGo y GestixHome van al inicio del portafolio como cards destacadas (`pf-card featured pf-familia`, categoría `familia`, filtro "Familia Gestix").
+  Siempre quedan primeras, incluso con el orden aleatorio (`shufflePortfolioGrid` las fija). GestixPro no va (es el sitio donde está el portafolio).
+- Enlaces actuales: https://soyleomunoz.github.io/gestixgo/ y .../gestixhome/ (cambiar cuando tengan dominio propio; también en la franja del footer).
+
 ## Dominios pendientes
 
 - Rubén Santos: escritorio grabado en TIEMPO REAL con scroll, con interpolación entre cuadros (el modo cuadro a cuadro acelera sus animaciones; el render headless da ~12 cuadros/s): `SCROLL=1 node tools/grabar_vitrina_real.js rubensantos <repo> img/vitrina "entrar en silencio" desk`; móvil: `SOLO=mob SLOW=1 node tools/grabar_vitrina.js rubensantos <repo> img/vitrina "entrar en silencio"`.
