@@ -27,8 +27,8 @@ Pasos al añadir un proyecto nuevo:
 
 ## Portafolio: Familia Gestix (destacadas)
 
-- GestixGo y GestixHome van al inicio del portafolio como cards destacadas (`pf-card featured pf-familia`, categoría `familia`, filtro "Familia Gestix").
-  Siempre quedan primeras, incluso con el orden aleatorio (`shufflePortfolioGrid` las fija). GestixPro no va (es el sitio donde está el portafolio).
+- GestixGo y GestixHome van al inicio del portafolio con el mismo tamaño que las demás, distinguidas por borde y etiqueta "★ Familia Gestix" (`pf-card pf-familia`, categoría `familia`, filtro "Familia Gestix").
+  Al elegir el filtro se muestra una nota que explica que las 3 empresas son una familia (`#pf-familia-note`). Siempre quedan primeras, incluso con el orden aleatorio (`shufflePortfolioGrid` las fija). GestixPro no va (es el sitio donde está el portafolio).
 - Enlaces actuales: https://soyleomunoz.github.io/gestixgo/ y .../gestixhome/ (cambiar cuando tengan dominio propio; también en la franja del footer).
 
 ## Dominios pendientes
