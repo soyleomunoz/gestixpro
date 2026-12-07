@@ -35,8 +35,8 @@ Pasos al añadir un proyecto nuevo:
 
 ## Dominios pendientes
 
-- Rubén Santos: escritorio grabado en TIEMPO REAL con scroll, con interpolación entre cuadros (el modo cuadro a cuadro acelera sus animaciones; el render headless da ~12 cuadros/s): `SCROLL=1 node tools/grabar_vitrina_real.js rubensantos <repo> img/vitrina "entrar en silencio" desk`; móvil: `SOLO=mob SLOW=1 node tools/grabar_vitrina.js rubensantos <repo> img/vitrina "entrar en silencio"`.
-  (vitrina: campo `l`; portafolio: card "Rubén Santos"). Cambiar a `https://rubensantos.cl/` cuando Leonardo compre el dominio.
+- Ninguno de clientes. Rubén Santos ya usa `https://rubensantos.cl/` (vitrina y portafolio). GestixGo y GestixHome siguen con enlaces de GitHub Pages (ver sección Familia Gestix).
+- Rubén Santos (videos): escritorio grabado en TIEMPO REAL con scroll, con interpolación entre cuadros (el modo cuadro a cuadro acelera sus animaciones; el render headless da ~12 cuadros/s): `SCROLL=1 node tools/grabar_vitrina_real.js rubensantos <repo> img/vitrina "entrar en silencio" desk`; móvil: `SOLO=mob SLOW=1 node tools/grabar_vitrina.js rubensantos <repo> img/vitrina "entrar en silencio"`.
 
 ## Notas
 
