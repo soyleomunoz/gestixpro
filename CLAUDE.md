@@ -5,7 +5,9 @@ Responder y comentar en español. Cambios puntuales, con la ubicación exacta, s
 
 ## Regla fija: portafolio ↔ vitrina del hero
 
-Cada vez que se **añada un proyecto al portafolio** (`#portfolio-grid`), también se añade a la **vitrina del hero**
+**La vitrina muestra solo webs de CLIENTES.** Las empresas propias (GestixGo, GestixHome; tarjetas "Familia Gestix") van únicamente en el portafolio, nunca en la vitrina.
+
+Cada vez que se **añada un proyecto de un cliente al portafolio** (`#portfolio-grid`), también se añade a la **vitrina del hero**
 con sus videos. La vitrina muestra **siempre los últimos 6 proyectos trabajados** (`VITRINA_MAX = 6`).
 
 Pasos al añadir un proyecto nuevo:
