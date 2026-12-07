@@ -38,6 +38,7 @@
 @font-face{font-family:"DM Sans";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/dm-sans-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"DM Sans";font-style:normal;font-weight:500;font-display:swap;src:url(../assets/fonts/dm-sans-latin-500-normal.woff2) format("woff2")}
 </style>
+<script>/* Sin menú contextual (clic derecho o botón secundario, diestros y zurdos) ni arrastre de imágenes */document.addEventListener('contextmenu',function(e){e.preventDefault()},{capture:true});document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault()},{capture:true});</script><style>img{-webkit-user-drag:none;-webkit-touch-callout:none}</style>
 <style>
 :root{--bg:#050d1f;--bg2:#0d1f3c;--tx:#dce6f5;--mu:#8fa3c2;--ac:#1e6fff;--ac2:#00c2e0;--bd:rgba(255,255,255,0.09);--hd:#f5f9ff;--btn-tx:#ffffff;--hbg:color-mix(in srgb,#050d1f 92%,transparent);--htx:#dce6f5;--gx-bg:#1e6fff;--gx-fg:#ffffff;--gx-bg-hover:#00c2e0;--gx-fg-hover:#ffffff}
 *{box-sizing:border-box}html,body{overflow-x:hidden}
@@ -46,7 +47,7 @@ img{max-width:100%;height:auto;display:block}a{color:var(--ac)}:focus-visible{ou
 .skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:8px;background:var(--ac);color:var(--btn-tx);padding:10px 14px;border-radius:10px;z-index:9}
 header{position:sticky;top:0;z-index:5;background:var(--hbg);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
 .hd{max-width:1160px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.35rem;color:var(--htx);text-decoration:none;display:flex;align-items:center}.logo img{height:40px;width:auto}.logo{display:block;line-height:1.05}.logo small{display:block;text-align:right;margin-right:-.22em}.logo small{margin-top:3px;font-size:.42em;font-weight:600;letter-spacing:.22em;text-transform:uppercase;opacity:.65}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.35rem;color:var(--htx);text-decoration:none;display:flex;align-items:center}.logo img{height:40px;width:auto}.logo{display:block;line-height:1.05}.logo small{display:block;text-align:right;margin-right:-.22em;margin-top:3px;font-size:.42em;font-weight:600;letter-spacing:.22em;text-transform:uppercase;opacity:.65}
 .hd nav{display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
 .hd nav a{text-decoration:none;color:var(--htx);font-weight:600;font-size:.9rem;padding:8px 11px;border-radius:999px;white-space:nowrap}.hd nav a:hover{background:color-mix(in srgb,var(--htx) 12%,transparent)}
 .hd nav a.cta{background:var(--ac);color:var(--btn-tx)}
@@ -71,7 +72,7 @@ article p{margin:0 0 16px}article ul,article ol{margin:0 0 18px;padding-left:22p
 footer{border-top:1px solid var(--bd);color:var(--mu);font-size:.88rem;padding:26px 20px 40px}footer .in{max-width:1160px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}footer a{color:var(--ac);font-weight:600}
 
 </style>
-<script>/* Sin menú contextual (clic derecho o botón secundario, diestros y zurdos) ni arrastre de imágenes */document.addEventListener('contextmenu',function(e){e.preventDefault()},{capture:true});document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault()},{capture:true});</script><style>img{-webkit-user-drag:none;-webkit-touch-callout:none}</style></head>
+</head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header><div class="hd">
@@ -152,7 +153,7 @@ footer{border-top:1px solid var(--bd);color:var(--mu);font-size:.88rem;padding:2
     <div class="share"><span>Comparte este artículo</span><button type="button" class="gx-share-btn" data-gx-compartir data-url="https://gestixpro.cl/blog/software-a-medida-pymes-chile-planillas-excel.html" data-titulo="¿Tu pyme vive en planillas Excel y chats de WhatsApp? Cuándo conviene un software a medida y cómo dar el salto" aria-label="Compartir este artículo" title="Compartir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg></button></div>
   </article>
   <section class="box" aria-label="¿Tu negocio tiene este problema?"><h2>¿Tu negocio tiene este problema?</h2><p>Cuéntame qué necesitas y te propongo una solución a la medida de tu pyme, sin compromiso.</p><a class="btn" href="https://wa.me/56975233425?text=Hola%20Leonardo%2C%20le%C3%AD%20tu%20blog%20en%20gestixpro.cl%20y%20quiero%20cotizar" target="_blank" rel="noopener">Escríbeme por WhatsApp</a></section>
-  <section class="more" aria-label="Más artículos"><h2>Más artículos</h2><ul><li><a href="contenido-audiovisual-propio-pymes-instagram-reels.html">¿Tus redes no venden con fotos de banco y videos reciclados? Cómo crear contenido audiovisual propio para tu negocio</a></li><li><a href="agentes-de-ia-para-emprendimientos-y-empresas.html">Agentes de IA: el nuevo empleado digital que todo emprendimiento y empresa chilena necesita en 2026</a></li><li><a href="marketing-digital-pymes-instagram-tiktok-google-ads.html">Marketing digital en 2026: por qué tu pyme no puede seguir ignorando Instagram, TikTok y Google Ads</a></li><li><a href="postular-corfo-fosis-requisitos-plazos-errores.html">Guía definitiva para postular a CORFO y FOSIS en 2026: requisitos, plazos y errores a evitar</a></li></ul></section>
+  <section class="more" aria-label="Más artículos"><h2>Más artículos</h2><ul><li><a href="sitio-web-que-no-trae-clientes-landing-page-pymes.html">¿Tienes sitio web pero nadie te escribe? Cómo lograr que tu página o landing page te traiga clientes</a></li><li><a href="contenido-audiovisual-propio-pymes-instagram-reels.html">¿Tus redes no venden con fotos de banco y videos reciclados? Cómo crear contenido audiovisual propio para tu negocio</a></li><li><a href="agentes-de-ia-para-emprendimientos-y-empresas.html">Agentes de IA: el nuevo empleado digital que todo emprendimiento y empresa chilena necesita en 2026</a></li><li><a href="marketing-digital-pymes-instagram-tiktok-google-ads.html">Marketing digital en 2026: por qué tu pyme no puede seguir ignorando Instagram, TikTok y Google Ads</a></li></ul></section>
   <a class="back" href="../#blog">← Volver al blog</a>
 </main>
 <footer><div class="in">

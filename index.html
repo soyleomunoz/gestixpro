@@ -2993,7 +2993,23 @@
 
         <!-- Los artículos más nuevos se agregan PRIMERO (arriba) para que aparezcan en la página 1 -->
 
-        <article class="blog-card reveal" style="transition-delay:0.05s" data-article="audiovisual" tabindex="0" role="button" aria-label="Leer artículo: Cómo crear contenido audiovisual propio para tu negocio">
+        <article class="blog-card reveal" style="transition-delay:0.05s" data-article="sitio-web" tabindex="0" role="button" aria-label="Leer artículo: Cómo lograr que tu sitio web o landing page te traiga clientes">
+          <div class="blog-thumb blog-thumb-3">
+            <img src="img/blog-sitio-web.svg" alt="" loading="lazy" />
+            <span class="blog-cat">Sitios Web</span>
+          </div>
+          <div class="blog-body">
+            <p class="blog-date">7 de Diciembre, 2026 · 6 min de lectura</p>
+            <h3>¿Tienes sitio web pero nadie te escribe? Cómo lograr que tu página o landing page te traiga clientes</h3>
+            <p>Si tu web recibe visitas pero nadie te escribe, el problema no es tu rubro. Te explico qué falla y cómo una página bien pensada convierte visitas en contactos.</p>
+            <a href="blog/sitio-web-que-no-trae-clientes-landing-page-pymes.html" class="blog-link" data-article="sitio-web" aria-hidden="true" tabindex="-1">
+              Leer artículo
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5l7 7-7 7"/><path d="M5 12h14"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="blog-card reveal" style="transition-delay:0.1s" data-article="audiovisual" tabindex="0" role="button" aria-label="Leer artículo: Cómo crear contenido audiovisual propio para tu negocio">
           <div class="blog-thumb blog-thumb-2">
             <img src="img/blog-audiovisual.svg" alt="" loading="lazy" />
             <span class="blog-cat">Producción Audiovisual</span>
@@ -3009,7 +3025,7 @@
           </div>
         </article>
 
-        <article class="blog-card reveal" style="transition-delay:0.1s" data-article="software" tabindex="0" role="button" aria-label="Leer artículo: Cuándo conviene un software a medida para tu pyme">
+        <article class="blog-card reveal" style="transition-delay:0.15s" data-article="software" tabindex="0" role="button" aria-label="Leer artículo: Cuándo conviene un software a medida para tu pyme">
           <div class="blog-thumb blog-thumb-1">
             <img src="img/blog-software.svg" alt="" loading="lazy" />
             <span class="blog-cat">Software a Medida</span>
@@ -3025,7 +3041,7 @@
           </div>
         </article>
 
-        <article class="blog-card reveal" style="transition-delay:0.15s" data-article="agentes-ia" tabindex="0" role="button" aria-label="Leer artículo: Agentes de IA, el nuevo empleado digital de emprendimientos y empresas">
+        <article class="blog-card reveal" style="transition-delay:0.2s" data-article="agentes-ia" tabindex="0" role="button" aria-label="Leer artículo: Agentes de IA, el nuevo empleado digital de emprendimientos y empresas">
           <div class="blog-thumb blog-thumb-4">
             <img src="img/blog-agentes-ia.svg" alt="" loading="lazy" />
             <span class="blog-cat">Inteligencia Artificial</span>
@@ -3041,7 +3057,7 @@
           </div>
         </article>
 
-        <article class="blog-card reveal" style="transition-delay:0.2s" data-article="marketing" tabindex="0" role="button" aria-label="Leer artículo: Marketing digital en 2026">
+        <article class="blog-card reveal" style="transition-delay:0.25s" data-article="marketing" tabindex="0" role="button" aria-label="Leer artículo: Marketing digital en 2026">
           <div class="blog-thumb blog-thumb-3">
             <img src="img/blog-marketing.jpg" alt="" loading="lazy" />
             <span class="blog-cat">Marketing Digital</span>
@@ -3057,7 +3073,7 @@
           </div>
         </article>
 
-        <article class="blog-card reveal" style="transition-delay:0.25s" data-article="fondos" tabindex="0" role="button" aria-label="Leer artículo: Guía definitiva para postular a CORFO y FOSIS en 2026">
+        <article class="blog-card reveal" style="transition-delay:0.3s" data-article="fondos" tabindex="0" role="button" aria-label="Leer artículo: Guía definitiva para postular a CORFO y FOSIS en 2026">
           <div class="blog-thumb blog-thumb-2">
             <img src="img/blog-fondos.jpg" alt="" loading="lazy" />
             <span class="blog-cat">Fondos &amp; Financiamiento</span>
@@ -3073,7 +3089,7 @@
           </div>
         </article>
 
-        <article class="blog-card reveal" style="transition-delay:0.3s" data-article="digitalizacion" tabindex="0" role="button" aria-label="Leer artículo: Cómo digitalizar tu negocio en Chile sin morir en el intento">
+        <article class="blog-card reveal" style="transition-delay:0.35s" data-article="digitalizacion" tabindex="0" role="button" aria-label="Leer artículo: Cómo digitalizar tu negocio en Chile sin morir en el intento">
           <div class="blog-thumb blog-thumb-1">
             <img src="img/blog-digitalizacion.jpg" alt="" loading="lazy" />
             <span class="blog-cat">Transformación Digital</span>
@@ -4484,6 +4500,78 @@
       // (minutos), resumen, cover, cat, date, title y html. La tarjeta del blog enlaza a esa
       // página y el clic se intercepta para abrir este modal.
       const ARTICLES = {
+        'sitio-web': {
+          slug: 'sitio-web-que-no-trae-clientes-landing-page-pymes',
+          fecha: '2026-12-07',
+          lectura: 6,
+          resumen: 'Si tu web recibe visitas pero nadie te escribe, el problema no es tu rubro. Te explico qué falla y cómo una página bien pensada convierte visitas en contactos.',
+          cover: 'img/blog-sitio-web.svg',
+          cat: 'Sitios Web',
+          date: '7 de Diciembre, 2026 · 6 min de lectura',
+          title: '¿Tienes sitio web pero nadie te escribe? Cómo lograr que tu página o landing page te traiga clientes',
+          html: `
+            <p>Le pagaste a alguien por tu sitio web, quedó bonito, lo compartiste en tus redes… y al mes te das cuenta de que nadie te ha escrito por ahí. O peor: estás pagando anuncios en Instagram o Google que mandan gente a tu página, pero los mensajes no llegan. Las visitas entran y se van.</p>
+            <p>Es uno de los problemas que más veo en emprendedores y pymes en Chile. Y casi nunca es culpa de "internet" ni del rubro: es que el sitio se hizo para verse bien, no para que el cliente dé el siguiente paso. En este artículo te cuento cómo reconocer el problema, qué lo causa y cómo lo resuelvo con mis clientes.</p>
+
+            <h4>El problema: un sitio que existe, pero no trabaja</h4>
+            <p>Estos casos se repiten todo el tiempo:</p>
+            <ul>
+              <li><strong>La pastelería con una portada que solo dice "Bienvenidos":</strong> el cliente quiere saber si hace tortas para 30 personas, si despacha a su comuna y cómo encarga. Tiene que buscar en tres secciones distintas, o simplemente se va.</li>
+              <li><strong>La consultora con un menú de diez opciones:</strong> "Nosotros", "Misión", "Visión", "Valores"… y el botón para cotizar escondido al final de una página interna.</li>
+              <li><strong>El estudio que en el celular se ve cortado:</strong> en el computador del diseñador se veía perfecto, pero en el teléfono del cliente el texto se sale de la pantalla y el botón de WhatsApp tapa el contenido.</li>
+              <li><strong>La tienda que demora una eternidad en cargar:</strong> fotos pesadísimas, efectos innecesarios y una pantalla en blanco mientras el cliente, con datos móviles, ya volvió a Instagram.</li>
+            </ul>
+            <p>En todos, el negocio "tiene web", pero la web no responde rápido las tres preguntas que se hace cualquier persona al entrar: <strong>¿qué ofreces?, ¿es para mí? y ¿cómo te contacto ahora?</strong></p>
+
+            <h4>Lo que te cuesta tener un sitio que no convierte</h4>
+            <ul>
+              <li><strong>Pierdes clientes que ya estaban interesados:</strong> alguien que llegó buscando lo que vendes es el contacto más valioso que existe. Si se va sin escribirte, probablemente termina en tu competencia.</li>
+              <li><strong>Pagas publicidad que se pierde en el camino:</strong> si tus anuncios llevan a una página confusa, cada clic que pagaste tiene menos opciones de transformarse en una venta. Muchas veces el problema no es el anuncio, es la página a la que llega.</li>
+              <li><strong>Transmites desconfianza:</strong> un sitio lento, desordenado o que se ve mal en el celular hace pensar que el negocio es igual de descuidado, aunque no lo sea.</li>
+              <li><strong>No apareces en Google:</strong> Google indexa los sitios usando principalmente su versión móvil. Una web pensada solo para computador parte en desventaja justo donde la gente te busca.</li>
+            </ul>
+
+            <h4>Sitio web o landing page: cuál necesitas</h4>
+            <p>Antes de rehacer todo, conviene tener clara la diferencia:</p>
+            <ul>
+              <li><strong>Sitio web:</strong> varias secciones o páginas que presentan tu negocio completo: servicios, quién eres, preguntas frecuentes, contacto y, si quieres, un blog. Es tu casa en internet y te ayuda a aparecer en Google por distintos temas.</li>
+              <li><strong>Landing page:</strong> una sola página enfocada en <strong>un objetivo</strong>: que te escriban, que reserven o que se inscriban. Es ideal para una campaña de publicidad, un servicio puntual o un lanzamiento, porque no distrae al visitante con nada más.</li>
+            </ul>
+            <p>Muchos negocios necesitan las dos cosas: un sitio que los represente y landings específicas para lo que están promocionando. Otros parten con una landing bien hecha y crecen desde ahí. Lo importante es que cada página tenga una sola misión clara.</p>
+
+            <h4>Cómo se ve una página que sí te trae clientes</h4>
+            <p>Estos son los criterios que uso al construir o revisar un sitio:</p>
+            <ul>
+              <li><strong>1. Un titular que diga qué haces y para quién:</strong> en la primera pantalla, sin que el cliente tenga que bajar. "Asesoría contable para pymes" funciona mejor que "Soluciones integrales de excelencia".</li>
+              <li><strong>2. Un llamado a la acción visible y repetido:</strong> un botón claro ("Cotiza por WhatsApp", "Reserva tu hora") arriba, al medio y al final. Si el cliente tiene que buscar cómo contactarte, ya perdiste.</li>
+              <li><strong>3. Pensada primero para el celular:</strong> textos legibles sin hacer zoom, botones fáciles de tocar con el dedo y nada que se salga de la pantalla.</li>
+              <li><strong>4. Rápida:</strong> imágenes optimizadas y código liviano. Google publica en web.dev las referencias que usa para medir la experiencia de carga: que el contenido principal aparezca en menos de 2,5 segundos, que la página responda a un toque en menos de 200 milisegundos y que los elementos no salten de lugar mientras carga.</li>
+              <li><strong>5. Pruebas de que eres real:</strong> fotos propias de tu negocio, tu trayectoria, los clientes con los que has trabajado y respuestas honestas a las dudas más comunes.</li>
+              <li><strong>6. Preguntas frecuentes que derriban objeciones:</strong> si despachas, cómo pagas, cuánto demora el servicio. Cada duda resuelta en la página es una razón menos para irse.</li>
+              <li><strong>7. Un formulario corto y respetuoso con los datos:</strong> pide solo lo que necesitas y explica para qué lo usas, con una política de privacidad visible.</li>
+            </ul>
+
+            <h4>Ojo con los datos de tus clientes</h4>
+            <p>Si tu sitio tiene formulario, estás recibiendo datos personales. La nueva Ley de Protección de Datos Personales (Ley 21.719) fue postergada por la Ley 21.855, publicada en el Diario Oficial el 23 de noviembre de 2026, y ahora entra en vigencia el 15 de octubre de 2027. Eso no es motivo para dejarlo para después: es tiempo para hacer las cosas bien desde el inicio. Un formulario que pide solo lo necesario y una política de privacidad clara también generan confianza hoy.</p>
+
+            <h4>Dos ejemplos de lo que te hablo</h4>
+            <p>En el sitio de <a href="https://arprevencion.cl" target="_blank" rel="noopener">AR Prevención</a>, una consultora en seguridad y salud ocupacional, vas a encontrar botón de WhatsApp, formulario de contacto, una sección de preguntas frecuentes, artículos propios sobre temas que preocupan a sus clientes y su política de privacidad. Y en <a href="https://contabilidadesmel.cl" target="_blank" rel="noopener">Contabilidades Mel</a>, una asesoría contable y tributaria para pymes, la página explica sus servicios, muestra cómo es su proceso de trabajo, responde preguntas frecuentes y ofrece un formulario para pedir una cotización. En ambos, el visitante sabe en todo momento qué se ofrece y cómo dar el siguiente paso.</p>
+
+            <h4>Cómo lo trabajo contigo en GestixPro</h4>
+            <ul>
+              <li><strong>Parto por tu objetivo:</strong> antes de hablar de colores, te pregunto qué quieres que haga la persona que entra: escribirte, reservar o comprar.</li>
+              <li><strong>Escribo pensando en tu cliente:</strong> ordeno la información según las preguntas reales que te hacen, no según un organigrama.</li>
+              <li><strong>Desarrollo a medida y liviano:</strong> sitios rápidos, adaptados al celular y con lo necesario para que Google los entienda.</li>
+              <li><strong>Lo conecto con todo lo demás:</strong> como también trabajo publicidad digital, producción audiovisual y agentes de IA, tu sitio queda listo para recibir campañas, mostrar material propio y atender consultas.</li>
+            </ul>
+            <p>Y trabajas directamente conmigo: la misma persona que entiende tu negocio es la que diseña, escribe y publica tu sitio.</p>
+
+            <h4>Da el primer paso</h4>
+            <p>Si ya tienes sitio, mándame el enlace y te digo qué cambiaría primero para que te empiecen a llegar más contactos. Si aún no tienes, cuéntame qué vendes y a quién, y te propongo si te conviene partir con una landing page o con un sitio completo.</p>
+            <p><a href="https://wa.me/56975233425?text=Hola%20Leonardo%2C%20le%C3%AD%20tu%20blog%20en%20gestixpro.cl%20y%20quiero%20cotizar" target="_blank" rel="noopener"><strong>Escríbeme por WhatsApp y revisemos tu sitio →</strong></a></p>
+            <p><em>¿Conoces un negocio cuya web no le está trayendo clientes? Con el <a href="https://gestixpro.cl/#referidos">programa de referidos de GestixPro</a> recibes una comisión por cada cliente que me recomiendes y contrate.</em></p>
+          `
+        },
         audiovisual: {
           slug: 'contenido-audiovisual-propio-pymes-instagram-reels',
           fecha: '2026-11-30',
