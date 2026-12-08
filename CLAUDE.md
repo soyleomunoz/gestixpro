@@ -59,3 +59,16 @@ Es **el mismo código en las 3 webs** (soyleomunoz/gestixpro, soyleomunoz/gestix
 - **Si cambia el logo (nombre, texto pequeño, colores, tipografía) de cualquiera de las 3 empresas, actualizar de inmediato
   la franja en las 3 webs**, para que los logos oficiales queden siempre en sintonía. Lo mismo si cambia el dominio de alguna
   (enlaces de "Visitar": hoy gestixpro.cl y soyleomunoz.github.io/gestixgo|gestixhome).
+
+## Regla fija: el portafolio lo lee la web Familia Gestix
+
+La web de la familia Gestix (soyleomunoz/familiagestix) lee **cada hora** lo publicado en gestixpro.cl para su sección
+"Proyectos y clientes" (script `tools/sync_proyectos.py` de ese repo). Lee:
+
+- Cada `<article class="pf-card ...">` de `#portfolio-grid` (las `pf-familia` se ignoran): la imagen `img.pf-thumb-img`
+  (`img/pf-<slug>.jpg`), el `<h3>` (nombre), el `<p>` (descripción) y el enlace `a.pf-link` (URL y dominio que se muestra).
+- `VITRINA_PROYECTOS` para el orden (más reciente primero) y la descripción corta `d` (se cruza por el nombre `n`).
+
+Agregar o quitar un cliente aquí basta para que aparezca o desaparezca allá. **No cambiar esas clases, ids ni el nombre
+`VITRINA_PROYECTOS` sin actualizar también `tools/sync_proyectos.py` en soyleomunoz/familiagestix**; si no, esa sección deja
+de actualizarse (queda como estaba, no se vacía).
