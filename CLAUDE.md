@@ -7,7 +7,7 @@ Responder y comentar en español. Cambios puntuales, con la ubicación exacta, s
 
 **Orden de la vitrina: fijo, del último proyecto creado al más antiguo** (sin aleatorio; orden = el de `VITRINA_PROYECTOS`, por fecha de creación de cada web: Rubén Santos, Makeup Colorive, Katy Alma de Luz, KenpoChile, AR Prevención, Bocasugart, Contabilidades Mel).
 
-**La vitrina muestra solo webs de CLIENTES.** Las empresas propias (GestixGo, GestixHome; tarjetas "Familia Gestix") van únicamente en el portafolio, nunca en la vitrina.
+**La vitrina muestra solo webs de CLIENTES.** Las empresas propias (GestixGo, GestixHome) no van en la vitrina ni en el portafolio.
 
 Cada vez que se **añada un proyecto de un cliente al portafolio** (`#portfolio-grid`), también se añade a la **vitrina del hero**
 con sus videos. La vitrina muestra **siempre los últimos 6 proyectos trabajados** (`VITRINA_MAX = 6`).
@@ -27,11 +27,10 @@ Pasos al añadir un proyecto nuevo:
    `d` (descripción corta), `l` (enlace real, solo si el dominio aún no está comprado: p. ej. la URL de GitHub Pages).
 4. Verificar: la vitrina rota en orden fijo (el nuevo primero), el botón "Ver en portafolio" aplica el filtro y deja la card primera.
 
-## Portafolio: Familia Gestix (destacadas)
+## Portafolio
 
-- GestixGo y GestixHome van al inicio del portafolio con el mismo tamaño que las demás, distinguidas por borde y etiqueta "★ Familia Gestix" (`pf-card pf-familia`, categoría `familia`, filtro "Familia Gestix").
-  Al elegir el filtro se muestra una nota que explica que las 3 empresas son una familia (`#pf-familia-note`). Siempre quedan primeras, incluso con el orden aleatorio (`shufflePortfolioGrid` las fija). GestixPro no va (es el sitio donde está el portafolio).
-- Enlaces actuales: https://soyleomunoz.github.io/gestixgo/ y .../gestixhome/ (cambiar cuando tengan dominio propio; también en la franja del footer).
+- El portafolio es **solo de proyectos de clientes**. GestixGo y GestixHome NO van en el portafolio ni en la vitrina; se promocionan únicamente en la franja "Familia Gestix" del footer.
+- Enlaces actuales de GestixGo y GestixHome (franja del footer): https://soyleomunoz.github.io/gestixgo/ y .../gestixhome/ (cambiar cuando tengan dominio propio).
 
 ## Dominios pendientes
 
