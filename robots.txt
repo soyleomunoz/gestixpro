@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /cdn-cgi/
 
 # Buscadores y asistentes de IA
 User-agent: GPTBot
@@ -20,5 +21,6 @@ User-agent: PerplexityBot
 Allow: /
 User-agent: Bingbot
 Allow: /
+Disallow: /cdn-cgi/
 
 Sitemap: https://gestixpro.cl/sitemap.xml
