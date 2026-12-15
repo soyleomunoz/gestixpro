@@ -3312,6 +3312,10 @@
               Del valor total del proyecto contratado
             </div>
           </div>
+          <button type="button" class="ref-bases-link" data-bases-open aria-haspopup="dialog">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+            Ver bases del programa
+          </button>
         </div>
 
         <!-- Formulario derecha -->
@@ -3364,7 +3368,7 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                 Generar mi código gratis
               </button>
-<small class="pp-form-note">Al enviar este formulario aceptas el tratamiento de tus datos según nuestra <a href="#politica-de-privacidad" data-pp-open >Política de privacidad</a>.</small>
+<small class="pp-form-note">Al enviar este formulario aceptas el tratamiento de tus datos según nuestra <a href="#politica-de-privacidad" data-pp-open >Política de privacidad</a> y las <a href="#bases-referidos" data-bases-open>bases del programa</a>.</small>
             </form>
 
             <!-- Resultado -->
@@ -5327,6 +5331,127 @@ html.pp-lock,html.pp-lock body{overflow:hidden}
   },true);
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&dlg.open){ e.preventDefault(); close(); } });
   if(location.hash==='#politica-de-privacidad') open(null);
+})();
+</script>
+
+<!-- Bases del programa de referidos (modal) -->
+<dialog id="bases-referidos" class="pp-dialog" aria-labelledby="br-title" lang="es">
+  <button type="button" class="pp-close" aria-label="Cerrar bases del programa de referidos">&times;</button>
+  <div class="pp-scroll"><article class="pp-core">
+    <p class="pp-tag">Programa de referidos</p>
+    <h2 id="br-title">Bases del programa de referidos</h2>
+    <p class="pp-date">Última actualización: <time datetime="2026-12-15">15 de diciembre de 2026</time></p>
+
+    <h3 id="br-s1">Qué es</h3>
+    <p>Si me recomiendas a alguien y contrata un sitio web o un sistema a medida con tu código, te transfiero el 20% de lo que pague por el proyecto hasta el 31 de marzo de 2027, y el 10% desde el 1 de abril de 2027.</p>
+    <p>GestixPro es mi agencia digital (gestixpro.cl). Hoy trabajo como persona natural, porque la empresa aún no está constituida, así que no tiene razón social.</p>
+    <ul>
+      <li><strong>Responsable del programa:</strong> Leonardo Muñoz.</li>
+      <li><strong>Contacto para dudas:</strong> el WhatsApp que aparece en gestixpro.cl.</li>
+    </ul>
+
+    <h3 id="br-s2">Quién puede participar</h3>
+    <p>Puede participar cualquier persona desde los 15 años que se registre en la sección de referidos de gestixpro.cl. Registrarse es gratis.</p>
+    <ul>
+      <li><strong>Edad mínima:</strong> 15 años.</li>
+      <li><strong>Menores de edad:</strong> entre los 15 y los 17 años puedes participar con la aprobación de tu padre, madre o tutor. En ese caso, el código queda a nombre de ese adulto y la comisión se le transfiere a esa persona.</li>
+      <li><strong>Clientes actuales:</strong> si ya eres cliente y quieres referir, te registras y obtienes tu código como cualquier participante. No puedes usar tu propio código para contratar.</li>
+    </ul>
+
+    <h3 id="br-s3">Cómo registrarte y cuándo cuenta un referido</h3>
+    <p>Tu referido cuenta cuando un cliente nuevo contrata un sitio web o un sistema a medida mencionando tu código y me paga.</p>
+    <ol>
+      <li>Completa el formulario de la sección de referidos en gestixpro.cl con tu nombre, apellido, WhatsApp y ciudad, y acepta la Política de privacidad.</li>
+      <li>Recibes tu código único al instante. Guárdalo, porque es lo que identifica a tus referidos.</li>
+      <li>Comparte el mensaje con tu código por WhatsApp o en tus grupos.</li>
+      <li>La persona que contrata menciona tu código cuando me escribe.</li>
+    </ol>
+    <p>Antes de empezar cualquier proyecto, el cliente me hace un pago inicial. La comisión se genera solo sobre lo que el cliente efectivamente paga.</p>
+    <ul>
+      <li><strong>Servicios que cuentan:</strong> solo sitios web y sistemas a medida.</li>
+      <li><strong>Código olvidado:</strong> si el cliente no recuerda tu código, debe darme tu nombre y apellido, y te busco en mi registro de participantes.</li>
+      <li><strong>Cliente ya conocido:</strong> si el cliente ya estaba conversando conmigo antes de llegar con tu código, tiene preferencia esa conversación previa y no genera comisión.</li>
+      <li><strong>Dos participantes que reclaman al mismo cliente:</strong> le pago la comisión a quien me contacte primero.</li>
+    </ul>
+
+    <h3 id="br-s4">Comisión y pago</h3>
+    <p>Te transfiero el 20% de cada pago que hace el cliente por el servicio, entre 5 y 10 días hábiles después de recibirlo.</p>
+    <ul>
+      <li><strong>Pagos en partes:</strong> si el cliente paga en cuotas, te transfiero la comisión de cada cuota apenas la recibo, sin esperar el total.</li>
+      <li><strong>Ejemplo:</strong> una landing de $250.000 pagada en 2 cuotas de $125.000 te da $25.000 por cada cuota, $50.000 en total.</li>
+      <li><strong>Base del cálculo:</strong> el porcentaje se calcula sobre el monto líquido que paga el cliente por el servicio. No incluye el dominio ni los pagos mensuales que el cliente haga por herramientas como el hosting u otras.</li>
+      <li><strong>Devoluciones:</strong> la comisión se calcula sobre lo que efectivamente recibo. Si le devuelvo dinero a un cliente, se calcula sobre lo que queda después de la devolución.</li>
+      <li><strong>Cuenta para la transferencia:</strong> la transferencia va siempre a la cuenta de una persona adulta. Si participas siendo menor de edad, va a la cuenta del adulto responsable. Te pido los datos cuando tengas tu primera comisión.</li>
+    </ul>
+
+    <h3 id="br-s5">Seguimiento de tus referidos</h3>
+    <p>Tu código único es el registro de tus referidos, y te aviso por WhatsApp cuando alguien contrata con él.</p>
+    <ul>
+      <li><strong>Avisos de pago:</strong> te aviso por WhatsApp cada vez que el cliente hace un pago.</li>
+      <li><strong>Consultas:</strong> no hay un panel en línea, así que puedes preguntarme por WhatsApp en qué va cada cliente que llegó con tu código.</li>
+    </ul>
+
+    <h3 id="br-s6">Material publicitario</h3>
+    <p>No puedes crear material propio para promocionar GestixPro. Solo puedes usar el mensaje con tu código y el material que yo te entregue o autorice.</p>
+    <ul>
+      <li><strong>Precios y plazos:</strong> no prometas precios, plazos, descuentos ni resultados distintos a los que yo indico.</li>
+      <li><strong>Spam:</strong> no envíes el mensaje masivo a desconocidos ni lo publiques en grupos donde molesta.</li>
+    </ul>
+
+    <h3 id="br-s7">Vigencia, cambios y término</h3>
+    <p>El 20% rige hasta el 31 de marzo de 2027; desde el 1 de abril de 2027, el programa sigue con una comisión de 10%.</p>
+    <ul>
+      <li><strong>Fecha de corte:</strong> el 20% se aplica a los pagos que el cliente haga hasta el 31 de marzo de 2027. Cuenta la fecha en que el cliente paga.</li>
+      <li><strong>Desde el 1 de abril de 2027:</strong> la comisión es de 10%, también para las cuotas de proyectos contratados antes de esa fecha.</li>
+      <li><strong>Cambios a estas bases:</strong> puedo modificarlas sin aviso previo. Rige siempre la última versión publicada.</li>
+      <li><strong>Baja del programa:</strong> puedo dar de baja a quien prometa a un cliente precios o plazos que yo no he dado; a quien haga trampa con el código, como inventar clientes o reclamar a alguien que ya conversaba conmigo; a quien haga spam; y a quien use material distinto al que yo entregue o autorice.</li>
+      <li><strong>Comisiones ya ganadas:</strong> si te doy de baja, te pago igual las comisiones que ya ganaste, salvo que la baja sea por trampa con el código.</li>
+    </ul>
+    <p class="pp-actions"><button type="button" class="pp-back">Cerrar</button></p>
+  </article></div>
+</dialog>
+<style id="br-style">
+#bases-referidos{--pp-a:#0a4bda;padding:0;border:0;margin:auto;width:min(820px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 32px);border-radius:24px;background:#fff;color:#1f2430;box-shadow:0 30px 80px -20px rgba(0,0,0,.5);overflow:hidden;font-family:inherit;font-size:16px;line-height:1.65;text-align:left;z-index:2147483000}
+#bases-referidos[open]{display:flex;flex-direction:column;animation:ppIn .45s cubic-bezier(.16,1,.3,1) both}
+#bases-referidos::backdrop{background:rgba(10,14,22,.6);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#bases-referidos:focus,#bases-referidos:focus-visible{outline:none}
+#bases-referidos .pp-scroll{overflow-y:auto;overscroll-behavior:contain;flex:1 1 auto;min-height:0;scrollbar-width:thin}
+#bases-referidos .pp-core{display:block;padding:34px 22px 26px;max-width:none;margin:0;background:none;color:inherit}
+#bases-referidos .pp-close{position:absolute;top:12px;right:12px;z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid #dfe3ea;background:#fff;color:#1f2430;font:400 26px/1 system-ui,sans-serif;display:grid;place-items:center;cursor:pointer;padding:0;margin:0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+#bases-referidos .pp-close:hover{background:#f3f5f8}
+#bases-referidos .pp-tag{display:inline-block;margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--pp-a);background:color-mix(in srgb,var(--pp-a) 12%,#fff);padding:5px 11px;border-radius:999px}
+#bases-referidos h2{font-family:inherit;font-size:clamp(26px,4vw,34px);line-height:1.15;font-weight:800;letter-spacing:-.02em;color:#141821;margin:0 44px 12px 0;text-transform:none}
+#bases-referidos h3{font-family:inherit;font-size:19px;line-height:1.3;font-weight:700;color:#141821;margin:28px 0 8px;text-transform:none;letter-spacing:0;scroll-margin-top:16px}
+#bases-referidos p,#bases-referidos li{color:#3b4250;font-size:16px;margin:0 0 12px;text-transform:none;letter-spacing:0}
+#bases-referidos ul,#bases-referidos ol{margin:0 0 14px;padding-left:22px;list-style:revert}
+#bases-referidos li{margin-bottom:6px}
+#bases-referidos strong{color:#141821}
+#bases-referidos .pp-date{font-size:14px;color:#6b7280}
+#bases-referidos .pp-back{margin-top:10px;font:600 15px/1 inherit;font-family:inherit;color:#fff;background:var(--pp-a);border:0;border-radius:999px;padding:13px 24px;cursor:pointer}
+#bases-referidos .pp-back:hover{filter:brightness(1.1)}
+.ref-bases-link{display:flex;width:max-content;max-width:100%;align-items:center;gap:8px;margin-top:18px;padding:0;border:0;background:none;color:var(--cyan,#00c2e0);font:600 0.9rem/1.4 var(--font-h,inherit);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ref-bases-link:hover{color:var(--white,#fff)}
+.ref-bases-link:focus-visible{outline:2px solid var(--cyan,#00c2e0);outline-offset:3px;border-radius:4px}
+@media (min-width:768px){#bases-referidos .pp-core{padding:46px 52px 38px}}
+@media (prefers-reduced-motion:reduce){#bases-referidos[open]{animation:none}}
+</style>
+<script id="br-script">
+(function(){
+  var dlg=document.getElementById('bases-referidos'); if(!dlg) return;
+  var last=null;
+  function open(trigger){ if(dlg.open) return; last=trigger||null; if(typeof dlg.showModal==='function') dlg.showModal(); else dlg.setAttribute('open',''); document.documentElement.classList.add('pp-lock'); dlg.querySelector('.pp-scroll').scrollTop=0; dlg.querySelector('.pp-close').focus({preventScroll:true}); }
+  function close(){ if(typeof dlg.close==='function'&&dlg.open) dlg.close(); else dlg.removeAttribute('open'); }
+  dlg.addEventListener('close',function(){ document.documentElement.classList.remove('pp-lock'); if(location.hash==='#bases-referidos'&&history.replaceState) history.replaceState(null,'',location.pathname+location.search); if(last){ try{last.focus({preventScroll:true})}catch(e){} last=null; } });
+  dlg.addEventListener('click',function(e){ if(e.target===dlg) close(); });
+  dlg.querySelector('.pp-close').addEventListener('click',close);
+  dlg.querySelector('.pp-back').addEventListener('click',close);
+  window.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('[data-bases-open],a[href="#bases-referidos"]');
+    if(!a||dlg.contains(a)) return;
+    e.preventDefault(); e.stopPropagation(); open(a);
+  },true);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&dlg.open){ e.preventDefault(); close(); } });
+  if(location.hash==='#bases-referidos') open(null);
 })();
 </script>
 
