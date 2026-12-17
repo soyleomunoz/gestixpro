@@ -2367,6 +2367,80 @@
       .hero-showcase { display: none; }
     }
 
+    /* ============================================================
+       FIESTAS · inicio — Navidad (16/20 al 26 de dic) y Año Nuevo (27 de dic al 2 de ene)
+       Se activa sola cada año según la fecha de Chile (ver script "FIESTAS").
+       Vista previa en cualquier fecha: gestixpro.cl/?fiestas=navidad | ?fiestas=nuevo | ?fiestas=off
+       Regla: ningún adorno tapa ni toca elementos de la web. La guirnalda va en una franja propia
+       entre el menú y el contenido (el JS agranda el padding-top de la portada para hacerle espacio),
+       el saludo va dentro del flujo del contenido, y nieve/destellos/fuegos van detrás de todo.
+    ============================================================ */
+    #hero.fx-on .hero-inner { position: relative; z-index: 2; }
+    .fx-layer { position: absolute; left: 0; right: 0; bottom: 0; top: var(--fx-top, 0px); z-index: 1; pointer-events: none; overflow: hidden; }
+    .fx-layer[hidden], .fx-garland[hidden], .fx-greeting[hidden] { display: none; }
+    .fx-flake {
+      position: absolute; top: -12px; border-radius: 50%;
+      background: rgba(245,249,255,0.75); box-shadow: 0 0 6px rgba(168,216,255,0.6);
+      animation: fx-fall linear infinite;
+    }
+    .fx-spark {
+      position: absolute; opacity: 0;
+      clip-path: polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+      animation: fx-twinkle ease-in-out infinite;
+    }
+    @keyframes fx-fall {
+      0% { opacity: 0; transform: translate(0,0); }
+      10% { opacity: 0.8; }
+      50% { transform: translate(18px,50vh); }
+      90% { opacity: 0.5; }
+      100% { opacity: 0; transform: translate(-10px,100vh); }
+    }
+    @keyframes fx-twinkle {
+      0%, 100% { opacity: 0; transform: scale(0.3) rotate(0); }
+      50% { opacity: 0.9; transform: scale(1.05) rotate(45deg); }
+    }
+    .fx-garland { position: absolute; left: 0; right: 0; top: 74px; height: 46px; z-index: 1; pointer-events: none; }
+    .fx-garland svg { position: absolute; inset: 0; width: 100%; height: 46px; }
+    .fx-bulb {
+      position: absolute; width: 8px; height: 12px; transform: translateX(-50%);
+      border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+      animation: fx-blink 3.4s ease-in-out infinite;
+    }
+    .fx-bulb::before {
+      content: ''; position: absolute; left: 2px; top: -3px;
+      width: 4px; height: 4px; border-radius: 1px; background: #16294d;
+    }
+    @keyframes fx-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .fx-burst { position: absolute; width: 0; height: 0; opacity: 0; animation: fx-burst 4.2s ease-out infinite; }
+    .fx-ray { position: absolute; left: -1px; top: 0; width: 2px; height: 30px; border-radius: 2px; transform-origin: 50% 0; }
+    @keyframes fx-burst {
+      0% { opacity: 0; transform: scale(0.1); }
+      6% { opacity: 0.85; }
+      38% { opacity: 0; transform: scale(1.2); }
+      100% { opacity: 0; transform: scale(1.2); }
+    }
+    .fx-greeting {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
+      width: fit-content; max-width: 100%;
+      margin: 0 0 14px; padding: 7px 18px;
+      border-radius: 10px;
+      border: 1px solid rgba(0,194,224,0.3);
+      background: linear-gradient(90deg, rgba(0,194,224,0.12), rgba(30,111,255,0.08));
+      animation: fadeSlideDown 0.7s ease both;
+    }
+    .fx-greeting svg { flex: none; }
+    .fx-greeting-text { font-family: var(--font-h); font-weight: 700; font-size: 0.92rem; letter-spacing: 0.01em; color: var(--white); }
+    .fx-greeting-text span { color: var(--cyan); }
+    .fx-countdown { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; color: var(--ice); font-variant-numeric: tabular-nums; }
+    @media (max-width: 600px) {
+      .fx-greeting { padding: 6px 12px; gap: 4px 8px; }
+      .fx-greeting-text { font-size: 0.82rem; }
+      .fx-countdown { font-size: 0.74rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fx-bulb, .fx-greeting { animation: none; }
+    }
+    /* FIESTAS · fin */
   </style>
 <!-- Verificación de dominio en Meta: reemplaza CODIGO y quita los signos de comentario.
 <meta name="facebook-domain-verification" content="CODIGO"> -->
@@ -2407,6 +2481,9 @@
     <div class="hero-grid"></div>
     <div class="hero-orb hero-orb-1"></div>
     <div class="hero-orb hero-orb-2"></div>
+    <!-- FIESTAS: capas de adornos (vacías y ocultas fuera de fecha; ver script "FIESTAS") -->
+    <div class="fx-layer" id="fxLayer" aria-hidden="true" hidden></div>
+    <div class="fx-garland" id="fxGarland" aria-hidden="true" hidden></div>
     <div class="container hero-inner">
 
       <div class="hero-content">
@@ -2464,6 +2541,120 @@
 
     </div><!-- FIN container -->
   </section>
+
+  <!-- ===================== FIESTAS · inicio ===================== -->
+  <script>
+  // Navidad (20 al 26 de dic; en 2026 desde el 16) y Año Nuevo (27 de dic al 2 de ene).
+  // Se activa sola cada año según la fecha de Chile; no hay que tocar el código.
+  // Vista previa en cualquier fecha: ?fiestas=navidad | ?fiestas=nuevo | ?fiestas=off
+  (function () {
+    var y, m, d;
+    try {
+      var parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santiago', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date());
+      var get = function (t) { return Number(parts.find(function (x) { return x.type === t; }).value); };
+      y = get('year'); m = get('month'); d = get('day');
+    } catch (e) { var n = new Date(); y = n.getFullYear(); m = n.getMonth() + 1; d = n.getDate(); }
+    var modo = 'normal';
+    var inicioNavidad = y === 2026 ? 16 : 20;
+    if (m === 12 && d >= inicioNavidad && d <= 26) modo = 'navidad';
+    else if ((m === 12 && d >= 27) || (m === 1 && d <= 2)) modo = 'nuevo';
+    var forzado = new URLSearchParams(location.search).get('fiestas');
+    if (forzado === 'navidad' || forzado === 'nuevo') modo = forzado;
+    else if (forzado === 'off') modo = 'normal';
+    if (modo === 'normal') return;
+    var anio = m === 12 ? y + 1 : y;
+
+    var hero = document.getElementById('hero');
+    var navbar = document.getElementById('navbar');
+    var garland = document.getElementById('fxGarland');
+    var layer = document.getElementById('fxLayer');
+    var content = hero && hero.querySelector('.hero-content');
+    if (!hero || !navbar || !garland || !layer || !content) return;
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var pick = function (a) { return a[Math.floor(Math.random() * a.length)]; };
+    hero.classList.add('fx-on');
+
+    // Guirnalda: 6 curvas y 30 luces con los colores de GestixPro (dorado y blanco en Año Nuevo).
+    var S = 6, N = 30, w = 1000 / S, GH = 46, path = 'M0,4';
+    for (var k = 0; k < S; k++) path += ' Q' + (k * w + w / 2).toFixed(1) + ',40 ' + ((k + 1) * w).toFixed(1) + ',4';
+    var cols = modo === 'nuevo' ? ['#ffc857', '#f5f9ff', '#00c2e0', '#ffe3a3'] : ['#00c2e0', '#ffc857', '#f5f9ff', '#1e6fff'];
+    var bulbs = '';
+    for (var i = 0; i < N; i++) {
+      var x = (i + 0.5) * (1000 / N), u = (x % w) / w, by = 4 + 72 * u * (1 - u), c = cols[i % cols.length];
+      bulbs += '<span class="fx-bulb" style="left:' + (x / 10).toFixed(2) + '%;top:' + (by + 1).toFixed(1) + 'px;background:' + c + ';box-shadow:0 0 9px 2px ' + c + '88;animation-delay:-' + ((i * 0.83) % 3.4).toFixed(2) + 's"></span>';
+    }
+    garland.innerHTML = '<svg viewBox="0 0 1000 ' + GH + '" preserveAspectRatio="none"><path d="' + path + '" fill="none" stroke="rgba(168,216,255,0.45)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>' + bulbs;
+    garland.hidden = false;
+
+    // Espacio propio para la guirnalda: queda justo bajo el menú y el contenido empieza más abajo,
+    // así las luces nunca tocan el menú ni el contenido (se recalcula al cambiar el tamaño).
+    var ubicar = function () {
+      var inner = navbar.querySelector('.nav-inner');
+      var navH = (inner ? inner.offsetHeight : 30) + 44; // alto del menú sin achicarse (22px arriba y abajo)
+      garland.style.top = navH + 'px';
+      hero.style.paddingTop = Math.max(74, navH + GH + 14) + 'px';
+      hero.style.setProperty('--fx-top', (navH + GH) + 'px');
+    };
+    ubicar();
+    window.addEventListener('resize', ubicar);
+    window.addEventListener('load', ubicar);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(ubicar);
+
+    // Saludo dentro del contenido (en el flujo: empuja hacia abajo, no tapa nada)
+    var greeting = document.createElement('div');
+    greeting.className = 'fx-greeting';
+    var tree = '<svg aria-hidden="true" width="16" height="18" viewBox="0 0 16 18"><path d="M8 1.6 9 3.6l2.1.2-1.6 1.3.5 2-2-1.1-2 1.1.5-2-1.6-1.3L7 3.6z" fill="#ffc857"/><path d="M8 5.5 12 10H10l3.4 4.2H2.6L6 10H4z" fill="#00c2e0"/><rect x="7" y="14.2" width="2" height="2.6" rx=".5" fill="#a8d8ff"/></svg>';
+    var spark = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M12 0l2.8 9.2L24 12l-9.2 2.8L12 24l-9.2-2.8L0 12l9.2-2.8z" fill="#ffc857"/></svg>';
+    if (modo === 'navidad') {
+      greeting.innerHTML = tree + '<span class="fx-greeting-text">Felices fiestas te desea <span>GestixPro</span></span>' + tree;
+    } else {
+      greeting.innerHTML = spark + '<span class="fx-greeting-text">Feliz <span>' + anio + '</span> te desea GestixPro</span><span class="fx-countdown"></span>';
+      var cd = greeting.querySelector('.fx-countdown');
+      var target = Date.UTC(anio, 0, 1, 3, 0, 0); // 1 de enero 00:00 en Chile (UTC-3 en verano)
+      var pad = function (v) { return String(v).padStart(2, '0'); };
+      var tick = function () {
+        var ms = target - Date.now();
+        if (ms <= 0) { cd.textContent = '¡Ya llegó el ' + anio + '!'; return false; }
+        var dd = Math.floor(ms / 86400000); ms -= dd * 86400000;
+        var hh = Math.floor(ms / 3600000); ms -= hh * 3600000;
+        var mm = Math.floor(ms / 60000); ms -= mm * 60000;
+        cd.textContent = 'Faltan ' + dd + (dd === 1 ? ' día' : ' días') + ' · ' + pad(hh) + ':' + pad(mm) + ':' + pad(Math.floor(ms / 1000));
+        return true;
+      };
+      if (tick()) { var t = setInterval(function () { if (!tick()) clearInterval(t); }, 1000); }
+    }
+    content.insertBefore(greeting, content.firstChild);
+
+    // Fondo: nieve y destellos (Navidad) o chispas y fuegos artificiales (Año Nuevo), detrás de todo
+    if (!reduced) {
+      var html = '';
+      if (modo === 'navidad') {
+        for (var a = 0; a < 45; a++) {
+          var s = (Math.random() * 3 + 2).toFixed(1), du = (Math.random() * 10 + 12).toFixed(1);
+          html += '<span class="fx-flake" style="width:' + s + 'px;height:' + s + 'px;left:' + (Math.random() * 100).toFixed(1) + '%;animation-duration:' + du + 's;animation-delay:-' + (Math.random() * du).toFixed(1) + 's"></span>';
+        }
+        for (var b = 0; b < 16; b++) {
+          var z = (Math.random() * 7 + 6).toFixed(1), dt = (Math.random() * 3 + 3).toFixed(1);
+          html += '<span class="fx-spark" style="width:' + z + 'px;height:' + z + 'px;left:' + (Math.random() * 100).toFixed(1) + '%;top:' + (Math.random() * 85 + 5).toFixed(1) + '%;background:' + pick(['#ffc857', '#a8d8ff', '#f5f9ff']) + ';animation-duration:' + dt + 's;animation-delay:-' + (Math.random() * dt).toFixed(1) + 's"></span>';
+        }
+      } else {
+        for (var e2 = 0; e2 < 18; e2++) {
+          var z2 = (Math.random() * 7 + 5).toFixed(1), dt2 = (Math.random() * 3 + 2.5).toFixed(1);
+          html += '<span class="fx-spark" style="width:' + z2 + 'px;height:' + z2 + 'px;left:' + (Math.random() * 100).toFixed(1) + '%;top:' + (Math.random() * 85 + 5).toFixed(1) + '%;background:' + pick(['#ffc857', '#ffe3a3', '#a8d8ff']) + ';animation-duration:' + dt2 + 's;animation-delay:-' + (Math.random() * dt2).toFixed(1) + 's"></span>';
+        }
+        var spots = [['9%', '22%', '0s', '#ffc857'], ['90%', '18%', '1.4s', '#00c2e0'], ['20%', '74%', '2.6s', '#ffe3a3'], ['80%', '70%', '0.7s', '#1e6fff'], ['52%', '12%', '3.3s', '#f5f9ff']];
+        spots.forEach(function (p) {
+          var rays = '';
+          for (var r = 0; r < 14; r++) rays += '<span class="fx-ray" style="transform:rotate(' + Math.round(r * 360 / 14) + 'deg) translateY(10px);background:linear-gradient(to bottom,transparent,' + (r % 2 ? p[3] : '#f5f9ff') + ')"></span>';
+          html += '<div class="fx-burst" style="left:' + p[0] + ';top:' + p[1] + ';animation-delay:' + p[2] + '">' + rays + '</div>';
+        });
+      }
+      layer.innerHTML = html;
+      layer.hidden = false;
+    }
+  })();
+  </script>
+  <!-- ===================== FIESTAS · fin ===================== -->
 
   <!-- ===================== SERVICES ===================== -->
   <section id="servicios" class="section" aria-labelledby="serv-title">
