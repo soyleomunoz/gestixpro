@@ -2411,8 +2411,16 @@
       width: 4px; height: 4px; border-radius: 1px; background: #16294d;
     }
     @keyframes fx-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
-    .fx-burst { position: absolute; width: 0; height: 0; opacity: 0; animation: fx-burst 4.2s ease-out infinite; }
-    .fx-ray { position: absolute; left: -1px; top: 0; width: 2px; height: 30px; border-radius: 2px; transform-origin: 50% 0; }
+    /* Fuegos grandes: solo en pantallas anchas y en los márgenes, fuera del contenido (centro del margen) */
+    .fx-burst { position: absolute; width: 0; height: 0; opacity: 0; animation: fx-burst 4.2s ease-out infinite; display: none; }
+    .fx-burst.is-left { left: calc((100% - 1200px) / 4); }
+    .fx-burst.is-right { left: calc(100% - (100% - 1200px) / 4); }
+    @media (min-width: 1500px) { .fx-burst { display: block; } }
+    .fx-ray { position: absolute; left: -1px; top: 0; width: 2px; height: 24px; border-radius: 2px; transform-origin: 50% 0; }
+    /* Fuegos pequeños dentro del saludo (en el flujo, se ven en todos los tamaños) */
+    .fx-mini { position: relative; flex: none; width: 26px; height: 26px; }
+    .fx-mini .fx-burst { display: block; left: 50%; top: 50%; animation-duration: 2.6s; }
+    .fx-mini .fx-ray { height: 7px; width: 2px; }
     @keyframes fx-burst {
       0% { opacity: 0; transform: scale(0.1); }
       6% { opacity: 0.85; }
@@ -2439,6 +2447,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .fx-bulb, .fx-greeting { animation: none; }
+      .fx-mini .fx-burst { animation: none; opacity: 1; transform: none; }
     }
     /* FIESTAS · fin */
   </style>
@@ -2604,11 +2613,15 @@
     var greeting = document.createElement('div');
     greeting.className = 'fx-greeting';
     var tree = '<svg aria-hidden="true" width="16" height="18" viewBox="0 0 16 18"><path d="M8 1.6 9 3.6l2.1.2-1.6 1.3.5 2-2-1.1-2 1.1.5-2-1.6-1.3L7 3.6z" fill="#ffc857"/><path d="M8 5.5 12 10H10l3.4 4.2H2.6L6 10H4z" fill="#00c2e0"/><rect x="7" y="14.2" width="2" height="2.6" rx=".5" fill="#a8d8ff"/></svg>';
-    var spark = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M12 0l2.8 9.2L24 12l-9.2 2.8L12 24l-9.2-2.8L0 12l9.2-2.8z" fill="#ffc857"/></svg>';
     if (modo === 'navidad') {
       greeting.innerHTML = tree + '<span class="fx-greeting-text">Felices fiestas te desea <span>GestixPro</span></span>' + tree;
     } else {
-      greeting.innerHTML = spark + '<span class="fx-greeting-text">Feliz <span>' + anio + '</span> te desea GestixPro</span><span class="fx-countdown"></span>';
+      var mini = function (c1, c2, delay) {
+        var r = '';
+        for (var q = 0; q < 10; q++) r += '<span class="fx-ray" style="transform:rotate(' + (q * 36) + 'deg) translateY(3px);background:' + (q % 2 ? c1 : c2) + '"></span>';
+        return '<span class="fx-mini" aria-hidden="true"><span class="fx-burst" style="animation-delay:' + delay + '">' + r + '</span></span>';
+      };
+      greeting.innerHTML = mini('#ffc857', '#f5f9ff', '0s') + '<span class="fx-greeting-text">Feliz <span>' + anio + '</span> te desea GestixPro</span>' + mini('#00c2e0', '#ffc857', '1.3s') + '<span class="fx-countdown"></span>';
       var cd = greeting.querySelector('.fx-countdown');
       var target = Date.UTC(anio, 0, 1, 3, 0, 0); // 1 de enero 00:00 en Chile (UTC-3 en verano)
       var pad = function (v) { return String(v).padStart(2, '0'); };
@@ -2626,6 +2639,11 @@
     content.insertBefore(greeting, content.firstChild);
 
     // Fondo: nieve y destellos (Navidad) o chispas y fuegos artificiales (Año Nuevo), detrás de todo
+    // Destellos: solo en los márgenes laterales (centro del espacio libre a cada lado del contenido)
+    var lado = function (i, size) {
+      var m = '(100% - min(1200px, 92%)) / 4';
+      return 'left:calc(' + (i % 2 ? '100% - ' + m : m) + ' - ' + (size / 2) + 'px);';
+    };
     if (!reduced) {
       var html = '';
       if (modo === 'navidad') {
@@ -2634,19 +2652,19 @@
           html += '<span class="fx-flake" style="width:' + s + 'px;height:' + s + 'px;left:' + (Math.random() * 100).toFixed(1) + '%;animation-duration:' + du + 's;animation-delay:-' + (Math.random() * du).toFixed(1) + 's"></span>';
         }
         for (var b = 0; b < 16; b++) {
-          var z = (Math.random() * 7 + 6).toFixed(1), dt = (Math.random() * 3 + 3).toFixed(1);
-          html += '<span class="fx-spark" style="width:' + z + 'px;height:' + z + 'px;left:' + (Math.random() * 100).toFixed(1) + '%;top:' + (Math.random() * 85 + 5).toFixed(1) + '%;background:' + pick(['#ffc857', '#a8d8ff', '#f5f9ff']) + ';animation-duration:' + dt + 's;animation-delay:-' + (Math.random() * dt).toFixed(1) + 's"></span>';
+          var z = (Math.random() * 4 + 5).toFixed(1), dt = (Math.random() * 3 + 3).toFixed(1);
+          html += '<span class="fx-spark" style="width:' + z + 'px;height:' + z + 'px;' + lado(b, z) + 'top:' + (Math.random() * 85 + 5).toFixed(1) + '%;background:' + pick(['#ffc857', '#a8d8ff', '#f5f9ff']) + ';animation-duration:' + dt + 's;animation-delay:-' + (Math.random() * dt).toFixed(1) + 's"></span>';
         }
       } else {
         for (var e2 = 0; e2 < 18; e2++) {
-          var z2 = (Math.random() * 7 + 5).toFixed(1), dt2 = (Math.random() * 3 + 2.5).toFixed(1);
-          html += '<span class="fx-spark" style="width:' + z2 + 'px;height:' + z2 + 'px;left:' + (Math.random() * 100).toFixed(1) + '%;top:' + (Math.random() * 85 + 5).toFixed(1) + '%;background:' + pick(['#ffc857', '#ffe3a3', '#a8d8ff']) + ';animation-duration:' + dt2 + 's;animation-delay:-' + (Math.random() * dt2).toFixed(1) + 's"></span>';
+          var z2 = (Math.random() * 4 + 5).toFixed(1), dt2 = (Math.random() * 3 + 2.5).toFixed(1);
+          html += '<span class="fx-spark" style="width:' + z2 + 'px;height:' + z2 + 'px;' + lado(e2, z2) + 'top:' + (Math.random() * 85 + 5).toFixed(1) + '%;background:' + pick(['#ffc857', '#ffe3a3', '#a8d8ff']) + ';animation-duration:' + dt2 + 's;animation-delay:-' + (Math.random() * dt2).toFixed(1) + 's"></span>';
         }
-        var spots = [['9%', '22%', '0s', '#ffc857'], ['90%', '18%', '1.4s', '#00c2e0'], ['20%', '74%', '2.6s', '#ffe3a3'], ['80%', '70%', '0.7s', '#1e6fff'], ['52%', '12%', '3.3s', '#f5f9ff']];
+        var spots = [['is-left', '18%', '0s', '#ffc857'], ['is-right', '14%', '1.4s', '#00c2e0'], ['is-left', '62%', '2.6s', '#ffe3a3'], ['is-right', '56%', '0.7s', '#f5f9ff']];
         spots.forEach(function (p) {
           var rays = '';
           for (var r = 0; r < 14; r++) rays += '<span class="fx-ray" style="transform:rotate(' + Math.round(r * 360 / 14) + 'deg) translateY(10px);background:linear-gradient(to bottom,transparent,' + (r % 2 ? p[3] : '#f5f9ff') + ')"></span>';
-          html += '<div class="fx-burst" style="left:' + p[0] + ';top:' + p[1] + ';animation-delay:' + p[2] + '">' + rays + '</div>';
+          html += '<div class="fx-burst ' + p[0] + '" style="top:' + p[1] + ';animation-delay:' + p[2] + '">' + rays + '</div>';
         });
       }
       layer.innerHTML = html;
