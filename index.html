@@ -2391,9 +2391,9 @@
     @keyframes fx-fall {
       0% { opacity: 0; transform: translate(0,0); }
       10% { opacity: 0.8; }
-      50% { transform: translate(18px,50vh); }
+      50% { transform: translate(5px,50vh); }
       90% { opacity: 0.5; }
-      100% { opacity: 0; transform: translate(-10px,100vh); }
+      100% { opacity: 0; transform: translate(-3px,100vh); }
     }
     @keyframes fx-twinkle {
       0%, 100% { opacity: 0; transform: scale(0.3) rotate(0); }
@@ -2647,9 +2647,12 @@
     if (!reduced) {
       var html = '';
       if (modo === 'navidad') {
-        for (var a = 0; a < 45; a++) {
+        // Nieve solo en los márgenes laterales, para que no pase por encima ni detrás del texto
+        for (var a = 0; a < 36; a++) {
           var s = (Math.random() * 3 + 2).toFixed(1), du = (Math.random() * 10 + 12).toFixed(1);
-          html += '<span class="fx-flake" style="width:' + s + 'px;height:' + s + 'px;left:' + (Math.random() * 100).toFixed(1) + '%;animation-duration:' + du + 's;animation-delay:-' + (Math.random() * du).toFixed(1) + 's"></span>';
+          var f = (Math.random() * 0.7 + 0.15).toFixed(2), mg = '(100% - min(1200px, 92%)) / 2 * ' + f;
+          var pos = 'left:calc(' + (a % 2 ? '100% - ' + mg : mg) + ' - ' + (s / 2) + 'px);';
+          html += '<span class="fx-flake" style="width:' + s + 'px;height:' + s + 'px;' + pos + 'animation-duration:' + du + 's;animation-delay:-' + (Math.random() * du).toFixed(1) + 's"></span>';
         }
         for (var b = 0; b < 16; b++) {
           var z = (Math.random() * 4 + 5).toFixed(1), dt = (Math.random() * 3 + 3).toFixed(1);
