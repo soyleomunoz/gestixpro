@@ -524,11 +524,24 @@
       transition: var(--transition);
     }
     #navbar.scrolled {
-      background: rgba(5,13,31,0.9);
-      backdrop-filter: blur(20px);
       padding: 14px 0;
       border-bottom: 1px solid var(--border);
     }
+    /* Fondo y desenfoque del menú al hacer scroll en una capa aparte: si el filtro va en #navbar,
+       el panel del menú móvil (position:fixed) queda recortado al alto de la barra */
+    #navbar::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: rgba(5,13,31,0.9);
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+    #navbar.scrolled::before { opacity: 1; }
     .nav-inner {
       display: flex;
       align-items: center;
