@@ -30,11 +30,11 @@ Pasos al añadir un proyecto nuevo:
 ## Portafolio
 
 - El portafolio es **solo de proyectos de clientes**. GestixGo y GestixHome NO van en el portafolio ni en la vitrina; se promocionan únicamente en la franja "Familia Gestix" del footer.
-- Enlaces actuales de GestixGo y GestixHome (franja del footer): https://www.gestixgo.cl/ y https://gestixhome.cl/.
+- Enlaces actuales de GestixGo y GestixHome (franja del footer): https://www.gestixgo.cl/ y https://www.gestixhome.cl/.
 
 ## Dominios pendientes
 
-- Ninguno de clientes. Rubén Santos ya usa `https://rubensantos.cl/` (vitrina y portafolio). GestixGo ya usa https://www.gestixgo.cl/; GestixHome ya usa https://gestixhome.cl/.
+- Ninguno de clientes. Rubén Santos ya usa `https://rubensantos.cl/` (vitrina y portafolio). GestixGo ya usa https://www.gestixgo.cl/; GestixHome ya usa https://www.gestixhome.cl/.
 - Rubén Santos (videos): escritorio grabado en TIEMPO REAL con scroll, con interpolación entre cuadros (el modo cuadro a cuadro acelera sus animaciones; el render headless da ~12 cuadros/s): `SCROLL=1 node tools/grabar_vitrina_real.js rubensantos <repo> img/vitrina "entrar en silencio" desk`; móvil: `SOLO=mob SLOW=1 node tools/grabar_vitrina.js rubensantos <repo> img/vitrina "entrar en silencio"`.
 
 ## Notas
@@ -58,7 +58,7 @@ Es **el mismo código en las 3 webs** (soyleomunoz/gestixpro, soyleomunoz/gestix
   `--gxf-*` del bloque "Familia Gestix · colores de este sitio", que va fuera de los marcadores y es propio de cada web.
 - **Si cambia el logo (nombre, texto pequeño, colores, tipografía) de cualquiera de las 3 empresas, actualizar de inmediato
   la franja en las 3 webs**, para que los logos oficiales queden siempre en sintonía. Lo mismo si cambia el dominio de alguna
-  (enlaces de "Visitar": hoy gestixpro.cl, www.gestixgo.cl y gestixhome.cl).
+  (enlaces de "Visitar": hoy gestixpro.cl, www.gestixgo.cl y www.gestixhome.cl).
 
 ## Regla fija: el portafolio lo lee la web Familia Gestix
 
