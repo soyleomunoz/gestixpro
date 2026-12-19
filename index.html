@@ -1809,6 +1809,27 @@
         /* FAMILIA GESTIX · fin */
     /* Familia Gestix · colores de este sitio (tarjeta "Estás aquí") */
     .gxf{--gxf-radio:var(--radius);--gxf-borde:rgba(0,194,224,.5);--gxf-fondo:rgba(0,194,224,.07);--gxf-etiqueta:linear-gradient(135deg,var(--blue),var(--bright));--gxf-etiqueta-texto:#fff;--gxf-brillo:rgba(0,194,224,.22)}
+/* PUBLICIDAD FAMILIA GESTIX · inicio — publicidad de las empresas hermanas al final de cada entrada del blog (modal).
+   Mismo CSS en gestixpro y gestixgo (GestixHome no tiene blog). Usa los logos, colores y animación de la franja
+   Familia Gestix del footer (clases .gxf-logo y keyframes gxf-pulso / gxf-brillo) y la altura de la publicidad de KenpoChile.
+   Cada tarjeta lleva los colores de la tarjeta "Estás aquí" de su propia web. */
+.gxa{container-type:inline-size;margin:1.6rem 0 .4rem}
+.gxa-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gxa-card{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;padding:15px 16px 10px;border-radius:14px;border:1px solid var(--gxa-borde);background:linear-gradient(var(--gxa-fondo),var(--gxa-fondo)),var(--gxa-base);color:#fff;text-decoration:none;--gxf-brillo:var(--gxa-brillo);animation:gxf-pulso 3.2s ease-in-out infinite;transition:transform .25s,filter .25s}
+.gxa-card::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 35%,var(--gxa-brillo) 50%,transparent 65%);background-size:250% 100%;animation:gxf-brillo 5.2s ease-in-out infinite}
+.gxa-card + .gxa-card::after{animation-delay:-2.6s}
+.gxa a.gxa-card{color:#fff;text-decoration:none}
+a.gxa-card:hover{transform:translateY(-2px);filter:brightness(1.08)}
+a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
+.gxa-pub{position:absolute;top:3px;left:16px;font-family:"DM Sans",system-ui,sans-serif;font-size:.55rem;line-height:1.2;letter-spacing:.14em;text-transform:uppercase;color:rgba(231,236,245,.4)}
+.gxa .gxf-logo{font-size:1.25rem}
+.gxa-tag{flex:none;font-family:"DM Sans",system-ui,sans-serif;font-size:.74rem;font-weight:600;line-height:1.4;padding:6px 14px;border-radius:999px;background:var(--gxa-etiqueta);color:var(--gxa-etiqueta-texto);white-space:nowrap}
+.gxa-card.pro{--gxa-base:#091836;--gxa-borde:rgba(0,194,224,.5);--gxa-fondo:rgba(0,194,224,.07);--gxa-etiqueta:linear-gradient(135deg,#0a4bda,#1e6fff);--gxa-etiqueta-texto:#fff;--gxa-brillo:rgba(0,194,224,.22)}
+.gxa-card.go{--gxa-base:#05080F;--gxa-borde:rgba(255,107,26,.5);--gxa-fondo:rgba(255,107,26,.07);--gxa-etiqueta:linear-gradient(135deg,#FF6B1A 0%,#FF8A2A 45%,#FFB020 100%);--gxa-etiqueta-texto:#0A0E17;--gxa-brillo:rgba(255,107,26,.22)}
+.gxa-card.home{--gxa-base:#0A2321;--gxa-borde:rgba(201,151,74,.6);--gxa-fondo:rgba(201,151,74,.08);--gxa-etiqueta:#C9974A;--gxa-etiqueta-texto:#1A1508;--gxa-brillo:rgba(201,151,74,.24)}
+@container (max-width:600px){.gxa-list{gap:8px}.gxa-card{flex-direction:column;justify-content:center;gap:7px;padding:17px 8px 10px}.gxa-pub{left:0;right:0;text-align:center}.gxa .gxf-logo{font-size:1.02rem}.gxa-tag{font-size:.7rem;padding:5px 12px}}
+@media (prefers-reduced-motion:reduce){.gxa-card,.gxa-card::after{animation:none}a.gxa-card:hover{transform:none}}
+/* PUBLICIDAD FAMILIA GESTIX · fin */
     .gxf{margin-top:28px}
 
     @media (max-width: 900px) {
@@ -3406,6 +3427,8 @@
           Quiero implementar esto en mi negocio
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5l7 7-7 7"/><path d="M5 12h14"/></svg>
         </a>
+        <!-- Publicidad de las empresas hermanas (GestixGo y GestixHome), al final de cada entrada -->
+        <aside class="gxa" aria-label="Publicidad de la familia Gestix"><div class="gxa-list"><a class="gxa-card go" href="https://www.gestixgo.cl/" target="_blank" rel="noopener" aria-label="Publicidad: GestixGo, Transporte de Pasajeros. Visitar web"><span class="gxa-pub">Publicidad</span><span class="gxf-logo go"><span>Gestix<b>Go</b></span><small>Transporte de Pasajeros</small></span><span class="gxa-tag">Visitar web</span></a><a class="gxa-card home" href="https://www.gestixhome.cl/" target="_blank" rel="noopener" aria-label="Publicidad: GestixHome, Venta de Propiedades. Visitar web"><span class="gxa-pub">Publicidad</span><span class="gxf-logo home"><span>Gestix<b>Home</b></span><small>Venta de Propiedades</small></span><span class="gxa-tag">Visitar web</span></a></div></aside>
       </div>
     </div>
   </div>

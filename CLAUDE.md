@@ -72,3 +72,15 @@ La web de la familia Gestix (soyleomunoz/familiagestix) lee **cada hora** lo pub
 Agregar o quitar un cliente aquí basta para que aparezca o desaparezca allá. **No cambiar esas clases, ids ni el nombre
 `VITRINA_PROYECTOS` sin actualizar también `tools/sync_proyectos.py` en soyleomunoz/familiagestix**; si no, esa sección deja
 de actualizarse (queda como estaba, no se vacía).
+
+## Regla fija: publicidad de las empresas hermanas en el blog (modal)
+
+Al final de cada entrada del blog (modal) va una fila de publicidad con 2 columnas, una por empresa hermana, delimitada en el CSS
+por `PUBLICIDAD FAMILIA GESTIX · inicio` / `PUBLICIDAD FAMILIA GESTIX · fin` (mismo CSS en gestixpro y gestixgo).
+Usa los logos (`.gxf-logo`), colores y animación (`gxf-pulso`, `gxf-brillo`) de la franja Familia Gestix del footer, con la altura de la
+publicidad de KenpoChile. Cada tarjeta lleva los colores de la tarjeta "Estás aquí" de su propia web y un botón "Visitar web".
+
+- gestixpro.cl: GestixGo (izquierda) y GestixHome (derecha). HTML fijo en el modal, después del botón `#blog-modal-cta`.
+- GestixGo: GestixPro (izquierda) y GestixHome (derecha). HTML en la constante `GXA_HTML`, que se agrega en `abrirArticulo`.
+- GestixHome: GestixPro (izquierda) y GestixGo (derecha). GestixHome aún no tiene blog; cuando lo tenga, copiar el bloque CSS y agregar la fila.
+- Si cambia un logo, color o dominio de alguna empresa, actualizar también estas tarjetas en las webs que las tienen.
