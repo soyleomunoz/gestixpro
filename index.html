@@ -2474,11 +2474,18 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
        FIESTAS · inicio — Navidad (16/20 al 26 de dic) y Año Nuevo (27 de dic al 2 de ene)
        Se activa sola cada año según la fecha de Chile (ver script "FIESTAS").
        Vista previa en cualquier fecha: gestixpro.cl/?fiestas=navidad | ?fiestas=nuevo | ?fiestas=off
+       Manual: 3 clics seguidos en el logo del menú cambian el modo (sin festividad → Navidad → Año Nuevo → sin festividad).
        Regla: ningún adorno tapa ni toca elementos de la web. La guirnalda va en una franja propia
        entre el menú y el contenido (el JS agranda el padding-top de la portada para hacerle espacio),
        el saludo va dentro del flujo del contenido, y nieve/destellos/fuegos van detrás de todo.
     ============================================================ */
     #hero.fx-on .hero-inner { position: relative; z-index: 2; }
+    #navbar .nav-logo { -webkit-user-select: none; user-select: none; } /* 3 clics seguidos no seleccionan el texto */
+    .fx-toast { position: fixed; left: 50%; bottom: 26px; z-index: 1100; transform: translate(-50%, 14px); opacity: 0; pointer-events: none;
+      padding: 11px 20px; border-radius: 50px; background: rgba(8,18,40,.94); border: 1px solid rgba(0,194,224,.45); color: #eaf2ff;
+      font-family: var(--font-h); font-size: .82rem; font-weight: 600; letter-spacing: .03em; box-shadow: 0 12px 30px rgba(0,0,0,.45);
+      transition: opacity .3s ease, transform .3s ease; max-width: calc(100vw - 32px); text-align: center; }
+    .fx-toast.on { opacity: 1; transform: translate(-50%, 0); }
     .fx-layer { position: absolute; left: 0; right: 0; bottom: 0; top: var(--fx-top, 0px); z-index: 1; pointer-events: none; overflow: hidden; }
     .fx-layer[hidden], .fx-garland[hidden], .fx-greeting[hidden] { display: none; }
     .fx-flake {
@@ -2670,11 +2677,13 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
     var inicioNavidad = y === 2026 ? 16 : 20;
     if (m === 12 && d >= inicioNavidad && d <= 26) modo = 'navidad';
     else if ((m === 12 && d >= 27) || (m === 1 && d <= 2)) modo = 'nuevo';
+    // Elección manual (3 clics en el logo del menú), recordada solo en esta pestaña: manda sobre la fecha
+    var manual = null; try { manual = sessionStorage.getItem('gx-fiestas'); } catch (e) {}
+    if (manual === 'navidad' || manual === 'nuevo' || manual === 'normal') modo = manual;
     var forzado = new URLSearchParams(location.search).get('fiestas');
     if (forzado === 'navidad' || forzado === 'nuevo') modo = forzado;
     else if (forzado === 'off') modo = 'normal';
-    if (modo === 'normal') return;
-    var anio = m === 12 ? y + 1 : y;
+    var anio = m >= 7 ? y + 1 : y;
 
     var hero = document.getElementById('hero');
     var navbar = document.getElementById('navbar');
@@ -2684,10 +2693,41 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
     if (!hero || !navbar || !garland || !layer || !content) return;
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var pick = function (a) { return a[Math.floor(Math.random() * a.length)]; };
+
+    var activo = false, cdTimer = 0, saludo = null, GH = 46;
+
+    // Espacio propio para la guirnalda: queda justo bajo el menú y el contenido empieza más abajo,
+    // así las luces nunca tocan el menú ni el contenido (se recalcula al cambiar el tamaño).
+    var ubicar = function () {
+      if (!activo) return;
+      var inner = navbar.querySelector('.nav-inner');
+      var navH = (inner ? inner.offsetHeight : 30) + 44; // alto del menú sin achicarse (22px arriba y abajo)
+      garland.style.top = navH + 'px';
+      hero.style.paddingTop = Math.max(74, navH + GH + 14) + 'px';
+      hero.style.setProperty('--fx-top', (navH + GH) + 'px');
+    };
+    window.addEventListener('resize', ubicar);
+    window.addEventListener('load', ubicar);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(ubicar);
+
+    // Quita todos los adornos (para poder cambiar de modo o dejar la web sin festividad)
+    function quitar() {
+      activo = false; clearInterval(cdTimer);
+      hero.classList.remove('fx-on'); hero.style.paddingTop = ''; hero.style.removeProperty('--fx-top');
+      garland.innerHTML = ''; garland.hidden = true; garland.style.top = '';
+      layer.innerHTML = ''; layer.hidden = true;
+      if (saludo && saludo.parentNode) saludo.parentNode.removeChild(saludo);
+      saludo = null;
+    }
+
+    function aplicar(modo) {
+    quitar();
+    if (modo === 'normal') return;
+    activo = true;
     hero.classList.add('fx-on');
 
     // Guirnalda: 6 curvas y 30 luces con los colores de GestixPro (dorado y blanco en Año Nuevo).
-    var S = 6, N = 30, w = 1000 / S, GH = 46, path = 'M0,4';
+    var S = 6, N = 30, w = 1000 / S, path = 'M0,4';
     for (var k = 0; k < S; k++) path += ' Q' + (k * w + w / 2).toFixed(1) + ',40 ' + ((k + 1) * w).toFixed(1) + ',4';
     var cols = modo === 'nuevo' ? ['#ffc857', '#f5f9ff', '#00c2e0', '#ffe3a3'] : ['#00c2e0', '#ffc857', '#f5f9ff', '#1e6fff'];
     var bulbs = '';
@@ -2698,19 +2738,7 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
     garland.innerHTML = '<svg viewBox="0 0 1000 ' + GH + '" preserveAspectRatio="none"><path d="' + path + '" fill="none" stroke="rgba(168,216,255,0.45)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>' + bulbs;
     garland.hidden = false;
 
-    // Espacio propio para la guirnalda: queda justo bajo el menú y el contenido empieza más abajo,
-    // así las luces nunca tocan el menú ni el contenido (se recalcula al cambiar el tamaño).
-    var ubicar = function () {
-      var inner = navbar.querySelector('.nav-inner');
-      var navH = (inner ? inner.offsetHeight : 30) + 44; // alto del menú sin achicarse (22px arriba y abajo)
-      garland.style.top = navH + 'px';
-      hero.style.paddingTop = Math.max(74, navH + GH + 14) + 'px';
-      hero.style.setProperty('--fx-top', (navH + GH) + 'px');
-    };
     ubicar();
-    window.addEventListener('resize', ubicar);
-    window.addEventListener('load', ubicar);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(ubicar);
 
     // Saludo dentro del contenido (en el flujo: empuja hacia abajo, no tapa nada)
     var greeting = document.createElement('div');
@@ -2737,9 +2765,10 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
         cd.textContent = 'Faltan ' + dd + (dd === 1 ? ' día' : ' días') + ' · ' + pad(hh) + ':' + pad(mm) + ':' + pad(Math.floor(ms / 1000));
         return true;
       };
-      if (tick()) { var t = setInterval(function () { if (!tick()) clearInterval(t); }, 1000); }
+      if (tick()) { cdTimer = setInterval(function () { if (!tick()) clearInterval(cdTimer); }, 1000); }
     }
     content.insertBefore(greeting, content.firstChild);
+    saludo = greeting;
 
     // Fondo: nieve y destellos (Navidad) o chispas y fuegos artificiales (Año Nuevo), detrás de todo
     // Destellos: solo en los márgenes laterales (centro del espacio libre a cada lado del contenido)
@@ -2776,6 +2805,27 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
       layer.innerHTML = html;
       layer.hidden = false;
     }
+    }
+
+    aplicar(modo);
+
+    // 3 clics seguidos en el logo del menú: sin festividad → Navidad → Año Nuevo → sin festividad
+    var logo = navbar.querySelector('.nav-logo'), clics = 0, tmr = 0, toast = null, toastT = 0;
+    var aviso = function (txt) {
+      if (!toast) { toast = document.createElement('div'); toast.className = 'fx-toast'; toast.setAttribute('role', 'status'); toast.setAttribute('aria-live', 'polite'); document.body.appendChild(toast); }
+      toast.textContent = txt; clearTimeout(toastT); void toast.offsetWidth; toast.classList.add('on');
+      toastT = setTimeout(function () { toast.classList.remove('on'); }, 2600);
+    };
+    if (logo) logo.addEventListener('click', function (e) {
+      clics++; clearTimeout(tmr); tmr = setTimeout(function () { clics = 0; }, 650);
+      if (clics > 1) e.preventDefault(); // el 1.er clic lleva al inicio; los otros dos no repiten el salto
+      if (clics < 3) return;
+      clics = 0; clearTimeout(tmr);
+      modo = modo === 'normal' ? 'navidad' : modo === 'navidad' ? 'nuevo' : 'normal';
+      try { sessionStorage.setItem('gx-fiestas', modo); } catch (er) {}
+      aplicar(modo);
+      aviso(modo === 'navidad' ? '🎄 Modo Navidad activado' : modo === 'nuevo' ? '🎆 ¡Feliz ' + anio + '! Modo Año Nuevo activado' : 'Modo festivo desactivado');
+    });
   })();
   </script>
   <!-- ===================== FIESTAS · fin ===================== -->
