@@ -1922,6 +1922,43 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
       background: radial-gradient(circle, rgba(10,75,218,0.1) 0%, transparent 70%);
       pointer-events: none;
     }
+    /* ── Buscador del portafolio ── */
+    .pf-search { position: relative; z-index: 40; max-width: 440px; margin: 40px auto 0; }
+    .pf-search-box {
+      display: flex; align-items: center; gap: 10px;
+      padding: 0 8px 0 18px; height: 50px; border-radius: 50px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(30,111,255,0.45);
+      transition: var(--transition);
+    }
+    .pf-search-box:focus-within { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0,194,224,0.18); background: rgba(255,255,255,0.08); }
+    .pf-search-box > svg { flex: none; color: #7de9ff; }
+    .pf-search-input {
+      flex: 1; min-width: 0; height: 100%; background: transparent; border: 0; outline: 0;
+      color: #f5f9ff; font-family: var(--font-b); font-size: 16px;
+    }
+    .pf-search-input::placeholder { color: #7a8eab; }
+    .pf-search-clear {
+      flex: none; width: 34px; height: 34px; border-radius: 50%; border: 0; cursor: pointer;
+      background: transparent; color: #7a8eab; display: none; align-items: center; justify-content: center;
+    }
+    .pf-search-clear:hover { background: rgba(255,255,255,0.08); color: #fff; }
+    .pf-search.has-text .pf-search-clear { display: flex; }
+    .pf-search-list {
+      position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 30;
+      margin: 0; padding: 6px; list-style: none; max-height: 280px; overflow-y: auto;
+      background: #0b1730; border: 1px solid rgba(30,111,255,0.45); border-radius: 18px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.45); display: none;
+    }
+    .pf-search.open .pf-search-list { display: block; }
+    .pf-search-opt {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 10px 14px; border-radius: 12px; cursor: pointer; color: #eaf2ff;
+      font-family: var(--font-b); font-size: 0.95rem;
+    }
+    .pf-search-opt small { color: #7a8eab; font-size: 0.75rem; white-space: nowrap; }
+    .pf-search-opt mark { background: none; color: #7de9ff; font-weight: 700; }
+    .pf-search-opt.active, .pf-search-opt:hover { background: rgba(30,111,255,0.22); }
+    .pf-search-empty { padding: 12px 14px; color: #7a8eab; font-size: 0.9rem; }
     .portfolio-filters {
       display: flex;
       flex-wrap: wrap;
@@ -2011,6 +2048,8 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
       border-color: rgba(30,111,255,0.35);
       box-shadow: 0 30px 70px rgba(10,75,218,0.22);
     }
+    .pf-card.pf-found { animation: pf-found 2.2s ease; }
+    @keyframes pf-found { 0%,60% { box-shadow: 0 0 0 3px var(--cyan), 0 12px 40px rgba(0,194,224,0.35); } 100% { box-shadow: none; } }
     .pf-card.hidden {
       display: none;
     }
@@ -3039,6 +3078,16 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
         <span class="section-label" style="justify-content:center">Portafolio</span>
         <h2 class="section-title" id="port-title" style="text-align:center">Proyectos que <span>hablan</span> por sí solos</h2>
         <p class="section-sub" style="margin:16px auto 0;text-align:center">Emprendedoras, profesionales independientes y escuelas que ya tienen su lugar en internet. Elige cualquiera y míralo en vivo.</p>
+      </div>
+      <div class="pf-search reveal" id="pf-search" style="transition-delay:0.03s" role="search">
+        <div class="pf-search-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input type="text" id="pf-search-input" class="pf-search-input" placeholder="Busca una web por su nombre" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="pf-search-list" aria-autocomplete="list" aria-label="Buscar proyecto del portafolio" />
+          <button type="button" class="pf-search-clear" id="pf-search-clear" aria-label="Borrar búsqueda">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <ul class="pf-search-list" id="pf-search-list" role="listbox"></ul>
       </div>
       <div class="portfolio-filters reveal" style="transition-delay:0.05s" role="group" aria-label="Filtrar proyectos por categoría">
         <button class="pf-filter active" data-filter="all">Todos</button>
@@ -4733,11 +4782,92 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
       });
     }
 
+    // ─── Buscador del portafolio (autocompletado por nombre) ───
+    (function () {
+      const box   = document.getElementById('pf-search');
+      const input = document.getElementById('pf-search-input');
+      const list  = document.getElementById('pf-search-list');
+      const clear = document.getElementById('pf-search-clear');
+      if (!box || !input || !list) return;
+      const norm = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+      const esc  = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      let opts = [], act = -1;
+
+      function catLabel(card) {
+        const t = card.querySelector('.pf-tag-main');
+        return t ? t.textContent.trim() : '';
+      }
+      function build() {
+        const q = norm(input.value);
+        // Lista de webs disponibles en este momento (las cards del portafolio)
+        opts = [...document.querySelectorAll('#portfolio-grid .pf-card')]
+          .map(card => ({ card, name: card.querySelector('h3').textContent.trim() }))
+          .filter(o => !q || norm(o.name).includes(q) || norm(o.name).replace(/\s/g, '').includes(q.replace(/\s/g, '')))
+          .sort((a, b) => a.name.localeCompare(b.name, 'es'));
+        act = opts.length === 1 ? 0 : -1;
+        list.innerHTML = opts.length ? '' : '<li class="pf-search-empty" role="presentation">Sin resultados</li>';
+        opts.forEach((o, i) => {
+          const li = document.createElement('li');
+          li.className = 'pf-search-opt' + (i === act ? ' active' : '');
+          li.id = 'pf-opt-' + i;
+          li.setAttribute('role', 'option');
+          let nombre = esc(o.name);
+          if (q) {
+            const at = norm(o.name).indexOf(q);
+            if (at > -1 && norm(o.name).length === o.name.length)
+              nombre = esc(o.name.slice(0, at)) + '<mark>' + esc(o.name.slice(at, at + q.length)) + '</mark>' + esc(o.name.slice(at + q.length));
+          }
+          li.innerHTML = '<span>' + nombre + '</span><small>' + esc(catLabel(o.card)) + '</small>';
+          li.addEventListener('mousedown', e => { e.preventDefault(); choose(i); });
+          list.appendChild(li);
+        });
+      }
+      function open()  { box.classList.add('open');    input.setAttribute('aria-expanded', 'true'); }
+      function close() { box.classList.remove('open'); input.setAttribute('aria-expanded', 'false'); }
+      function mark(i) {
+        act = i;
+        [...list.querySelectorAll('.pf-search-opt')].forEach((li, k) => li.classList.toggle('active', k === i));
+        const el = list.children[i];
+        if (el) { el.scrollIntoView({ block: 'nearest' }); input.setAttribute('aria-activedescendant', el.id); }
+      }
+      function choose(i) {
+        const o = opts[i]; if (!o) return;
+        const card = o.card;
+        const cat = card.dataset.category.split(' ')[0];
+        input.value = o.name; box.classList.add('has-text'); close();
+        document.querySelectorAll('.pf-filter').forEach(b => b.classList.toggle('active', b.dataset.filter === cat));
+        pfCurrentFilter = cat;
+        pfCurrentPage = 0;
+        renderSubfilters(cat);
+        restorePortfolioOrder();
+        const grid = document.getElementById('portfolio-grid');
+        grid.insertBefore(card, grid.firstChild);
+        renderPortfolio();
+        card.classList.add('pf-found');
+        setTimeout(() => card.classList.remove('pf-found'), 2200);
+        const top = grid.getBoundingClientRect().top + window.scrollY - 140;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+      window.pfSearchReset = function () { input.value = ''; box.classList.remove('has-text'); close(); };
+
+      input.addEventListener('focus', () => { build(); open(); });
+      input.addEventListener('input', () => { box.classList.toggle('has-text', !!input.value); build(); open(); });
+      input.addEventListener('blur', () => setTimeout(close, 120));
+      input.addEventListener('keydown', e => {
+        if (e.key === 'ArrowDown') { e.preventDefault(); open(); if (opts.length) mark((act + 1) % opts.length); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); open(); if (opts.length) mark((act - 1 + opts.length) % opts.length); }
+        else if (e.key === 'Enter') { e.preventDefault(); if (act > -1) choose(act); }
+        else if (e.key === 'Escape') { close(); }
+      });
+      clear.addEventListener('click', () => { window.pfSearchReset(); input.focus(); });
+    })();
+
     // Filtros
     document.querySelectorAll('.pf-filter').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.pf-filter').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
+        if (window.pfSearchReset) pfSearchReset();
         pfCurrentFilter = btn.dataset.filter;
         pfCurrentPage   = 0;
         renderSubfilters(pfCurrentFilter);
