@@ -3111,7 +3111,7 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
         <button class="pf-filter" data-filter="servicios">Servicios</button>
         <button class="pf-filter" data-filter="turismo">Turismo</button>
         <div class="pf-search" id="pf-search" role="search">
-          <button type="button" class="pf-search-toggle" id="pf-search-toggle" aria-label="Buscar proyecto por nombre">
+          <button type="button" class="pf-search-toggle" id="pf-search-toggle" aria-label="Buscar proyecto por nombre" title="Buscar (tecla B)" aria-keyshortcuts="B">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
           </button>
           <div class="pf-search-box">
@@ -4937,6 +4937,20 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
         else if (e.key === 'ArrowUp') { e.preventDefault(); open(); if (opts.length) mark((act - 1 + opts.length) % opts.length); }
         else if (e.key === 'Enter') { e.preventDefault(); if (act > -1) choose(act); }
         else if (e.key === 'Escape') { close(); if (!input.value) { input.blur(); } }
+      });
+      // Atajo: la tecla B abre el buscador cuando se está viendo la sección del portafolio
+      document.addEventListener('keydown', e => {
+        if (e.key !== 'b' && e.key !== 'B') return;
+        if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing || e.repeat) return;
+        const t = e.target;
+        if (t && t.closest && t.closest('input, textarea, select, [contenteditable]')) return; // escribiendo en otro campo
+        if (document.body.style.overflow === 'hidden' || document.querySelector('dialog[open], #pf-lightbox.open')) return; // hay un modal abierto
+        const sec = document.getElementById('portafolio');
+        if (!sec) return;
+        const r = sec.getBoundingClientRect();
+        if (Math.min(r.bottom, innerHeight) - Math.max(r.top, 0) < innerHeight * 0.4) return; // no se está viendo el portafolio
+        e.preventDefault();
+        expand();
       });
       clear.addEventListener('mousedown', e => e.preventDefault());
       clear.addEventListener('click', () => { input.value = ''; box.classList.remove('has-text'); close(); input.focus(); });
