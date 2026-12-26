@@ -1932,28 +1932,28 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
     .pf-search-toggle:hover { border-color: rgba(30,111,255,0.8); background: rgba(30,111,255,0.24); color: #fff; }
     .pf-search.expanded .pf-search-toggle { border-color: var(--cyan); color: #7de9ff; }
     .pf-search-box {
-      position: absolute; top: calc(100% + 2px); right: 0; z-index: 2; width: 240px; height: 38px;
-      display: none; align-items: center; gap: 8px; padding: 0 4px 0 14px; box-sizing: border-box;
+      position: absolute; top: calc(100% + 16px); right: 0; z-index: 2; width: 240px; height: var(--pf-sub-h);
+      display: none; align-items: center; gap: 8px; padding: 0 3px 0 12px; box-sizing: border-box;
       border-radius: 50px; border: 1px solid var(--cyan); background: #0b1730;
       box-shadow: 0 0 0 3px rgba(0,194,224,0.14), 0 10px 26px rgba(0,0,0,0.4);
       animation: pf-search-in .2s ease;
     }
     @keyframes pf-search-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
     .pf-search.expanded .pf-search-box { display: flex; }
-    .pf-search-box > svg { flex: none; color: #7de9ff; }
+    .pf-search-box > svg { flex: none; width: 13px; height: 13px; color: #7de9ff; }
     .pf-search-input {
       flex: 1; min-width: 0; height: 100%; padding: 0; background: transparent; border: 0; outline: 0;
       color: #f5f9ff; font-family: var(--font-b); font-size: 16px;
     }
     .pf-search-input::placeholder { color: #7a8eab; }
     .pf-search-clear {
-      flex: none; width: 28px; height: 28px; border-radius: 50%; border: 0; cursor: pointer;
+      flex: none; width: 22px; height: 22px; border-radius: 50%; border: 0; cursor: pointer;
       background: transparent; color: #7a8eab; display: none; align-items: center; justify-content: center;
     }
     .pf-search-clear:hover { background: rgba(255,255,255,0.08); color: #fff; }
     .pf-search.has-text .pf-search-clear { display: flex; }
     .pf-search-list {
-      position: absolute; right: 0; top: 86px; z-index: 30; width: 300px; max-width: calc(100vw - 40px);
+      position: absolute; right: 0; top: calc(100% + 16px + var(--pf-sub-h) + 8px); z-index: 30; width: 300px; max-width: calc(100vw - 40px);
       margin: 0; padding: 6px; list-style: none; max-height: 280px; overflow-y: auto;
       background: #0b1730; border: 1px solid rgba(30,111,255,0.45); border-radius: 18px;
       box-shadow: 0 18px 40px rgba(0,0,0,0.45); display: none; text-align: left;
@@ -1969,11 +1969,10 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
     .pf-search-opt.active, .pf-search-opt:hover { background: rgba(30,111,255,0.22); }
     .pf-search-empty { padding: 12px 14px; color: #7a8eab; font-size: 0.9rem; }
     @media (max-width: 640px) {
-      /* En móvil la caja ocupa su propia línea y reemplaza a la lupa mientras está abierta */
-      .pf-search.expanded { flex: 1 0 100%; width: 100%; height: auto; }
-      .pf-search.expanded .pf-search-toggle { display: none; }
-      .pf-search-box { position: relative; top: 0; width: 100%; }
-      .pf-search-list { top: 46px; left: 0; right: 0; width: auto; max-width: none; }
+      /* En móvil la caja usa todo el ancho, en la misma fila reservada de las subcategorías */
+      .pf-search { position: static; }
+      .pf-search-box { left: 0; right: 0; width: auto; }
+      .pf-search-list { left: 0; right: 0; width: auto; max-width: none; }
     }
     .portfolio-filters {
       position: relative; z-index: 40;
@@ -2007,18 +2006,20 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
       color: #fff;
       box-shadow: 0 6px 20px rgba(10,75,218,0.35);
     }
+    #portafolio { --pf-sub-h: 28px; } /* alto de la fila de subcategorías (y de la caja del buscador) */
     .portfolio-subfilters {
-      display: none;
+      display: flex;
       flex-wrap: wrap;
       gap: 8px;
       margin-top: 16px;
+      min-height: var(--pf-sub-h); /* siempre reservada: el espacio hasta la grilla es el mismo en todas las categorías */
       justify-content: center;
     }
-    .portfolio-subfilters.active {
-      display: flex;
-    }
     .pf-subfilter {
-      padding: 6px 16px;
+      height: var(--pf-sub-h);
+      display: inline-flex;
+      align-items: center;
+      padding: 0 16px;
       border-radius: 50px;
       border: 1px solid rgba(0,194,224,0.45);
       background: rgba(0,194,224,0.12);
