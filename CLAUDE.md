@@ -14,7 +14,7 @@ con sus videos. La vitrina muestra **siempre los últimos 6 proyectos trabajados
 
 Pasos al añadir un proyecto nuevo:
 
-1. Portafolio: crear la card en `#portfolio-grid` (copiar una existente), con su captura `img/pf-<slug>.jpg`
+1. Portafolio: crear la card **al inicio** de `#portfolio-grid` (copiar una existente; en "Todos" la 1.ª card es siempre la primera del HTML, o sea la última web desarrollada, y el resto va al azar), con su captura `img/pf-<slug>.jpg`
    (1280×800, inicio de la página) y, si hace falta, su filtro y subetiqueta (`PF_SUBTAG_LABELS`).
 2. Videos de la vitrina: `node tools/grabar_vitrina.js <slug> <carpeta-del-repo-de-la-web> img/vitrina [texto-entrada]`
    (levanta la web en local y graba escritorio + móvil cuadro a cuadro; deja `img/vitrina/<slug>-{desk,mob}.{mp4,jpg}`).
