@@ -3123,6 +3123,27 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
       <div class="portfolio-subfilters" id="portfolio-subfilters" role="group" aria-label="Filtrar por subcategoría"></div>
       <div class="portfolio-grid" id="portfolio-grid">
 
+        <!-- Mark Travels (el enlace apunta a GitHub Pages; se muestra marktravels.cl hasta comprar el dominio) -->
+        <article class="pf-card reveal" data-category="servicios" data-subtags="transporte" style="transition-delay:0.05s">
+          <div class="pf-preview">
+            <img class="pf-thumb-img" src="img/pf-marktravels.jpg" alt="Captura de pantalla del sitio web Mark Travels" loading="lazy" />
+            <div class="pf-overlay" aria-hidden="true">
+              <button class="pf-overlay-btn primary" data-action="preview" data-url="https://soyleomunoz.github.io/marktravels2/" data-domain="marktravels.cl" data-title="Mark Travels" data-desc="Transporte de pasajeros, personal y encomiendas, con turismo a Mendoza.">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Vista previa
+              </button>
+              <a href="https://soyleomunoz.github.io/marktravels2/" target="_blank" rel="noopener noreferrer" class="pf-overlay-btn secondary">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Abrir web
+              </a>
+            </div>
+          </div>
+          <div class="pf-body">
+            <div class="pf-tags"><span class="pf-tag pf-tag-main" data-filter="servicios">Servicios</span><span class="pf-tag" data-subfilter="transporte">Transporte</span></div>
+            <h3>Mark Travels</h3>
+            <p>Sitio para empresa de transporte de pasajeros, personal y encomiendas, con turismo a Mendoza. Flota, empresas, blog y cotización directa, en español, inglés y portugués.</p>
+            <a href="https://soyleomunoz.github.io/marktravels2/" target="_blank" rel="noopener noreferrer" class="pf-link">marktravels.cl <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5l7 7-7 7"/><path d="M5 12h14"/></svg></a>
+          </div>
+        </article>
+
         <!-- Camping El Edén -->
         <article class="pf-card reveal" data-category="turismo" data-subtags="camping" style="transition-delay:0.05s">
           <div class="pf-preview">
@@ -4254,8 +4275,9 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
     // Al añadir un proyecto al portafolio: grabar sus videos (tools/grabar_vitrina.js) y agregarlo AL INICIO.
     // k = nombre de los archivos en img/vitrina/ · u = dominio que se muestra · l = enlace real (opcional, si aún no hay dominio)
     const VITRINA_MAX = 6;
-    const VITRINA_V = '20261225a'; // subir al regrabar videos (evita caché del navegador)
+    const VITRINA_V = '20261225b'; // subir al regrabar videos (evita caché del navegador)
     const VITRINA_PROYECTOS = [
+      { k: 'marktravels',   u: 'marktravels.cl',   n: 'Mark Travels',      d: 'Transporte de pasajeros, personal y encomiendas, con turismo a Mendoza.', l: 'https://soyleomunoz.github.io/marktravels2/' },
       { k: 'campingeleden', u: 'campingeleden.cl', n: 'Camping El Edén',   d: 'Camping familiar en Isla de Maipo con piscinas, tinajas y planes en 3 idiomas.' },
       { k: 'rubensantos',   u: 'rubensantos.cl',   n: 'Rubén Santos',       d: 'Clases de salsa y bachata con reserva directa por WhatsApp.' },
       { k: 'makeupcolorive',u: 'makeupcolorive.cl',n: 'Makeup Colorive',   d: 'Landing de maquilladora profesional con servicios y reserva por WhatsApp.' },
@@ -4554,7 +4576,7 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
       contabilidad: 'Contabilidad', tributario: 'Tributario',
       camping: 'Camping', naturaleza: 'Naturaleza', postres: 'Postres',
       deportes: 'Deportes', 'artes-marciales': 'Artes Marciales',
-      prevencion: 'Prevención', laboral: 'Laboral',
+      prevencion: 'Prevención', laboral: 'Laboral', transporte: 'Transporte',
       reiki: 'Reiki', terapias: 'Terapias', maquillaje: 'Maquillaje', clases: 'Clases'
     };
 
@@ -4958,11 +4980,11 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
     const lbExternal  = document.getElementById('lb-external');
     const lbVisit     = document.getElementById('lb-visit');
 
-    function openLightbox(url, title, desc) {
+    function openLightbox(url, title, desc, domain) {
       lbIframe.src          = url;
       lbTitle.textContent   = title;
       lbDesc.textContent    = desc;
-      lbUrlText.textContent = url.replace('https://','').replace('http://','');
+      lbUrlText.textContent = domain || url.replace('https://','').replace('http://',''); // domain: dominio a mostrar si el enlace aún apunta a GitHub Pages
       lbExternal.href       = url;
       lbVisit.href          = url;
       pfLightbox.classList.add('open');
@@ -4979,7 +5001,7 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
       const btn = e.target.closest('[data-action="preview"]');
       if (!btn) return;
       e.preventDefault();
-      openLightbox(btn.dataset.url, btn.dataset.title, btn.dataset.desc);
+      openLightbox(btn.dataset.url, btn.dataset.title, btn.dataset.desc, btn.dataset.domain);
     });
 
     document.getElementById('lb-close').addEventListener('click', closeLightbox);

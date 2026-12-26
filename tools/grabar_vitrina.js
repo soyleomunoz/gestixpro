@@ -10,7 +10,7 @@
  *   node tools/grabar_vitrina.js rubensantos ../rubensantosclass img/vitrina "entrar en silencio"
  *   node tools/grabar_vitrina.js kenpochile ../kenpochile img/vitrina "" 1600   (ancho mayor si algo queda cortado a los lados)
  *
- * Variables opcionales: NOSCROLL=desk|mob (video fijo, sin scroll) · EXTRA_CSS='...' (CSS extra solo para grabar) · SLOW=0.7 (animaciones de la web más lentas) · CRF=22 (más calidad, para detalles finos como partículas) · SOLO=desk|mob (regrabar solo una versión) · WARM=ms (esperar antes de grabar, ej. WARM=14000 en KenpoChile para que las burbujas ya estén a la vista).
+ * Variables opcionales: NOSCROLL=desk|mob (video fijo, sin scroll) · EXTRA_CSS='...' (CSS extra solo para grabar) · INIT_JS='...' (JS que corre antes de cargar la web, ej. localStorage.setItem("mark-tema","dark")) · SLOW=0.7 (animaciones de la web más lentas) · CRF=22 (más calidad, para detalles finos como partículas) · SOLO=desk|mob (regrabar solo una versión) · WARM=ms (esperar antes de grabar, ej. WARM=14000 en KenpoChile para que las burbujas ya estén a la vista).
  *
  * Requisitos: Node, `playwright` (con Chromium), `ffmpeg` y `python3`.
  * Levanta el sitio en local (sin red externa), captura el scroll CUADRO A CUADRO
@@ -46,6 +46,7 @@ const ease = t => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
     if (process.env.SOLO && process.env.SOLO !== m) continue;
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'vitrina-'));
     const ctx = await browser.newContext({ viewport: { width: c.w, height: c.h }, isMobile: c.mobile, hasTouch: c.mobile, deviceScaleFactor: 1 });
+    if (process.env.INIT_JS) await ctx.addInitScript('try{' + process.env.INIT_JS + '}catch(e){}'); // JS antes de cargar la web (ej. fijar el tema oscuro en localStorage)
     const p = await ctx.newPage();
     await p.route(/^https?:\/\/(?!localhost)/, r => r.abort()); // sin red externa
     await p.goto(`http://localhost:${PORT}/`, { waitUntil: 'load', timeout: 30000 }).catch(e => console.log(e.message));

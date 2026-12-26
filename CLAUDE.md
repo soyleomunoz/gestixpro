@@ -5,7 +5,7 @@ Responder y comentar en español. Cambios puntuales, con la ubicación exacta, s
 
 ## Regla fija: portafolio ↔ vitrina del hero
 
-**Orden de la vitrina: fijo, del último proyecto creado al más antiguo** (sin aleatorio; orden = el de `VITRINA_PROYECTOS`, por fecha de creación de cada web: Camping El Edén, Rubén Santos, Makeup Colorive, Katy Alma de Luz, KenpoChile, AR Prevención, Bocasugart, Contabilidades Mel).
+**Orden de la vitrina: fijo, del último proyecto creado al más antiguo** (sin aleatorio; orden = el de `VITRINA_PROYECTOS`, por fecha de creación de cada web: Mark Travels, Camping El Edén, Rubén Santos, Makeup Colorive, Katy Alma de Luz, KenpoChile, AR Prevención, Bocasugart, Contabilidades Mel).
 
 **La vitrina muestra solo webs de CLIENTES.** Las empresas propias (GestixGo, GestixHome) no van en la vitrina ni en el portafolio.
 
@@ -34,13 +34,18 @@ Pasos al añadir un proyecto nuevo:
 
 ## Dominios pendientes
 
-- Ninguno de clientes. Rubén Santos ya usa `https://rubensantos.cl/` (vitrina y portafolio). GestixGo ya usa https://www.gestixgo.cl/; GestixHome ya usa https://www.gestixhome.cl/.
+- **Mark Travels: comprar marktravels.cl y cambiar el enlace.** Hoy la card del portafolio y la vitrina muestran `marktravels.cl`
+  pero el enlace real es https://soyleomunoz.github.io/marktravels2/. Al comprar el dominio: en `index.html` cambiar esa URL por
+  `https://marktravels.cl/` en la card (`data-url`, `href` de "Abrir web" y `a.pf-link`) y quitar `data-domain` y el campo `l` de Mark Travels
+  en `VITRINA_PROYECTOS`. (Recordárselo a Leonardo cuando lo mencione.)
+- Rubén Santos ya usa `https://rubensantos.cl/` (vitrina y portafolio). GestixGo ya usa https://www.gestixgo.cl/; GestixHome ya usa https://www.gestixhome.cl/.
 - Rubén Santos (videos): escritorio grabado en TIEMPO REAL con scroll, con interpolación entre cuadros (el modo cuadro a cuadro acelera sus animaciones; el render headless da ~12 cuadros/s): `SCROLL=1 node tools/grabar_vitrina_real.js rubensantos <repo> img/vitrina "entrar en silencio" desk`; móvil: `SOLO=mob SLOW=1 node tools/grabar_vitrina.js rubensantos <repo> img/vitrina "entrar en silencio"`.
 
 ## Notas
 
 - KenpoChile: `EXTRA_CSS='.particle{zoom:2.4;filter:brightness(2) saturate(1.4)}' WARM=14000 CRF=27 node tools/grabar_vitrina.js kenpochile <repo> img/vitrina "" 1600` (burbujas visibles desde el inicio).
 - Rubén Santos: escritorio grabado en TIEMPO REAL con scroll, con interpolación entre cuadros (el modo cuadro a cuadro acelera sus animaciones; el render headless da ~12 cuadros/s): `SCROLL=1 node tools/grabar_vitrina_real.js rubensantos <repo> img/vitrina "entrar en silencio" desk`; móvil: `SOLO=mob SLOW=1 node tools/grabar_vitrina.js rubensantos <repo> img/vitrina "entrar en silencio"`.
+- Mark Travels (tema oscuro fijo): `INIT_JS='localStorage.setItem("mark-tema","dark")' node tools/grabar_vitrina.js marktravels <repo> img/vitrina` (`INIT_JS` corre JS antes de cargar la web).
 - Al regrabar videos, subir `VITRINA_V` en index.html (evita caché). El grabador usa tiempo virtual: las animaciones de la web van a velocidad real.
 - Los videos de la vitrina pesan ~150–500 KB cada uno (960 px escritorio / 270 px móvil); la vitrina se oculta bajo 960 px de ancho.
 - Las webs de FWP (SOYFWP y Sin Excusa Clau) ya no están en el portafolio.
