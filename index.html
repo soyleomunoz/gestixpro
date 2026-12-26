@@ -4944,7 +4944,12 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
         if (e.key === 'ArrowDown') { e.preventDefault(); if (!input.value) build(); open(); if (opts.length) mark((act + 1) % opts.length); }
         else if (e.key === 'ArrowUp') { e.preventDefault(); open(); if (opts.length) mark((act - 1 + opts.length) % opts.length); }
         else if (e.key === 'Enter') { e.preventDefault(); if (act > -1) choose(act); }
-        else if (e.key === 'Escape') { close(); if (!input.value) { input.blur(); } }
+        // Esc: cierra la lista y la caja de búsqueda (se borra el texto y vuelve a quedar solo la lupa)
+        else if (e.key === 'Escape') { e.preventDefault(); window.pfSearchReset(); input.blur(); }
+      });
+      // Esc también cierra la caja si quedó abierta con el foco fuera de ella
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && box.classList.contains('expanded') && document.activeElement !== input) window.pfSearchReset();
       });
       // Atajo: la tecla B abre el buscador cuando se está viendo la sección del portafolio
       document.addEventListener('keydown', e => {
