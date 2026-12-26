@@ -5,7 +5,7 @@ Responder y comentar en español. Cambios puntuales, con la ubicación exacta, s
 
 ## Regla fija: portafolio ↔ vitrina del hero
 
-**Orden de la vitrina: fijo, del último proyecto creado al más antiguo** (sin aleatorio; orden = el de `VITRINA_PROYECTOS`, por fecha de creación de cada web: Rubén Santos, Makeup Colorive, Katy Alma de Luz, KenpoChile, AR Prevención, Bocasugart, Contabilidades Mel).
+**Orden de la vitrina: fijo, del último proyecto creado al más antiguo** (sin aleatorio; orden = el de `VITRINA_PROYECTOS`, por fecha de creación de cada web: Camping El Edén, Rubén Santos, Makeup Colorive, Katy Alma de Luz, KenpoChile, AR Prevención, Bocasugart, Contabilidades Mel).
 
 **La vitrina muestra solo webs de CLIENTES.** Las empresas propias (GestixGo, GestixHome) no van en la vitrina ni en el portafolio.
 
