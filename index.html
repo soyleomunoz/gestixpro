@@ -4589,15 +4589,38 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
 
     const pfOriginalOrder = [...document.querySelectorAll('#portfolio-grid .pf-card')];
 
+    // Orden vigente en "Todos" (el último que se mostró): sirve para que, al pulsar "Todos", ninguna web repita su lugar
+    let pfAllOrder = [];
+
+    // Primera visita: la 1.ª card es siempre la última web desarrollada (la primera del HTML); el resto, al azar
     function shufflePortfolioGrid() {
-      // En "Todos": la 1.ª card es siempre la última web desarrollada (la primera del HTML); el resto, al azar
       const grid = document.getElementById('portfolio-grid');
       const cards = [...pfOriginalOrder];
       for (let i = cards.length - 1; i > 1; i--) {
         const j = 1 + Math.floor(Math.random() * i); // índices 1..i (el 0 queda fijo)
         [cards[i], cards[j]] = [cards[j], cards[i]];
       }
+      pfAllOrder = cards;
       cards.forEach(card => grid.appendChild(card));
+    }
+
+    // Al pulsar "Todos": se mezclan TODAS las webs (incluida la 1.ª) y ninguna vuelve al lugar que tenía
+    function reshufflePortfolioAll() {
+      const grid = document.getElementById('portfolio-grid');
+      const prev = pfAllOrder.length ? pfAllOrder : [...pfOriginalOrder];
+      const n = prev.length;
+      let next = [...prev], intentos = 0;
+      do {
+        next = [...prev];
+        for (let i = n - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [next[i], next[j]] = [next[j], next[i]];
+        }
+        intentos++;
+      } while (n > 1 && intentos < 200 && next.some((c, i) => c === prev[i]));
+      if (n > 1 && next.some((c, i) => c === prev[i])) next = [...prev.slice(1), prev[0]]; // respaldo: rotación (nadie queda en su lugar)
+      pfAllOrder = next;
+      next.forEach(card => grid.appendChild(card));
     }
 
     function restorePortfolioOrder() {
@@ -4928,7 +4951,7 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
         pfCurrentFilter = btn.dataset.filter;
         pfCurrentPage   = 0;
         renderSubfilters(pfCurrentFilter);
-        if (pfCurrentFilter === 'all') shufflePortfolioGrid();
+        if (pfCurrentFilter === 'all') reshufflePortfolioAll();
         else restorePortfolioOrder();
         renderPortfolio();
       });
