@@ -1932,7 +1932,7 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
     .pf-search-toggle:hover { border-color: rgba(30,111,255,0.8); background: rgba(30,111,255,0.24); color: #fff; }
     .pf-search.expanded .pf-search-toggle { border-color: var(--cyan); color: #7de9ff; }
     .pf-search-box {
-      position: absolute; top: calc(100% + 16px); right: 0; z-index: 2; width: 240px; height: var(--pf-sub-h);
+      position: absolute; top: calc(100% + var(--pf-sub-gap)); right: 0; z-index: 2; width: 240px; height: var(--pf-sub-h);
       display: none; align-items: center; gap: 8px; padding: 0 3px 0 12px; box-sizing: border-box;
       border-radius: 50px; border: 1px solid var(--cyan); background: #0b1730;
       box-shadow: 0 0 0 3px rgba(0,194,224,0.14), 0 10px 26px rgba(0,0,0,0.4);
@@ -1953,7 +1953,7 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
     .pf-search-clear:hover { background: rgba(255,255,255,0.08); color: #fff; }
     .pf-search.has-text .pf-search-clear { display: flex; }
     .pf-search-list {
-      position: absolute; right: 0; top: calc(100% + 16px + var(--pf-sub-h) + 8px); z-index: 30; width: 300px; max-width: calc(100vw - 40px);
+      position: absolute; right: 0; top: calc(100% + var(--pf-sub-gap) + var(--pf-sub-h) + 8px); z-index: 30; width: 300px; max-width: calc(100vw - 40px);
       margin: 0; padding: 6px; list-style: none; max-height: 280px; overflow-y: auto;
       background: #0b1730; border: 1px solid rgba(30,111,255,0.45); border-radius: 18px;
       box-shadow: 0 18px 40px rgba(0,0,0,0.45); display: none; text-align: left;
@@ -2006,12 +2006,12 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
       color: #fff;
       box-shadow: 0 6px 20px rgba(10,75,218,0.35);
     }
-    #portafolio { --pf-sub-h: 28px; } /* alto de la fila de subcategorías (y de la caja del buscador) */
+    #portafolio { --pf-sub-h: 28px; --pf-sub-gap: 28px; } /* alto de la fila de subcategorías (y de la caja del buscador) */
     .portfolio-subfilters {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 16px;
+      margin-top: var(--pf-sub-gap); /* categorías → subcategorías */
       min-height: var(--pf-sub-h); /* siempre reservada: el espacio hasta la grilla es el mismo en todas las categorías */
       justify-content: center;
     }
@@ -2047,7 +2047,7 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 24px;
-      margin-top: 40px;
+      margin-top: var(--pf-sub-gap); /* subcategorías → grilla (mismo espacio) */
     }
     .pf-card {
       border-radius: 16px;
@@ -4874,19 +4874,22 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
       }
       window.pfSearchReset = function () { input.value = ''; box.classList.remove('has-text', 'expanded'); input.tabIndex = -1; close(); };
 
-      input.addEventListener('focus', () => { build(); open(); });
-      input.addEventListener('input', () => { box.classList.toggle('has-text', !!input.value); build(); open(); });
+      input.addEventListener('input', () => {
+        box.classList.toggle('has-text', !!input.value);
+        if (!input.value) { close(); return; } // sin texto: solo la caja, sin lista
+        build(); open();
+      });
       input.addEventListener('blur', () => setTimeout(() => { close(); collapse(); }, 150));
       toggle.addEventListener('mousedown', e => e.preventDefault());
       toggle.addEventListener('click', () => { if (box.classList.contains('expanded') && !input.value) { input.blur(); collapse(); } else expand(); });
       input.addEventListener('keydown', e => {
-        if (e.key === 'ArrowDown') { e.preventDefault(); open(); if (opts.length) mark((act + 1) % opts.length); }
+        if (e.key === 'ArrowDown') { e.preventDefault(); if (!input.value) build(); open(); if (opts.length) mark((act + 1) % opts.length); }
         else if (e.key === 'ArrowUp') { e.preventDefault(); open(); if (opts.length) mark((act - 1 + opts.length) % opts.length); }
         else if (e.key === 'Enter') { e.preventDefault(); if (act > -1) choose(act); }
         else if (e.key === 'Escape') { close(); if (!input.value) { input.blur(); } }
       });
       clear.addEventListener('mousedown', e => e.preventDefault());
-      clear.addEventListener('click', () => { input.value = ''; box.classList.remove('has-text'); build(); open(); input.focus(); });
+      clear.addEventListener('click', () => { input.value = ''; box.classList.remove('has-text'); close(); input.focus(); });
     })();
 
     // Filtros
