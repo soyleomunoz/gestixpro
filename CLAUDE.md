@@ -34,10 +34,7 @@ Pasos al añadir un proyecto nuevo:
 
 ## Dominios pendientes
 
-- **Mark Travels: comprar marktravels.cl y cambiar el enlace.** Hoy la card del portafolio y la vitrina muestran `marktravels.cl`
-  pero el enlace real es https://soyleomunoz.github.io/marktravels2/. Al comprar el dominio: en `index.html` cambiar esa URL por
-  `https://marktravels.cl/` en la card (`data-url`, `href` de "Abrir web" y `a.pf-link`) y quitar `data-domain` y el campo `l` de Mark Travels
-  en `VITRINA_PROYECTOS`. (Recordárselo a Leonardo cuando lo mencione.)
+- Mark Travels ya usa `https://marktravels.cl/` (vitrina y portafolio).
 - Rubén Santos ya usa `https://rubensantos.cl/` (vitrina y portafolio). GestixGo ya usa https://www.gestixgo.cl/; GestixHome ya usa https://www.gestixhome.cl/.
 - Rubén Santos (videos): escritorio grabado en TIEMPO REAL con scroll, con interpolación entre cuadros (el modo cuadro a cuadro acelera sus animaciones; el render headless da ~12 cuadros/s): `SCROLL=1 node tools/grabar_vitrina_real.js rubensantos <repo> img/vitrina "entrar en silencio" desk`; móvil: `SOLO=mob SLOW=1 node tools/grabar_vitrina.js rubensantos <repo> img/vitrina "entrar en silencio"`.
 
