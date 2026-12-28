@@ -88,7 +88,7 @@ for (let j = ini; j < SRC.length; j++) {
     if (prof === 0) {
       const lit = SRC.slice(ini, j + 1);
       const val = vm.runInNewContext('(' + lit + ')', { Array, Object, String, Number, Math, JSON });
-      process.stdout.write(JSON.stringify(val));
+      fs.writeSync(1, JSON.stringify(val));  // síncrono: con process.exit, stdout por pipe se cortaba en ~64 KB
       process.exit(0);
     }
   }
