@@ -2135,18 +2135,23 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
       padding: 5px 11px; border-radius: 50px; transition: var(--transition);
     }
     .pf-ficha-btn:hover, .pf-ficha-btn:focus-visible { color: var(--white); border-color: var(--cyan); background: rgba(0,194,224,.12); outline: none; }
-    #pf-ficha-dlg { margin: auto; border: 1px solid rgba(0,194,224,.35); border-radius: 18px; padding: 0; background: #0a1328; color: var(--white); width: min(420px, calc(100vw - 32px)); box-shadow: 0 24px 60px rgba(0,0,0,.6); }
-    #pf-ficha-dlg::backdrop { background: rgba(3,8,20,.72); backdrop-filter: blur(3px); }
-    #pf-ficha-dlg .fd-in { padding: 26px 26px 22px; position: relative; }
-    #pf-ficha-dlg .fd-k { font-family: var(--font-h); font-size: .64rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--cyan); }
-    #pf-ficha-dlg h4 { font-family: var(--font-h); font-size: 1.15rem; margin: 6px 0 2px; }
-    #pf-ficha-dlg .fd-d { font-size: .8rem; color: var(--muted); margin-bottom: 16px; }
-    #pf-ficha-dlg ul { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 9px; }
-    #pf-ficha-dlg li { font-size: .88rem; line-height: 1.4; padding-left: 26px; position: relative; color: #dbe6ff; }
-    #pf-ficha-dlg li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 18px; height: 18px; border-radius: 50%; background: rgba(0,194,224,.16); color: var(--cyan); font-size: .7rem; font-weight: 800; display: grid; place-items: center; margin-top: 1px; }
-    #pf-ficha-dlg .fd-x { position: absolute; top: 12px; right: 14px; width: 30px; height: 30px; border-radius: 50%; border: 0; background: rgba(255,255,255,.07); color: var(--white); font-size: 1.1rem; line-height: 1; cursor: pointer; }
-    #pf-ficha-dlg .fd-x:hover { background: rgba(255,255,255,.16); }
-    #pf-ficha-dlg .fd-go { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-h); font-size: .78rem; font-weight: 700; color: var(--cyan); }
+    .pf-ficha-panel {
+      position: absolute; inset: 0; z-index: 3; background: var(--surface);
+      padding: 16px 24px 14px; display: flex; flex-direction: column;
+      opacity: 0; visibility: hidden; transform: translateY(8px);
+      transition: opacity .28s ease, transform .28s ease, visibility 0s linear .28s;
+    }
+    .pf-card.ficha-abierta .pf-ficha-panel { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+    .pf-ficha-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .pf-ficha-k { display: block; font-family: var(--font-h); font-size: .62rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--cyan); margin-bottom: 2px; }
+    .pf-ficha-head strong { font-family: var(--font-h); font-size: .95rem; color: var(--white); }
+    .pf-ficha-back { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; cursor: pointer;
+      font-family: var(--font-h); font-size: .68rem; font-weight: 700; letter-spacing: .05em; color: var(--white);
+      background: rgba(0,194,224,.12); border: 1px solid var(--cyan); padding: 5px 11px; border-radius: 50px; transition: var(--transition); }
+    .pf-ficha-back:hover, .pf-ficha-back:focus-visible { background: rgba(0,194,224,.28); outline: none; }
+    .pf-ficha-panel ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; overflow-y: auto; }
+    .pf-ficha-panel li { font-size: .8rem; line-height: 1.35; padding-left: 24px; position: relative; color: #dbe6ff; }
+    .pf-ficha-panel li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 16px; height: 16px; border-radius: 50%; background: rgba(0,194,224,.16); color: var(--cyan); font-size: .62rem; font-weight: 800; display: grid; place-items: center; margin-top: 1px; }
     .pf-overlay {
       position: absolute;
       inset: 0;
@@ -3460,11 +3465,6 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
   </section>
 
   <!-- Lightbox portafolio -->
-  <dialog id="pf-ficha-dlg" aria-labelledby="fd-title"><div class="fd-in">
-    <button type="button" class="fd-x" aria-label="Cerrar">&times;</button>
-    <div class="fd-k">Ficha técnica</div><h4 id="fd-title"></h4><div class="fd-d"></div><ul></ul>
-    <a class="fd-go" target="_blank" rel="noopener noreferrer">Visitar web <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5l7 7-7 7"/><path d="M5 12h14"/></svg></a>
-  </div></dialog>
   <div class="pf-lightbox" id="pf-lightbox" role="dialog" aria-modal="true" aria-label="Vista previa del proyecto">
     <div class="pf-lightbox-inner">
       <div class="pf-lightbox-bar">
@@ -5158,20 +5158,39 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
     const lbExternal  = document.getElementById('lb-external');
     const lbVisit     = document.getElementById('lb-visit');
 
-    // Ficha técnica: ventana con las características de la web de la tarjeta
+    // Ficha técnica: reemplaza la parte de abajo de la tarjeta (sin cambiar su tamaño) y se vuelve con "Volver"
     (function () {
-      const dlg = document.getElementById('pf-ficha-dlg'); if (!dlg) return;
+      function cerrar(card, enfocar) {
+        const pn = card.querySelector('.pf-ficha-panel'); if (!pn) return;
+        card.classList.remove('ficha-abierta'); pn.setAttribute('aria-hidden', 'true'); pn.inert = true;
+        if (enfocar) card.querySelector('.pf-ficha-btn').focus();
+      }
       document.addEventListener('click', e => {
-        const b = e.target.closest && e.target.closest('[data-ficha]'); if (!b) return;
-        const card = b.closest('.pf-card'), link = card.querySelector('a.pf-link');
-        dlg.querySelector('h4').textContent = card.querySelector('h3').textContent;
-        dlg.querySelector('.fd-d').textContent = link.textContent.trim();
-        dlg.querySelector('ul').innerHTML = card.querySelector('.pf-ficha-data').innerHTML;
-        dlg.querySelector('.fd-go').href = link.href;
-        dlg.showModal();
+        const t = e.target; if (!t.closest) return;
+        const back = t.closest('.pf-ficha-back');
+        if (back) { e.stopPropagation(); cerrar(back.closest('.pf-card'), true); return; }
+        const b = t.closest('[data-ficha]'); if (!b) return;
+        e.stopPropagation();
+        const card = b.closest('.pf-card'), body = card.querySelector('.pf-body');
+        let pn = body.querySelector('.pf-ficha-panel');
+        if (!pn) {
+          pn = document.createElement('div'); pn.className = 'pf-ficha-panel'; pn.setAttribute('role', 'region');
+          pn.setAttribute('aria-label', 'Ficha técnica de ' + card.querySelector('h3').textContent);
+          pn.innerHTML = '<div class="pf-ficha-head"><div><span class="pf-ficha-k">Ficha técnica</span><strong></strong></div>' +
+            '<button type="button" class="pf-ficha-back"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Volver</button></div><ul></ul>';
+          pn.querySelector('strong').textContent = card.querySelector('h3').textContent;
+          pn.querySelector('ul').innerHTML = card.querySelector('.pf-ficha-data').innerHTML;
+          body.appendChild(pn);
+        }
+        pn.inert = false; pn.removeAttribute('aria-hidden');
+        card.classList.add('ficha-abierta');
+        pn.querySelector('.pf-ficha-back').focus({ preventScroll: true });
+      }, true);
+      document.addEventListener('keydown', e => {
+        if (e.key !== 'Escape') return;
+        const card = document.querySelector('.pf-card.ficha-abierta');
+        if (card && !document.querySelector('dialog[open], #pf-lightbox.open')) cerrar(card, true);
       });
-      dlg.querySelector('.fd-x').addEventListener('click', () => dlg.close());
-      dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
     })();
 
     function openLightbox(url, title, desc, domain) {
