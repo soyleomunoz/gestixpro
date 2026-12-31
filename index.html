@@ -2130,11 +2130,16 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
     .pf-ficha-btn {
       position: absolute; right: 24px; bottom: 21px;
       display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
-      font-family: var(--font-h); font-size: .68rem; font-weight: 700; letter-spacing: .05em;
-      color: var(--muted); background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.16);
-      padding: 0; width: 80px; height: 28px; box-sizing: border-box; justify-content: center; border-radius: 50px; transition: var(--transition);
+      font-family: var(--font-h); font-size: .7rem; font-weight: 800; letter-spacing: .05em;
+      color: #fff; background: linear-gradient(135deg, var(--blue), var(--bright)); border: 1px solid rgba(255,255,255,.28);
+      padding: 0; width: 80px; height: 28px; box-sizing: border-box; justify-content: center; border-radius: 50px;
+      box-shadow: 0 6px 18px rgba(10,75,218,.45), 0 0 0 0 rgba(0,194,224,.55);
+      transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+      animation: pfFichaPulse 2.8s ease-out infinite;
     }
-    .pf-ficha-btn:hover, .pf-ficha-btn:focus-visible { color: var(--white); border-color: var(--cyan); background: rgba(0,194,224,.12); outline: none; }
+    .pf-ficha-btn:hover, .pf-ficha-btn:focus-visible { transform: translateY(-2px); filter: brightness(1.12); box-shadow: 0 10px 24px rgba(10,75,218,.6); outline: none; animation: none; }
+    @keyframes pfFichaPulse { 0% { box-shadow: 0 6px 18px rgba(10,75,218,.45), 0 0 0 0 rgba(0,194,224,.55); } 70%, 100% { box-shadow: 0 6px 18px rgba(10,75,218,.45), 0 0 0 9px rgba(0,194,224,0); } }
+    @media (prefers-reduced-motion: reduce) { .pf-ficha-btn { animation: none; } }
     .pf-ficha-panel {
       position: absolute; inset: 0; z-index: 3; background: var(--surface);
       padding: 16px 24px 14px; display: flex; flex-direction: column;
@@ -2147,9 +2152,10 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
     .pf-ficha-head strong { font-family: var(--font-h); font-size: .95rem; color: var(--white); }
     .pf-ficha-back { position: absolute; right: 24px; bottom: 21px; width: 80px; height: 28px; box-sizing: border-box; justify-content: center; padding: 0;
       display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
-      font-family: var(--font-h); font-size: .68rem; font-weight: 700; letter-spacing: .05em; color: var(--white);
-      background: rgba(0,194,224,.12); border: 1px solid var(--cyan); border-radius: 50px; transition: var(--transition); }
-    .pf-ficha-back:hover, .pf-ficha-back:focus-visible { background: rgba(0,194,224,.28); outline: none; }
+      font-family: var(--font-h); font-size: .7rem; font-weight: 800; letter-spacing: .05em; color: var(--navy);
+      background: #fff; border: 1px solid #fff; border-radius: 50px; box-shadow: 0 6px 18px rgba(255,255,255,.18);
+      transition: transform .25s ease, box-shadow .25s ease, background .25s ease; }
+    .pf-ficha-back:hover, .pf-ficha-back:focus-visible { transform: translateY(-2px); background: var(--cyan); border-color: var(--cyan); box-shadow: 0 10px 24px rgba(0,194,224,.45); outline: none; }
     .pf-ficha-panel ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; overflow-y: auto; }
     .pf-ficha-panel li { font-size: .8rem; line-height: 1.35; padding-left: 24px; position: relative; color: #dbe6ff; }
     .pf-ficha-panel li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 16px; height: 16px; border-radius: 50%; background: rgba(0,194,224,.16); color: var(--cyan); font-size: .62rem; font-weight: 800; display: grid; place-items: center; margin-top: 1px; }
