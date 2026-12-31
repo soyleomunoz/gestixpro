@@ -2106,7 +2106,29 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
       object-position: top center;
       transition: transform 0.5s ease;
     }
-    .pf-card:hover .pf-thumb-img { transform: scale(1.06); }
+    .pf-card:hover .pf-thumb-img, .pf-card:hover .pf-thumb-alt { transform: scale(1.06); }
+    /* Tarjetas con dos capturas (ej. tema claro y oscuro): se intercambian con un fundido suave */
+    .pf-thumb-alt {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: top center;
+      transition: transform 0.5s ease; opacity: 0;
+      animation: pfSwap 9s ease-in-out infinite;
+    }
+    .pf-theme-chip {
+      position: absolute; left: 12px; top: 12px; z-index: 1; pointer-events: none;
+      padding: 4px 10px; border-radius: 50px; font-family: var(--font-h); font-size: .66rem; font-weight: 700; letter-spacing: .05em;
+      background: rgba(8,18,40,.72); color: #eaf2ff; border: 1px solid rgba(255,255,255,.18); backdrop-filter: blur(6px);
+      animation: pfSwapOut 9s ease-in-out infinite;
+    }
+    .pf-theme-chip-b { opacity: 0; animation-name: pfSwap; }
+    @keyframes pfSwap { 0%, 38% { opacity: 0; } 50%, 88% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes pfSwapOut { 0%, 38% { opacity: 1; } 50%, 88% { opacity: 0; } 100% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .pf-thumb-alt, .pf-theme-chip-a, .pf-theme-chip-b { animation: none; } .pf-theme-chip-b { display: none; } }
+    /* Ficha técnica de cada web */
+    .pf-ficha { margin: 0 0 16px; }
+    .pf-ficha-t { display: block; font-family: var(--font-h); font-size: .64rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--cyan); opacity: .85; margin-bottom: 7px; }
+    .pf-ficha ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+    .pf-ficha li { font-size: .7rem; line-height: 1.25; color: var(--muted); padding: 4px 10px; border-radius: 50px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04); }
     .pf-overlay {
       position: absolute;
       inset: 0;
@@ -3185,10 +3207,12 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
       <div class="portfolio-subfilters" id="portfolio-subfilters" role="group" aria-label="Filtrar por subcategoría"></div>
       <div class="portfolio-grid" id="portfolio-grid">
 
-        <!-- Mark Travels -->
+        <!-- Mark Travels (dos capturas, tema claro y oscuro, que se intercambian) -->
         <article class="pf-card reveal" data-category="servicios" data-subtags="transporte" style="transition-delay:0.05s">
           <div class="pf-preview">
-            <img class="pf-thumb-img" src="img/pf-marktravels.jpg" alt="Captura de pantalla del sitio web Mark Travels" loading="lazy" />
+            <img class="pf-thumb-img" src="img/pf-marktravels-light.jpg" alt="Captura de pantalla del sitio web Mark Travels en tema claro" loading="lazy" />
+            <img class="pf-thumb-alt" src="img/pf-marktravels.jpg" alt="Captura de pantalla del sitio web Mark Travels en tema oscuro" loading="lazy" />
+            <span class="pf-theme-chip pf-theme-chip-a" aria-hidden="true">☀ Tema claro</span><span class="pf-theme-chip pf-theme-chip-b" aria-hidden="true">☾ Tema oscuro</span>
             <div class="pf-overlay" aria-hidden="true">
               <button class="pf-overlay-btn primary" data-action="preview" data-url="https://marktravels.cl/" data-title="Mark Travels" data-desc="Transporte de pasajeros, personal y encomiendas, con turismo a Mendoza.">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Vista previa
@@ -3202,6 +3226,7 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
             <div class="pf-tags"><span class="pf-tag pf-tag-main" data-filter="servicios">Servicios</span><span class="pf-tag" data-subfilter="transporte">Transporte</span></div>
             <h3>Mark Travels</h3>
             <p>Sitio para empresa de transporte de pasajeros, personal y encomiendas, con turismo a Mendoza. Flota, empresas, blog y cotización directa, en español, inglés y portugués.</p>
+            <div class="pf-ficha"><span class="pf-ficha-t">Ficha técnica</span><ul><li>Español, inglés y portugués</li><li>Tema claro, oscuro y real (según la hora y el clima)</li><li>Cotizador en línea y WhatsApp</li><li>Blog con artículos semanales</li><li>Registro Sernatur a la vista</li></ul></div>
             <a href="https://marktravels.cl/" target="_blank" rel="noopener noreferrer" class="pf-link">marktravels.cl <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5l7 7-7 7"/><path d="M5 12h14"/></svg></a>
           </div>
         </article>
@@ -3223,6 +3248,7 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
             <div class="pf-tags"><span class="pf-tag pf-tag-main" data-filter="turismo">Turismo</span><span class="pf-tag" data-subfilter="camping">Camping</span></div>
             <h3>Camping El Edén</h3>
             <p>Sitio de camping familiar a orillas del río Maipo. Piscinas, tinajas de agua caliente, planes, eventos, cómo llegar y reservas, en español, inglés y portugués.</p>
+            <div class="pf-ficha"><span class="pf-ficha-t">Ficha técnica</span><ul><li>Español, inglés y portugués</li><li>Reservas por formulario y WhatsApp</li><li>Mapa y cómo llegar</li><li>Blog y guías de la zona</li></ul></div>
             <a href="https://campingeleden.cl/" target="_blank" rel="noopener noreferrer" class="pf-link">campingeleden.cl <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5l7 7-7 7"/><path d="M5 12h14"/></svg></a>
           </div>
         </article>
@@ -3244,6 +3270,7 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
             <div class="pf-tags"><span class="pf-tag pf-tag-main" data-filter="servicios">Servicios</span><span class="pf-tag" data-subfilter="contabilidad">Contabilidad</span></div>
             <h3>Contabilidades Mel</h3>
             <p>Sitio corporativo para estudio de asesorías contables y tributarias. Servicios, valores, equipo y contacto directo con contadora.</p>
+            <div class="pf-ficha"><span class="pf-ficha-t">Ficha técnica</span><ul><li>Planes y precios a la vista</li><li>Testimonios y preguntas frecuentes</li><li>Blog contable y tributario</li><li>Contacto por formulario y WhatsApp</li></ul></div>
             <a href="https://contabilidadesmel.cl/" target="_blank" rel="noopener noreferrer" class="pf-link">contabilidadesmel.cl <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5l7 7-7 7"/><path d="M5 12h14"/></svg></a>
           </div>
         </article>
@@ -3265,6 +3292,7 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
             <div class="pf-tags"><span class="pf-tag pf-tag-main" data-filter="gastronomia">Gastronomía</span><span class="pf-tag" data-subfilter="postres">Postres</span></div>
             <h3>Bocasugart</h3>
             <p>Tienda online de postres artesanales. Catálogo de productos dulces, pedidos personalizados y contacto directo con la repostera.</p>
+            <div class="pf-ficha"><span class="pf-ficha-t">Ficha técnica</span><ul><li>Galería de productos</li><li>Pedidos por WhatsApp</li><li>Preguntas frecuentes</li><li>Blog de pastelería</li></ul></div>
             <a href="https://bocasugart.cl/" target="_blank" rel="noopener noreferrer" class="pf-link">www.bocasugart.cl <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5l7 7-7 7"/><path d="M5 12h14"/></svg></a>
           </div>
         </article>
@@ -3286,6 +3314,7 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
             <div class="pf-tags"><span class="pf-tag pf-tag-main" data-filter="corporativo">Corporativo</span><span class="pf-tag" data-subfilter="artes-marciales">Artes Marciales</span></div>
             <h3>Kenpo Chile</h3>
             <p>Sitio dinámico para academia de artes marciales Kenpo. Clases, instructores, galería y formulario de inscripción.</p>
+            <div class="pf-ficha"><span class="pf-ficha-t">Ficha técnica</span><ul><li>Directorio de escuelas e instructores</li><li>Blog con más de 40 artículos</li><li>Videos y galerías</li><li>Contacto por formulario y WhatsApp</li></ul></div>
             <a href="https://www.kenpochile.cl" target="_blank" rel="noopener noreferrer" class="pf-link">kenpochile.cl <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5l7 7-7 7"/><path d="M5 12h14"/></svg></a>
           </div>
         </article>
@@ -3307,6 +3336,7 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
             <div class="pf-tags"><span class="pf-tag pf-tag-main" data-filter="corporativo">Corporativo</span><span class="pf-tag" data-subfilter="artes-marciales">Artes Marciales</span></div>
             <h3>International Cornejo Kenpo Studio</h3>
             <p>Landing para escuela de Kenpo Karate en Maipú afiliada a KenpoChile. Grados, instructor, horarios, blog y agenda de clase de prueba.</p>
+            <div class="pf-ficha"><span class="pf-ficha-t">Ficha técnica</span><ul><li>Horarios y agenda de clase de prueba</li><li>Mapa de ubicación</li><li>Galería y blog</li><li>Contacto por formulario y WhatsApp</li></ul></div>
             <a href="https://kenpocornejo.cl/" target="_blank" rel="noopener noreferrer" class="pf-link">www.kenpocornejo.cl <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5l7 7-7 7"/><path d="M5 12h14"/></svg></a>
           </div>
         </article>
@@ -3328,6 +3358,7 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
             <div class="pf-tags"><span class="pf-tag pf-tag-main" data-filter="servicios">Servicios</span><span class="pf-tag" data-subfilter="prevencion">Prevención</span></div>
             <h3>AR Prevención</h3>
             <p>Web profesional para prevencionista de riesgos independiente. Servicios, normativa, formulario de contacto y perfil de credenciales.</p>
+            <div class="pf-ficha"><span class="pf-ficha-t">Ficha técnica</span><ul><li>Servicios y proceso de trabajo</li><li>Blog sobre normativa</li><li>Preguntas frecuentes</li><li>Contacto por formulario y WhatsApp</li></ul></div>
             <a href="https://arprevencion.cl/" target="_blank" rel="noopener noreferrer" class="pf-link">www.arprevencion.cl <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5l7 7-7 7"/><path d="M5 12h14"/></svg></a>
           </div>
         </article>
@@ -3349,6 +3380,7 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
             <div class="pf-tags"><span class="pf-tag pf-tag-main" data-filter="salud">Salud &amp; Bienestar</span><span class="pf-tag" data-subfilter="reiki">Reiki</span></div>
             <h3>Katy Alma de Luz</h3>
             <p>Sitio para terapeuta de Reiki a domicilio en Santiago. Presenta servicios, planes de sesiones, cobertura y reserva por WhatsApp.</p>
+            <div class="pf-ficha"><span class="pf-ficha-t">Ficha técnica</span><ul><li>Planes de sesiones con precios</li><li>Cobertura de atención a domicilio</li><li>Reserva por WhatsApp</li><li>Blog de bienestar</li></ul></div>
             <a href="https://katyalmadeluz.cl/" target="_blank" rel="noopener noreferrer" class="pf-link">www.katyalmadeluz.cl <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5l7 7-7 7"/><path d="M5 12h14"/></svg></a>
           </div>
         </article>
@@ -3370,6 +3402,7 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
             <div class="pf-tags"><span class="pf-tag pf-tag-main" data-filter="belleza">Belleza</span><span class="pf-tag" data-subfilter="maquillaje">Maquillaje</span></div>
             <h3>Makeup Colorive</h3>
             <p>Landing para maquilladora profesional. Servicios, galería de trabajos y contacto directo por WhatsApp para agendar sesiones.</p>
+            <div class="pf-ficha"><span class="pf-ficha-t">Ficha técnica</span><ul><li>Galería de trabajos</li><li>Novias, eventos y talleres</li><li>Contacto por WhatsApp</li><li>Blog de maquillaje y skincare</li></ul></div>
             <a href="https://makeupcolorive.cl/" target="_blank" rel="noopener noreferrer" class="pf-link">www.makeupcolorive.cl <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5l7 7-7 7"/><path d="M5 12h14"/></svg></a>
           </div>
         </article>
@@ -3391,6 +3424,7 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
             <div class="pf-tags"><span class="pf-tag pf-tag-main" data-filter="baile">Baile</span><span class="pf-tag" data-subfilter="clases">Clases</span></div>
             <h3>Rubén Santos</h3>
             <p>Sitio para profesor de salsa y bachata en Santiago. Modalidades de clase, locales, eventos y reserva directa por WhatsApp.</p>
+            <div class="pf-ficha"><span class="pf-ficha-t">Ficha técnica</span><ul><li>Reels de Instagram integrados</li><li>Locales, horarios y eventos</li><li>Blog con 10 artículos</li><li>Reserva por WhatsApp</li></ul></div>
             <a href="https://rubensantos.cl/" target="_blank" rel="noopener noreferrer" class="pf-link">www.rubensantos.cl <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5l7 7-7 7"/><path d="M5 12h14"/></svg></a>
           </div>
         </article>

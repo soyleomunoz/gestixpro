@@ -34,15 +34,24 @@ Pasos al añadir un proyecto nuevo:
 
 ## Dominios pendientes
 
-- Mark Travels ya usa `https://marktravels.cl/` (vitrina y portafolio).
+- Mark Travels ya usa su dominio real `https://marktravels.cl/` (card, vitrina y portafolio). Sin dominios pendientes por ahora.
 - Rubén Santos ya usa `https://rubensantos.cl/` (vitrina y portafolio). GestixGo ya usa https://www.gestixgo.cl/; GestixHome ya usa https://www.gestixhome.cl/.
 - Rubén Santos (videos): escritorio grabado en TIEMPO REAL con scroll, con interpolación entre cuadros (el modo cuadro a cuadro acelera sus animaciones; el render headless da ~12 cuadros/s): `SCROLL=1 node tools/grabar_vitrina_real.js rubensantos <repo> img/vitrina "entrar en silencio" desk`; móvil: `SOLO=mob SLOW=1 node tools/grabar_vitrina.js rubensantos <repo> img/vitrina "entrar en silencio"`.
+
+## Ficha técnica y capturas dobles
+
+- Cada card del portafolio lleva, entre la descripción `<p>` y el enlace `a.pf-link`, una **ficha técnica**
+  (`<div class="pf-ficha">` con 4–5 `<li>` cortos): idiomas, tema, formularios/WhatsApp, blog, mapa, etc. Solo características reales
+  de la web (revisarlas en su repo antes de escribirlas). **No usar otro `<p>` dentro de la card** (la web Familia Gestix lee el primero).
+- Una card puede llevar **dos capturas que se intercambian** (Mark Travels: claro y oscuro): `img.pf-thumb-img` (la 1.ª, la que lee
+  Familia Gestix) + `img.pf-thumb-alt` + las etiquetas `.pf-theme-chip-a` / `.pf-theme-chip-b`. Capturas: `img/pf-<slug>-light.jpg` y `img/pf-<slug>.jpg`.
+- Al crear una card nueva, agregar su ficha técnica; si una web cambia (idiomas, tema, secciones), actualizar su ficha.
 
 ## Notas
 
 - KenpoChile: `EXTRA_CSS='.particle{zoom:2.4;filter:brightness(2) saturate(1.4)}' WARM=14000 CRF=27 node tools/grabar_vitrina.js kenpochile <repo> img/vitrina "" 1600` (burbujas visibles desde el inicio).
 - Rubén Santos: escritorio grabado en TIEMPO REAL con scroll, con interpolación entre cuadros (el modo cuadro a cuadro acelera sus animaciones; el render headless da ~12 cuadros/s): `SCROLL=1 node tools/grabar_vitrina_real.js rubensantos <repo> img/vitrina "entrar en silencio" desk`; móvil: `SOLO=mob SLOW=1 node tools/grabar_vitrina.js rubensantos <repo> img/vitrina "entrar en silencio"`.
-- Mark Travels (tema oscuro fijo): `INIT_JS='localStorage.setItem("mark-tema","dark")' node tools/grabar_vitrina.js marktravels <repo> img/vitrina` (`INIT_JS` corre JS antes de cargar la web).
+- Mark Travels (tema oscuro fijo para la vitrina): `INIT_JS='localStorage.setItem("mark-tema","dark")' node tools/grabar_vitrina.js marktravels <repo> img/vitrina` (`INIT_JS` corre JS antes de cargar la web).
 - Al regrabar videos, subir `VITRINA_V` en index.html (evita caché). El grabador usa tiempo virtual: las animaciones de la web van a velocidad real.
 - Los videos de la vitrina pesan ~150–500 KB cada uno (960 px escritorio / 270 px móvil); la vitrina se oculta bajo 960 px de ancho.
 - Las webs de FWP (SOYFWP y Sin Excusa Clau) ya no están en el portafolio.
