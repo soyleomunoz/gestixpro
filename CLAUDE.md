@@ -41,7 +41,7 @@ Pasos al añadir un proyecto nuevo:
 ## Ficha técnica y capturas dobles
 
 - Cada card del portafolio lleva, entre la descripción `<p>` y el enlace `a.pf-link`, una **ficha técnica**
-  (`<div class="pf-ficha">` con 4–5 `<li>` cortos): idiomas, tema, formularios/WhatsApp, blog, mapa, etc. Solo características reales
+  (botón `.pf-ficha-btn` + lista oculta `<ul class="pf-ficha-data" hidden>` con 4–5 `<li>` cortos; se abre en una ventana y no cambia el tamaño de la card): idiomas, tema, formularios/WhatsApp, blog, mapa, etc. Solo características reales
   de la web (revisarlas en su repo antes de escribirlas). **No usar otro `<p>` dentro de la card** (la web Familia Gestix lee el primero).
 - Una card puede llevar **dos capturas que se intercambian** (Mark Travels: claro y oscuro): `img.pf-thumb-img` (la 1.ª, la que lee
   Familia Gestix) + `img.pf-thumb-alt` + las etiquetas `.pf-theme-chip-a` / `.pf-theme-chip-b`. Capturas: `img/pf-<slug>-light.jpg` y `img/pf-<slug>.jpg`.
