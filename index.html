@@ -2132,7 +2132,7 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
       display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
       font-family: var(--font-h); font-size: .68rem; font-weight: 700; letter-spacing: .05em;
       color: var(--muted); background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.16);
-      padding: 5px 11px; border-radius: 50px; transition: var(--transition);
+      padding: 0; width: 80px; height: 28px; box-sizing: border-box; justify-content: center; border-radius: 50px; transition: var(--transition);
     }
     .pf-ficha-btn:hover, .pf-ficha-btn:focus-visible { color: var(--white); border-color: var(--cyan); background: rgba(0,194,224,.12); outline: none; }
     .pf-ficha-panel {
@@ -2145,9 +2145,10 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
     .pf-ficha-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
     .pf-ficha-k { display: block; font-family: var(--font-h); font-size: .62rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--cyan); margin-bottom: 2px; }
     .pf-ficha-head strong { font-family: var(--font-h); font-size: .95rem; color: var(--white); }
-    .pf-ficha-back { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; cursor: pointer;
+    .pf-ficha-back { position: absolute; right: 24px; bottom: 21px; width: 80px; height: 28px; box-sizing: border-box; justify-content: center; padding: 0;
+      display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
       font-family: var(--font-h); font-size: .68rem; font-weight: 700; letter-spacing: .05em; color: var(--white);
-      background: rgba(0,194,224,.12); border: 1px solid var(--cyan); padding: 5px 11px; border-radius: 50px; transition: var(--transition); }
+      background: rgba(0,194,224,.12); border: 1px solid var(--cyan); border-radius: 50px; transition: var(--transition); }
     .pf-ficha-back:hover, .pf-ficha-back:focus-visible { background: rgba(0,194,224,.28); outline: none; }
     .pf-ficha-panel ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; overflow-y: auto; }
     .pf-ficha-panel li { font-size: .8rem; line-height: 1.35; padding-left: 24px; position: relative; color: #dbe6ff; }
@@ -5177,7 +5178,7 @@ a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
           pn = document.createElement('div'); pn.className = 'pf-ficha-panel'; pn.setAttribute('role', 'region');
           pn.setAttribute('aria-label', 'Ficha técnica de ' + card.querySelector('h3').textContent);
           pn.innerHTML = '<div class="pf-ficha-head"><div><span class="pf-ficha-k">Ficha técnica</span><strong></strong></div>' +
-            '<button type="button" class="pf-ficha-back"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Volver</button></div><ul></ul>';
+            '</div><button type="button" class="pf-ficha-back"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Volver</button><ul></ul>';
           pn.querySelector('strong').textContent = card.querySelector('h3').textContent;
           pn.querySelector('ul').innerHTML = card.querySelector('.pf-ficha-data').innerHTML;
           body.appendChild(pn);
